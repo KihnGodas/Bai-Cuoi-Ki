@@ -1,0 +1,309 @@
+# Final Gem — Demo "Ruins" (Level 1 – 10)
+
+> RPG turn-based + giải đố, đồ hoạ pixel 8-bit. Một cô bé lạc vào thế giới kỳ ảo và phải tìm đường trở về; trên đường đi, người chơi chọn **làm bạn** hoặc **tiêu diệt** các sinh vật mình gặp — và game sẽ ghi nhớ điều đó.
+
+| Mục | Nội dung |
+|---|---|
+| Phạm vi demo | Khu vực 1 – **Ruins**, Level 1 → Level 10 (5 giải đố, 4 creep / mini-boss, 1 boss) |
+| Nhân sự / thời gian | 1 người, **8 tuần** |
+| Nền tảng | PC (Windows) |
+| Engine | Unity **6000.3.11f1**, URP 2D |
+| Package chính (đã có sẵn) | Input System, Tilemap + Tilemap Extras, 2D Sprite / Aseprite Importer, Timeline, Test Framework |
+| Tài liệu gốc | [Tài liệu thiết kế game.docx](Tài%20liệu%20thiết%20kế%20game.docx) |
+
+---
+
+## 1. Core loop
+
+```
+ KHÁM PHÁ ──► CHẠM TRÁN ──► LỰA CHỌN ──────────────► PHÒNG THỦ ──► KẾT QUẢ
+ (đi lại,     (NPC chặn     ├─ TẤN CÔNG: minigame    (điều khiển    ├─ Tiêu diệt: EXP + Vàng
+  giải đố,     đường,       │   canh nhịp thanh       Trái tim Đỏ   └─ Làm bạn:   chỉ Vàng
+  nhặt đồ,     chuyển       │   trượt                 né đạn trong
+  nói chuyện)  sang battle) └─ LÀM BẠN: chọn câu      khung vuông)
+                                thoại tăng thiện cảm
+        ▲                                                                │
+        └────────────────────────────────────────────────────────────────┘
+```
+
+Mỗi lượt chiến đấu: người chơi hành động → NPC luôn tấn công lại (phase phòng thủ) → lặp đến khi NPC bị hạ hoặc được tha.
+
+---
+
+## 2. Kiến trúc đề xuất
+
+### Cấu trúc thư mục
+
+```
+Assets/_Project/
+├── Scripts/
+│   ├── Core/        GameManager, SceneLoader, SaveSystem, ActionMemory, Input wrapper
+│   ├── Overworld/   PlayerController, Interactable, RoomTransition, CameraFollow
+│   ├── Puzzle/      FloorSwitch, PushableBlock, ResetButton, CrackedFloor, TorchLight, Door
+│   ├── Battle/      BattleManager, FightMinigame, ActMenu, SoulController, BulletPattern, Bullet
+│   ├── Dialogue/    DialogueBox (typewriter), DialogueRunner
+│   ├── UI/          HUD, BattleMenu, InventoryMenu, PauseMenu
+│   └── Data/        ScriptableObject definitions
+├── Data/            Asset .asset của Enemy / Item / Dialogue / AttackPattern
+├── Scenes/          Boot, MainMenu, Ruins_L01 … Ruins_L10, Battle
+├── Prefabs/
+├── Art/             Sprites, Tilesets, Animations
+└── Audio/           Music, SFX
+```
+
+### Hệ thống chính
+
+| Hệ thống | Trách nhiệm |
+|---|---|
+| `GameManager` / `GameState` | Singleton giữ trạng thái xuyên scene; chuyển Overworld ↔ Battle (Battle load additive, lưu vị trí người chơi để quay về) |
+| `PlayerStats` | LV, EXP, HP, AT, DF, Vàng. Công thức theo GDD: **HP = 16 + 4·LV**, **AT = 8 + 2·LV**, **DF = 10 + ⌊(LV − 1) / 4⌋** (+ trang bị) |
+| `Inventory` / `Equipment` | Vật phẩm hồi máu, vũ khí (AT), giáp (DF) |
+| `ActionMemory` | Đếm số NPC đã tiêu diệt / làm bạn. Các encounter ở Ruins có cờ `countsTowardMemory = false`; sau khi qua cổng L10 thì bật vĩnh viễn |
+| `SaveSystem` | Lưu JSON vào `Application.persistentDataPath` tại các đống lửa trại (Save Point) |
+| ScriptableObject | `EnemyData` (HP, AT, DF, EXP, Vàng, danh sách ACT, pattern), `ItemData`, `AttackPattern`, `DialogueData`, `ActOption` |
+| `BattleManager` | State machine: `Intro → PlayerMenu → (Fight / Act / Item / Mercy) → EnemyTurn (Defense) → CheckResult → …` |
+| `FightMinigame` | Thanh trượt chạy ngang, nhấn Z càng gần tâm sát thương càng cao |
+| `ActMenu` | Chọn hành động/câu thoại; mỗi lựa chọn đúng tăng "mercy meter"; đủ → có thể Tha |
+| `SoulController` | Trái tim Đỏ di chuyển tự do 4 hướng trong khung (`BoxCollider2D` làm biên) |
+| `BulletPattern` / `Bullet` | Pattern đạn data-driven; đạn **trắng** = phải né, đạn **xanh lam** = gây sát thương chỉ khi trái tim đang di chuyển |
+
+### Phím điều khiển
+
+| Phím | Overworld | Battle |
+|---|---|---|
+| Mũi tên / WASD | Di chuyển | Chọn menu / điều khiển trái tim |
+| Z | Tương tác / xác nhận | Xác nhận / canh nhịp tấn công |
+| X | Huỷ | Huỷ |
+| C | Mở menu (túi đồ, trạng thái) | — |
+
+---
+
+## 3. Lộ trình các Phase (8 tuần)
+
+| Phase | Thời gian | Kết quả cần đạt |
+|---|---|---|
+| [0 – Setup](#phase-0--setup-project) | Tuần 1 (2–3 ngày đầu) | Project sạch, có git, chạy được scene rỗng |
+| [1 – Overworld core](#phase-1--overworld-core) | Tuần 1 – 2 | Đi lại, tương tác, hội thoại, chuyển phòng |
+| [2 – Battle core](#phase-2--battle-core) | Tuần 2 – 4 | Một trận đấu hoàn chỉnh cả 2 nhánh |
+| [3 – Hệ thống RPG & dữ liệu](#phase-3--hệ-thống-rpg--dữ-liệu) | Tuần 4 | Túi đồ, trang bị, save/load, ghi nhớ hành động |
+| [4 – Cơ chế giải đố](#phase-4--cơ-chế-giải-đố) | Tuần 5 | Bộ "lego" giải đố tái sử dụng được |
+| [5 – Dựng 10 level Ruins](#phase-5--dựng-10-level-ruins) | Tuần 5 – 7 | Chơi được từ L1 đến hết L10 |
+| [6 – Art, Audio, UI polish](#phase-6--art-audio-ui-polish) | Tuần 7 | Thay placeholder, có âm thanh, menu |
+| [7 – Test, cân bằng, build](#phase-7--test-cân-bằng-build) | Tuần 8 | File `.exe` chạy ổn định |
+| [Stretch (tuỳ chọn)](#stretch-tuỳ-chọn) | Nếu dư thời gian | Teaser phá bức tường thứ 4 |
+
+> **Nguyên tắc solo dev:** làm gameplay bằng hình khối / sprite placeholder đến hết Phase 5. Chỉ thay art thật ở Phase 6 để không bị kẹt tiến độ.
+
+---
+
+### Phase 0 – Setup project
+
+**Mục tiêu:** nền móng kỹ thuật để các phase sau không phải sửa lại.
+
+- [ ] `git init` + `.gitignore` cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`, `*.slnx`)
+- [ ] Tạo cây thư mục `Assets/_Project/...` như mục 2
+- [ ] Xoá `SampleScene` / `NewEmptyCSharpScript.cs`; tạo scene `Boot`, `MainMenu`, `Battle`, `Ruins_L01`
+- [ ] Camera: thêm **Pixel Perfect Camera** (URP 2D), chọn độ phân giải tham chiếu (vd. 320×240 hoặc 640×480), Filter Mode = Point cho sprite
+- [ ] Cấu hình `InputSystem_Actions`: action map `Overworld` (Move, Interact, Cancel, Menu) và `Battle` (Move, Confirm, Cancel)
+- [ ] Chuẩn bị sprite placeholder: nhân vật, tường, sàn, khối đá, trái tim, đạn
+- [ ] Sorting Layers: `Ground`, `Objects`, `Player`, `Above`, `UI`
+
+**Done khi:** mở `Boot` → load được `Ruins_L01` rỗng, commit đầu tiên lên git.
+
+---
+
+### Phase 1 – Overworld core
+
+**Mục tiêu:** người chơi đi lại được trong một căn phòng và tương tác với thế giới.
+
+- [ ] `PlayerController`: di chuyển 4 hướng, va chạm với Tilemap (`TilemapCollider2D` + `CompositeCollider2D`), animation 4 hướng
+- [ ] `Interactable` (interface/base class): nhấn Z khi đứng cạnh và nhìn vào vật → gọi `Interact()`
+- [ ] `DialogueBox`: hiện chữ kiểu typewriter, Z để sang trang, X để hiện hết chữ, hỗ trợ tiếng Việt (font pixel có dấu)
+- [ ] Bảng chỉ dẫn / NPC nói chuyện dùng `DialogueData`
+- [ ] `RoomTransition`: cửa / lối đi chuyển giữa các phòng hoặc scene, có fade đen
+- [ ] `CameraFollow` có giới hạn biên phòng
+- [ ] Khoá input người chơi khi đang hội thoại / chuyển cảnh
+
+**Done khi:** đi được qua 2 phòng của L1, đọc được bảng chỉ dẫn.
+
+---
+
+### Phase 2 – Battle core
+
+**Mục tiêu:** phase lớn nhất — một trận đấu chơi trọn vẹn theo cả nhánh Tấn công và Làm bạn.
+
+**2a. Luồng trận đấu**
+- [ ] `EncounterTrigger` ở overworld → hiệu ứng chạm trán (nháy + âm thanh) → load scene `Battle` với `EnemyData`
+- [ ] `BattleManager` state machine theo lượt; hỗ trợ **1 hoặc 2 kẻ địch** (cần cho L6)
+- [ ] UI battle: HP bar người chơi, khung text mô tả trạng thái NPC, 4 nút **FIGHT / ACT / ITEM / MERCY**
+
+**2b. Tấn công**
+- [ ] `FightMinigame`: thanh trượt, tính hệ số sát thương theo độ lệch tâm
+- [ ] Công thức sát thương dùng AT người chơi và DF kẻ địch; hiệu ứng rung + số damage
+
+**2c. Làm bạn**
+- [ ] `ActMenu`: danh sách ACT từ `EnemyData`; lựa chọn đúng/sai/chuỗi đúng thứ tự tăng mercy
+- [ ] MERCY → Tha khi mercy đủ; tên NPC đổi màu vàng khi có thể tha
+
+**2d. Phòng thủ**
+- [ ] Khung chiến đấu (bullet board) có thể đổi kích thước
+- [ ] `SoulController` – Trái tim Đỏ 4 hướng, i-frame sau khi trúng đạn
+- [ ] `Bullet` trắng (né) và **xanh lam** (chỉ gây sát thương khi trái tim di chuyển)
+- [ ] `BulletPattern` data-driven: rơi thẳng, bay hình sin, bay ngang, vòng tròn co lại, sóng quét ngang/dọc
+- [ ] Pattern kết thúc sau N giây → về lượt người chơi
+
+**2e. Kết thúc trận**
+- [ ] Thắng → cộng EXP/Vàng, kiểm tra level-up theo bảng EXP (mục 6), trở về overworld đúng vị trí
+- [ ] Thua → màn Game Over → load lại từ Save Point gần nhất
+- [ ] Cờ "tutorial" cho L2: đạn chỉ gây 1 dmg và tự trượt khi HP < 5
+
+**Done khi:** đánh được trận Hình Nộm (L2) theo cả 2 nhánh và quay về overworld.
+
+---
+
+### Phase 3 – Hệ thống RPG & dữ liệu
+
+- [ ] `PlayerStats` với công thức HP/AT/DF và bảng EXP
+- [ ] `Inventory` (giới hạn số ô), dùng item trong battle (ITEM) và ngoài overworld (menu C)
+- [ ] `Equipment`: vũ khí (Dao Đồ Chơi +3 AT), giáp (Dải Ruy Băng Cũ +2 DF)
+- [ ] Item hồi máu: Kẹo Đá (+10 HP), Bánh Quy Cổ Đại (hồi đầy), Trái Tim Pha Lê Nhỏ (+20 HP)
+- [ ] `SavePoint` (đống lửa trại): hồi đầy HP + lưu game
+- [ ] `SaveSystem`: lưu stats, túi đồ, level hiện tại, các NPC đã xử lý, trạng thái câu đố đã giải
+- [ ] `ActionMemory`: ghi lại kill/spare theo ID NPC, cờ `countsTowardMemory`
+- [ ] Màn hình trạng thái (LV, HP, AT, DF, EXP, Vàng)
+
+**Done khi:** thoát game → vào lại → tiếp tục đúng trạng thái tại đống lửa.
+
+---
+
+### Phase 4 – Cơ chế giải đố
+
+Mỗi cơ chế là một prefab độc lập, có thể kết nối với nhau qua sự kiện (`UnityEvent` hoặc interface `IActivatable`).
+
+- [ ] `FloorSwitch` – công tắc sàn (giữ khi có vật / người đứng lên, hoặc bấm một lần)
+- [ ] `Door` / `SpikeGate` – mở khi nhận tín hiệu
+- [ ] `PushableBlock` – đẩy theo ô lưới, viền sáng để phân biệt với tường
+- [ ] `ResetButton` – đưa các khối về vị trí ban đầu
+- [ ] `CrackedFloor` – bước lần 1 nứt, lần 2 sập → rơi xuống tầng dưới (không mất máu)
+- [ ] `TorchLight` – dùng **Light 2D** của URP: vùng sáng quanh người chơi, đuốc tắt sau 20 giây, thắp lại ở đống lửa
+- [ ] `LampPillar` – trụ đèn thắp bằng đuốc
+- [ ] `Pickup` – nhặt Chìa Khoá Cổ, mảnh phù điêu, rương đồ
+- [ ] `RelicPedestal` – đặt 3 mảnh phù điêu đúng thứ tự
+
+**Done khi:** có một scene test chứa tất cả cơ chế hoạt động đúng.
+
+---
+
+### Phase 5 – Dựng 10 level Ruins
+
+Dùng lại các prefab của Phase 1 – 4, mỗi level là 1 scene (`Ruins_L01` … `Ruins_L10`). Bảng theo dõi ở mục 4.
+
+- [ ] **L1 – Cú Ngã Vào Tàn Tích:** 2 phòng, ký hiệu điều khiển phát sáng trên sàn, công tắc mở cửa đá
+- [ ] **L2 – Hình Nộm Cổ:** đống lửa trại đầu tiên, battle tutorial (3 đợt giọt nước, 5 giây)
+- [ ] **L3 – Hành Lang Đá Rời:** phòng chữ L, 1 khối đá, 1 công tắc, nút Reset, rương Kẹo Đá
+- [ ] **L4 – Wispy:** cầu qua hồ ngầm; đạn sin từ 2 bên; ACT "Khen ngợi ánh sáng" → "Khích lệ"
+- [ ] **L5 – Phòng Bóng Tối & Ngọn Đuốc:** quảng trường tối, 3 trụ đèn, Chìa Khoá Cổ góc Tây Bắc, Dao Đồ Chơi
+- [ ] **L6 – Golem Nhỏ & Dơi Đá:** 2 địch, đá rơi dọc + sóng âm ngang; ACT "Kể chuyện cười" (Dơi) → "Nhường đường" (Golem); địch còn lại hoảng loạn nếu 1 con bị giết
+- [ ] **L7 – Mê Cung Sàn Sập & Khối Đá Đôi:** 2 tầng, bản đồ gợi ý ở tầng dưới, Dải Ruy Băng Cũ
+- [ ] **L8 – Hiệp Sĩ Mù (mini-boss):** kiếm trắng + kiếm xanh; ACT "Bước nhẹ nhàng" 3 lượt liên tiếp; NPC gợi ý trước cửa
+- [ ] **L9 – Đại Sảnh Ba Phong Ấn:** hub + 3 phòng nhỏ, 3 mảnh phù điêu, Save Point cuối trước boss
+- [ ] **L10 – Kẻ Canh Giữ Đống Tro Tàn (boss):**
+  - Giai đoạn 1 (lượt 1–3): vòng lửa trắng xoay, thu hẹp khung
+  - Giai đoạn 2 (lượt 4–6): sóng lửa ngang/dọc xen đạn xanh
+  - Làm bạn: "Trò chuyện" → "Hứa sẽ an toàn" → "Tha thứ" liên tục 6 lượt
+  - Kết thúc: lời thoại tạm biệt / trăn trối, mở cổng ra Snow, bật `ActionMemory` vĩnh viễn, màn hình "Hết demo"
+
+**Done khi:** chơi liền mạch từ L1 đến hết L10 (~35–45 phút) theo cả 2 nhánh.
+
+---
+
+### Phase 6 – Art, Audio, UI polish
+
+- [ ] Tileset Ruins pixel 8-bit (tàn tích, lá vàng, hồ ngầm, đống lửa trại), dùng **Rule Tile** từ Tilemap Extras
+- [ ] Sprite nhân vật + animation 4 hướng; sprite 6 kẻ địch (Hình Nộm, Wispy, Golem, Dơi Đá, Hiệp Sĩ Mù, Boss)
+- [ ] Nhạc: Ruins, battle thường, mini-boss, boss; SFX: bước chân, chữ chạy, trúng đạn, chọn menu, level-up, save
+- [ ] Main Menu (New Game / Continue / Quit), Pause, Game Over, Settings (âm lượng, fullscreen)
+- [ ] Hiệu ứng: rung màn hình, flash khi trúng đạn, particle lửa trại, chuyển cảnh
+
+**Done khi:** không còn sprite placeholder nào trong 10 level.
+
+---
+
+### Phase 7 – Test, cân bằng, build
+
+- [ ] Playtest **nhánh Làm bạn** (giữ LV 1, 20 HP) và **nhánh Sát sinh** (đạt ~LV 4)
+- [ ] Cân bằng damage đạn, HP kẻ địch, số lượng item hồi máu sao cho nhánh Làm bạn vẫn qua được boss L10
+- [ ] Kiểm tra L2 không thể thua; các gợi ý (L7 bản đồ, L8 câu chữ xanh) đủ rõ
+- [ ] Kiểm tra kẹt khối đá, rơi khỏi map, save/load tại mọi đống lửa
+- [ ] Viết vài EditMode test cho công thức `PlayerStats` và bảng EXP (Test Framework)
+- [ ] Build Settings → Windows x64, đặt icon / tên game, build `.exe` và chạy thử trên máy khác
+- [ ] Quay video demo / chụp ảnh cho báo cáo đồ án
+
+**Done khi:** file build chạy hết demo không lỗi, có video trình bày.
+
+---
+
+### Stretch (tuỳ chọn)
+
+Chỉ làm khi Phase 7 đã xong sớm:
+
+- [ ] Teaser **phá bức tường thứ 4**: sau boss L10, game ghi một file `.txt` (vd. `ghi_nho.txt`) vào thư mục cài game với nội dung thay đổi theo lựa chọn của người chơi. Bọc trong `try/catch`, ưu tiên ghi vào `Application.dataPath/..`, fallback `persistentDataPath`
+- [ ] Glitch UI nhẹ (shader / nhảy chữ) nếu người chơi đã tiêu diệt boss
+- [ ] Prototype Trái tim Xanh dương (trọng lực) để giới thiệu khu vực Snow
+
+---
+
+## 4. Bảng theo dõi level
+
+| Level | Tên | Loại | Cơ chế chính | Reward | Trạng thái |
+|---|---|---|---|---|---|
+| 1 | Cú Ngã Vào Tàn Tích | Giải đố | Di chuyển, tương tác Z, công tắc sàn | Mở lối vào trung tâm Ruins | ☐ |
+| 2 | Hình Nộm Cổ | Chiến đấu (tutorial) | Battle UI, FIGHT/ACT, Trái tim Đỏ | Save Point, 5 Vàng (+5 EXP) | ☐ |
+| 3 | Hành Lang Đá Rời | Giải đố | Đẩy khối, nút Reset | Kẹo Đá (+10 HP) | ☐ |
+| 4 | Wispy | Chiến đấu | ACT theo tính cách NPC, đạn sin | 10 Vàng / 8 Vàng + 10 EXP | ☐ |
+| 5 | Phòng Bóng Tối & Ngọn Đuốc | Giải đố | Tìm đồ, vùng sáng, đuốc 20s | Chìa Khoá Cổ, Dao Đồ Chơi (+3 AT) | ☐ |
+| 6 | Golem Nhỏ & Dơi Đá | Chiến đấu | 2 kẻ địch, đạn giao thoa | 18 Vàng / 15 Vàng + 22 EXP | ☐ |
+| 7 | Mê Cung Sàn Sập & Khối Đá Đôi | Giải đố | Sàn nứt, 2 tầng, đẩy 2 khối | Dải Ruy Băng Cũ (+2 DF) | ☐ |
+| 8 | Hiệp Sĩ Mù | Mini-boss | Đạn xanh (đứng yên) | 30 Vàng + Bánh Quy Cổ Đại / +35 EXP | ☐ |
+| 9 | Đại Sảnh Ba Phong Ấn | Giải đố tổng hợp | Tìm đồ + thắp lửa + đẩy đá | Mở cổng boss, Trái Tim Pha Lê Nhỏ | ☐ |
+| 10 | Kẻ Canh Giữ Đống Tro Tàn | Boss | Boss 2 giai đoạn, quyết định đạo đức | 50 Vàng / +80 EXP, mở Snow, bật ghi nhớ | ☐ |
+
+---
+
+## 5. Rủi ro & lưu ý
+
+| Rủi ro | Cách xử lý |
+|---|---|
+| Phase 2 (Battle) phình to, trễ tiến độ | Làm pattern đạn data-driven ngay từ đầu; nếu trễ, cắt bớt số pattern của creep, giữ đủ cho L8 & L10 |
+| Art chiếm quá nhiều thời gian khi làm 1 mình | Placeholder đến hết Phase 5; dùng tileset/asset pixel miễn phí có license phù hợp nếu cần |
+| Nhánh Làm bạn (LV 1, 20 HP) quá khó ở boss | Đảm bảo đủ item hồi máu trước L10 (L8, L9); test riêng nhánh này ở Phase 7 |
+| Gợi ý giải đố / ACT không đủ rõ | Mô tả trạng thái NPC phải "gợi" được hành động đúng; cho 1–2 người chơi thử mù |
+| Font tiếng Việt pixel thiếu dấu | Chọn font sớm ở Phase 1 (TextMeshPro + font pixel hỗ trợ Unicode tiếng Việt) |
+| Ghi file ra ngoài game bị antivirus / quyền ghi chặn | Chỉ là stretch goal; luôn có `try/catch` và fallback |
+
+---
+
+## 6. Phụ lục — Level curve nhân vật (nhánh Sát sinh)
+
+| LV | Tổng EXP | EXP cần thêm | HP tối đa |
+|---|---|---|---|
+| 1 | 0 | 10 | 20 |
+| 2 | 10 | 20 | 24 |
+| 3 | 30 | 40 | 28 |
+| 4 | 70 | 50 | 32 |
+| 5 – 8 | 120 – 500 | 80 – 300 | 36 – 48 |
+| 9 – 12 | 800 – 2500 | 400 – 1500 | 52 – 64 |
+| 13 – 16 | 3500 – 10000 | 1500 – 5000 | 68 – 80 |
+| 17 – 20 | 15000 – 99999 | 10000 – 49999 | 84 – 99 |
+
+Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → nhân vật đạt khoảng **LV 4–5**.
+
+---
+
+## 7. Ngoài phạm vi demo (làm sau)
+
+- Khu vực **Snow** (L11–20): câu đố trượt băng, Trái tim Xanh dương (trọng lực), Cửa hàng, Hộp cất đồ
+- Khu vực **Waterfall** (L21–30): bản đồ tàng hình, Trái tim Xanh lá (khiên 4 hướng), nhiệm vụ phụ
+- Khu vực **Magma Core** (L31–40): băng chuyền, laser, Trái tim Vàng (bắn trả), Fast Travel, glitch UI
+- Khu vực **The Citadel** (L41–50): khung chiến đấu biến dạng, boss tạo file thật trên Windows, Phán Quyết Cuối Cùng, 2 kết cục
+- Độ khó thay đổi theo `ActionMemory` (lời thoại, nhạc, sức mạnh kẻ địch)
