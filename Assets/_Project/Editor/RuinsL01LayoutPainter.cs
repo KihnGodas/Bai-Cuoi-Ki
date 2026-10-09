@@ -99,9 +99,8 @@ public static class RuinsL01LayoutPainter
         Place(root, "FloorButton", new Vector3(27.5f, 7f));
         Place(root, "Door", new Vector3(25f, 11f));
 
-        var spawn = new GameObject("PlayerSpawn");
-        spawn.transform.SetParent(root.transform, false);
-        spawn.transform.position = new Vector3(3.5f, 4f);
+        // Spawn points, player, room bounds and the sign dialogue live outside RoomGrid_L01:
+        // run "7. Setup Ruins_L01 Gameplay" (Phase1Setup) again after repainting.
 
         var cam = Camera.main;
         if (cam != null)

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854340e454193c94bb78a6b095696b14, type: 3}
+  m_Name: DLG_L01_Sign
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: 
+    text: "* (Nh\u1EEFng k\xFD hi\u1EC7u c\u1ED5 kh\u1EAFc tr\xEAn t\u1EA5m b\u1EA3ng
+      \u0111\xE1 kh\u1EBD ph\xE1t s\xE1ng...)"
+  - speaker: 
+    text: "* D\xF9ng <color=yellow>M\u0168I T\xCAN</color> ho\u1EB7c <color=yellow>WASD</color>
+      \u0111\u1EC3 di chuy\u1EC3n."
+  - speaker: 
+    text: "* Nh\u1EA5n <color=yellow>Z</color> \u0111\u1EC3 t\u01B0\u01A1ng t\xE1c,
+      <color=yellow>X</color> \u0111\u1EC3 hu\u1EF7, <color=yellow>C</color> \u0111\u1EC3
+      m\u1EDF menu."

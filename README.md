@@ -330,6 +330,9 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 2. **Build Ruins Rule Tiles + Palette**: tạo Rule Tile, tile lẻ, tile va chạm và Tile Palette
 3. **Build Ruins Prefabs**: tạo `RoomGrid` và prefab vật thể
 4. **Paint Ruins_L01 Layout**: vẽ sẵn layout Level 1 (cần mở scene `Ruins_L01` trước)
+5. **Slice Player Sprite**: cắt `Art/Sprites/Player.png` (đã tách nền; bản gốc `Player_src.png`) thành 12 frame đi 4 hướng
+6. **Build Player Prefab**: tạo `Prefabs/Player.prefab` (Rigidbody2D, collider ở chân, di chuyển, tương tác, animation)
+7. **Setup Ruins_L01 Gameplay**: tạo object `Gameplay` (SpawnPoint, RoomBounds từng phòng, lối ra cửa Bắc), đặt Player, gắn `CameraFollow` cho camera và hội thoại cho bảng chỉ dẫn. Chạy lại sau mỗi lần dùng menu 4
 
 Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè tại chỗ nên tham chiếu trong scene không bị mất.
 

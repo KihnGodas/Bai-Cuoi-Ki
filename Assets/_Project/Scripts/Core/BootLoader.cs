@@ -1,9 +1,7 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Phase 0: minimal boot loader. Opens <see cref="nextSceneName"/> on start.
-/// Phase 1 will replace this with a proper SceneLoader (fade, additive Battle, ...).
+/// Opens <see cref="nextSceneName"/> on start through <see cref="SceneLoader"/> (with fade).
 /// </summary>
 public class BootLoader : MonoBehaviour
 {
@@ -11,6 +9,6 @@ public class BootLoader : MonoBehaviour
 
     private void Start()
     {
-        SceneManager.LoadScene(nextSceneName);
+        SceneLoader.Instance.LoadScene(nextSceneName);
     }
 }
