@@ -1,0 +1,6579 @@
+fileFormatVersion: 2
+guid: bd2890ae353280e4b98a3e954c4083fd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -917101221878307312
+    second: ruins_tileset_0
+  - first:
+      213: -6119006934666344088
+    second: ruins_tileset_1
+  - first:
+      213: 7462628379408532525
+    second: ruins_tileset_2
+  - first:
+      213: 3657481085031512738
+    second: ruins_tileset_3
+  - first:
+      213: -7492229836787155243
+    second: ruins_tileset_4
+  - first:
+      213: -7040031443164594156
+    second: ruins_tileset_5
+  - first:
+      213: -2166912203304814435
+    second: ruins_tileset_6
+  - first:
+      213: -7562070234967300612
+    second: ruins_tileset_7
+  - first:
+      213: -7833732177471768738
+    second: ruins_tileset_8
+  - first:
+      213: 1983670450518568882
+    second: ruins_tileset_9
+  - first:
+      213: 4520140543376967662
+    second: ruins_tileset_10
+  - first:
+      213: 3576551378240621956
+    second: ruins_tileset_11
+  - first:
+      213: 592668530769933362
+    second: ruins_tileset_12
+  - first:
+      213: -4237311885986948081
+    second: ruins_tileset_13
+  - first:
+      213: 5828500274063300353
+    second: ruins_tileset_14
+  - first:
+      213: -7148019403637448913
+    second: ruins_tileset_15
+  - first:
+      213: -7993827226878118054
+    second: ruins_tileset_16
+  - first:
+      213: 6648907039895781257
+    second: ruins_tileset_17
+  - first:
+      213: 3023158912785273403
+    second: ruins_tileset_18
+  - first:
+      213: 8973079308955557458
+    second: ruins_tileset_19
+  - first:
+      213: 8861911869601826748
+    second: ruins_tileset_20
+  - first:
+      213: -6282959776123400915
+    second: ruins_tileset_21
+  - first:
+      213: -5835243214674227080
+    second: ruins_tileset_22
+  - first:
+      213: 1299616542252306514
+    second: ruins_tileset_23
+  - first:
+      213: -1138909481725945308
+    second: ruins_tileset_24
+  - first:
+      213: -7077118746697661245
+    second: ruins_tileset_25
+  - first:
+      213: -6842885905228385115
+    second: ruins_tileset_26
+  - first:
+      213: 8299899114524831512
+    second: ruins_tileset_27
+  - first:
+      213: -5647861589051229927
+    second: ruins_tileset_28
+  - first:
+      213: -5855752836008538520
+    second: ruins_tileset_29
+  - first:
+      213: -3407592961781277422
+    second: ruins_tileset_30
+  - first:
+      213: -7751389775655160740
+    second: ruins_tileset_31
+  - first:
+      213: -1123762695735828437
+    second: ruins_tileset_32
+  - first:
+      213: 2780004554262155111
+    second: ruins_tileset_33
+  - first:
+      213: 8629164265621396585
+    second: ruins_tileset_34
+  - first:
+      213: -28844728980803056
+    second: ruins_tileset_35
+  - first:
+      213: -8164700751910884029
+    second: ruins_tileset_36
+  - first:
+      213: -5802770126017043378
+    second: ruins_tileset_37
+  - first:
+      213: 5885162370401421458
+    second: ruins_tileset_38
+  - first:
+      213: 6117955532135869390
+    second: ruins_tileset_39
+  - first:
+      213: 5673635191932063655
+    second: ruins_tileset_40
+  - first:
+      213: 8732977376044869224
+    second: ruins_tileset_41
+  - first:
+      213: -5685963962880872675
+    second: ruins_tileset_42
+  - first:
+      213: 8075989329689940636
+    second: ruins_tileset_43
+  - first:
+      213: -1070606747958223214
+    second: ruins_tileset_44
+  - first:
+      213: -818902910821690157
+    second: ruins_tileset_45
+  - first:
+      213: 5784904985148230889
+    second: ruins_tileset_46
+  - first:
+      213: 6901362693055260117
+    second: ruins_tileset_47
+  - first:
+      213: 5419790706628055236
+    second: ruins_tileset_48
+  - first:
+      213: 2706012229459438340
+    second: ruins_tileset_49
+  - first:
+      213: 2411341922152528415
+    second: ruins_tileset_50
+  - first:
+      213: -5039374857257104240
+    second: ruins_tileset_51
+  - first:
+      213: -4075333016767952146
+    second: ruins_tileset_52
+  - first:
+      213: -7503860820968817434
+    second: ruins_tileset_53
+  - first:
+      213: 5865644330140123876
+    second: ruins_tileset_54
+  - first:
+      213: -3137823966004672027
+    second: ruins_tileset_55
+  - first:
+      213: -4377280842131214565
+    second: ruins_tileset_56
+  - first:
+      213: -2161352656638673717
+    second: ruins_tileset_57
+  - first:
+      213: -8402491964872445853
+    second: ruins_tileset_58
+  - first:
+      213: -2890819806000252853
+    second: ruins_tileset_59
+  - first:
+      213: 4294404297869121331
+    second: ruins_tileset_60
+  - first:
+      213: -2610385739494456163
+    second: ruins_tileset_61
+  - first:
+      213: 1357542815239018532
+    second: ruins_tileset_62
+  - first:
+      213: -8483347732222201401
+    second: ruins_tileset_63
+  - first:
+      213: 5080948607309642547
+    second: ruins_tileset_64
+  - first:
+      213: 99163351140722007
+    second: ruins_tileset_65
+  - first:
+      213: -7988337018862865275
+    second: ruins_tileset_66
+  - first:
+      213: -3178789935818724832
+    second: ruins_tileset_67
+  - first:
+      213: 7724452441844562968
+    second: ruins_tileset_68
+  - first:
+      213: 8479550435876102399
+    second: ruins_tileset_69
+  - first:
+      213: 5444016577153760754
+    second: ruins_tileset_70
+  - first:
+      213: -5327925155786662514
+    second: ruins_tileset_71
+  - first:
+      213: 8866202676787620182
+    second: ruins_tileset_72
+  - first:
+      213: -1543343570351033029
+    second: ruins_tileset_73
+  - first:
+      213: 2204725545828363265
+    second: ruins_tileset_74
+  - first:
+      213: 522778869761933380
+    second: ruins_tileset_75
+  - first:
+      213: -2002822306626917944
+    second: ruins_tileset_76
+  - first:
+      213: 3052453624626178837
+    second: ruins_tileset_77
+  - first:
+      213: -2641275411511129370
+    second: ruins_tileset_78
+  - first:
+      213: 4024696427146024551
+    second: ruins_tileset_79
+  - first:
+      213: 239573239115189553
+    second: ruins_tileset_80
+  - first:
+      213: 5867079643605195368
+    second: ruins_tileset_81
+  - first:
+      213: 6770091534381151890
+    second: ruins_tileset_82
+  - first:
+      213: -8047342528144027336
+    second: ruins_tileset_83
+  - first:
+      213: 3624027605217296287
+    second: ruins_tileset_84
+  - first:
+      213: 7796764941385495850
+    second: ruins_tileset_85
+  - first:
+      213: 8676544303523400856
+    second: ruins_tileset_86
+  - first:
+      213: 2655633185678089161
+    second: ruins_tileset_87
+  - first:
+      213: -4266240184341270879
+    second: ruins_tileset_88
+  - first:
+      213: -1044831012344303915
+    second: ruins_tileset_89
+  - first:
+      213: -5212009165384796502
+    second: ruins_tileset_90
+  - first:
+      213: -6653631649611750907
+    second: ruins_tileset_91
+  - first:
+      213: 1139382810148487821
+    second: ruins_tileset_92
+  - first:
+      213: 7525818342463745847
+    second: ruins_tileset_93
+  - first:
+      213: 7093532420985113743
+    second: ruins_tileset_94
+  - first:
+      213: 4208041329390306141
+    second: ruins_tileset_95
+  - first:
+      213: 8657452842689710574
+    second: ruins_tileset_96
+  - first:
+      213: -4997906601083624737
+    second: ruins_tileset_97
+  - first:
+      213: 664691530881055220
+    second: ruins_tileset_98
+  - first:
+      213: 4113600039954753166
+    second: ruins_tileset_99
+  - first:
+      213: 6617826179387071106
+    second: ruins_tileset_100
+  - first:
+      213: -2866412431670184632
+    second: ruins_tileset_101
+  - first:
+      213: 1808602018816852603
+    second: ruins_tileset_102
+  - first:
+      213: -3409852864063571430
+    second: ruins_tileset_103
+  - first:
+      213: -341056054490832618
+    second: ruins_tileset_104
+  - first:
+      213: 9162463727612368350
+    second: ruins_tileset_105
+  - first:
+      213: 1826069565840080102
+    second: ruins_tileset_106
+  - first:
+      213: -8535959292590708877
+    second: ruins_tileset_107
+  - first:
+      213: 5767843154621572735
+    second: ruins_tileset_108
+  - first:
+      213: 6697565965305903632
+    second: ruins_tileset_109
+  - first:
+      213: -1010310847893013870
+    second: ruins_tileset_110
+  - first:
+      213: 2185818801719925240
+    second: ruins_tileset_111
+  - first:
+      213: 4140443375359874463
+    second: ruins_tileset_112
+  - first:
+      213: -8940320299347412439
+    second: ruins_tileset_113
+  - first:
+      213: -7798368424105615327
+    second: ruins_tileset_114
+  - first:
+      213: 7038447521464892954
+    second: ruins_tileset_115
+  - first:
+      213: -8173341764106052739
+    second: ruins_tileset_116
+  - first:
+      213: 2921896433298243567
+    second: ruins_tileset_117
+  - first:
+      213: -8122189893033545995
+    second: ruins_tileset_118
+  - first:
+      213: -3621310960973999944
+    second: ruins_tileset_119
+  - first:
+      213: -6651060553136052470
+    second: ruins_tileset_120
+  - first:
+      213: 6063503689614188269
+    second: ruins_tileset_121
+  - first:
+      213: -5188077869742074395
+    second: ruins_tileset_122
+  - first:
+      213: 1678826965405124393
+    second: ruins_tileset_123
+  - first:
+      213: -7731745501923791022
+    second: ruins_tileset_124
+  - first:
+      213: 4076913747573456778
+    second: ruins_tileset_125
+  - first:
+      213: -1681764318455529206
+    second: ruins_tileset_126
+  - first:
+      213: 4415207017801696089
+    second: ruins_tileset_127
+  - first:
+      213: -8127255483677108388
+    second: ruins_tileset_128
+  - first:
+      213: -8940624877632719393
+    second: ruins_tileset_129
+  - first:
+      213: 4370529224700648973
+    second: ruins_tileset_130
+  - first:
+      213: 6906230026757453714
+    second: ruins_tileset_131
+  - first:
+      213: 2142304065470264854
+    second: ruins_tileset_132
+  - first:
+      213: 5832650352806008768
+    second: ruins_tileset_133
+  - first:
+      213: -1658368059273263210
+    second: ruins_tileset_134
+  - first:
+      213: -3843740545090897639
+    second: ruins_tileset_135
+  - first:
+      213: 7024562135744032873
+    second: ruins_tileset_136
+  - first:
+      213: -422660639848130192
+    second: ruins_tileset_137
+  - first:
+      213: -2426818150461035780
+    second: ruins_tileset_138
+  - first:
+      213: -8093939760252896321
+    second: ruins_tileset_139
+  - first:
+      213: 2998285042106069399
+    second: ruins_tileset_140
+  - first:
+      213: 6178301791559171998
+    second: ruins_tileset_141
+  - first:
+      213: -1459003950653728534
+    second: ruins_tileset_142
+  - first:
+      213: 960157890352994866
+    second: ruins_tileset_143
+  - first:
+      213: -616616901221056031
+    second: ruins_tileset_144
+  - first:
+      213: 581524278800360653
+    second: ruins_tileset_145
+  - first:
+      213: -2665159006818027828
+    second: ruins_tileset_146
+  - first:
+      213: 151908276684296094
+    second: ruins_tileset_147
+  - first:
+      213: 1297696642587570353
+    second: ruins_tileset_148
+  - first:
+      213: 1865916458972422562
+    second: ruins_tileset_149
+  - first:
+      213: 9055164945026915775
+    second: ruins_tileset_150
+  - first:
+      213: -4876653425362458817
+    second: ruins_tileset_151
+  - first:
+      213: 4377228260463479169
+    second: ruins_tileset_152
+  - first:
+      213: -7640566830568726007
+    second: ruins_tileset_153
+  - first:
+      213: -4731365921615857924
+    second: ruins_tileset_154
+  - first:
+      213: -5993632385226305103
+    second: ruins_tileset_155
+  - first:
+      213: 3693878484384616101
+    second: ruins_tileset_156
+  - first:
+      213: -5195548796339973733
+    second: ruins_tileset_157
+  - first:
+      213: -7859283446364376169
+    second: ruins_tileset_158
+  - first:
+      213: -5146975128072425322
+    second: ruins_tileset_159
+  - first:
+      213: 756745226019262259
+    second: ruins_tileset_160
+  - first:
+      213: -8085631129702232928
+    second: ruins_tileset_161
+  - first:
+      213: 7638784146154838112
+    second: ruins_tileset_162
+  - first:
+      213: -1368059223688227978
+    second: ruins_tileset_163
+  - first:
+      213: -1931114857943008317
+    second: ruins_tileset_164
+  - first:
+      213: -6586989616496792874
+    second: ruins_tileset_165
+  - first:
+      213: 3118534350340105562
+    second: ruins_tileset_166
+  - first:
+      213: 3010627508550105277
+    second: ruins_tileset_167
+  - first:
+      213: 6540186171966164124
+    second: ruins_tileset_168
+  - first:
+      213: -8188427377331840340
+    second: ruins_tileset_169
+  - first:
+      213: 461840273621735286
+    second: ruins_tileset_170
+  - first:
+      213: -4698857901177814806
+    second: ruins_tileset_171
+  - first:
+      213: 5634345070571259725
+    second: ruins_tileset_172
+  - first:
+      213: -6673915023562853060
+    second: ruins_tileset_173
+  - first:
+      213: 8798589877955834626
+    second: ruins_tileset_174
+  - first:
+      213: 1375111371654285888
+    second: ruins_tileset_175
+  - first:
+      213: -3878533321540894282
+    second: ruins_tileset_176
+  - first:
+      213: -8124087202310163475
+    second: ruins_tileset_177
+  - first:
+      213: -4419289294932700280
+    second: ruins_tileset_178
+  - first:
+      213: -7662948288602376108
+    second: ruins_tileset_179
+  - first:
+      213: 7355363310659393407
+    second: ruins_tileset_180
+  - first:
+      213: 5464976052391212043
+    second: ruins_tileset_181
+  - first:
+      213: -6312262912457332939
+    second: ruins_tileset_182
+  - first:
+      213: -1954724347667814705
+    second: ruins_tileset_183
+  - first:
+      213: -9043095300350109916
+    second: ruins_tileset_184
+  - first:
+      213: -1026540761732392032
+    second: ruins_tileset_185
+  - first:
+      213: -2040534886764446802
+    second: ruins_tileset_186
+  - first:
+      213: -4760198219052253886
+    second: ruins_tileset_187
+  - first:
+      213: 1327855021306698589
+    second: ruins_tileset_188
+  - first:
+      213: 3637031592228701406
+    second: ruins_tileset_189
+  - first:
+      213: 8017906004410769593
+    second: ruins_tileset_190
+  - first:
+      213: 2798108510788875638
+    second: ruins_tileset_191
+  - first:
+      213: -3305721127660520015
+    second: ruins_tileset_192
+  - first:
+      213: -306487062239360628
+    second: ruins_tileset_193
+  - first:
+      213: -3579451383970508265
+    second: ruins_tileset_194
+  - first:
+      213: 4817044939590654694
+    second: ruins_tileset_195
+  - first:
+      213: 254118111882331730
+    second: ruins_tileset_196
+  - first:
+      213: 8925792258686815081
+    second: ruins_tileset_197
+  - first:
+      213: 5147498729267220096
+    second: ruins_tileset_198
+  - first:
+      213: -8299251060666045983
+    second: ruins_tileset_199
+  - first:
+      213: 633618340263925458
+    second: ruins_tileset_200
+  - first:
+      213: -8078972875264827945
+    second: ruins_tileset_201
+  - first:
+      213: 2904234478934316966
+    second: ruins_tileset_202
+  - first:
+      213: -5167878438843414469
+    second: ruins_tileset_203
+  - first:
+      213: -8878891272276842756
+    second: ruins_tileset_204
+  - first:
+      213: -7657009532607751157
+    second: ruins_tileset_205
+  - first:
+      213: -2596575904809347502
+    second: ruins_tileset_206
+  - first:
+      213: 7347008174367557360
+    second: ruins_tileset_207
+  - first:
+      213: -2945180731398081986
+    second: ruins_tileset_208
+  - first:
+      213: -2072394108801244547
+    second: ruins_tileset_209
+  - first:
+      213: -452169760178657991
+    second: ruins_tileset_210
+  - first:
+      213: -2626517071729150191
+    second: ruins_tileset_211
+  - first:
+      213: 6652340208379776810
+    second: ruins_tileset_212
+  - first:
+      213: 8874844496014020749
+    second: ruins_tileset_213
+  - first:
+      213: 4725020941361793210
+    second: ruins_tileset_214
+  - first:
+      213: 6498393768959144530
+    second: ruins_tileset_215
+  - first:
+      213: -4512853644167310858
+    second: ruins_tileset_216
+  - first:
+      213: 502463209335615461
+    second: ruins_tileset_217
+  - first:
+      213: -5945246646024776248
+    second: ruins_tileset_218
+  - first:
+      213: -3633395090163495012
+    second: ruins_tileset_219
+  - first:
+      213: -5321427472252599009
+    second: ruins_tileset_220
+  - first:
+      213: 8987420604043495034
+    second: ruins_tileset_221
+  - first:
+      213: 4633648686411848739
+    second: ruins_tileset_222
+  - first:
+      213: -2238381950186175825
+    second: ruins_tileset_223
+  - first:
+      213: -2564252743579692359
+    second: ruins_tileset_224
+  - first:
+      213: -5573170399224831527
+    second: ruins_tileset_225
+  - first:
+      213: -2640377813059345789
+    second: ruins_tileset_226
+  - first:
+      213: 1419322180223682369
+    second: ruins_tileset_227
+  - first:
+      213: 8563953547044133980
+    second: ruins_tileset_228
+  - first:
+      213: 6275732658803931739
+    second: ruins_tileset_229
+  - first:
+      213: -8798440232797998844
+    second: ruins_tileset_230
+  - first:
+      213: -1982333871823365617
+    second: ruins_tileset_231
+  - first:
+      213: 8169673989166344112
+    second: ruins_tileset_232
+  - first:
+      213: 3008308007333578873
+    second: ruins_tileset_233
+  - first:
+      213: -6108796993354165434
+    second: ruins_tileset_234
+  - first:
+      213: -8187599575969598415
+    second: ruins_tileset_235
+  - first:
+      213: -644890466363185592
+    second: ruins_tileset_236
+  - first:
+      213: -8939944332289518657
+    second: ruins_tileset_237
+  - first:
+      213: 4714457300840815417
+    second: ruins_tileset_238
+  - first:
+      213: -8131703579999516610
+    second: ruins_tileset_239
+  - first:
+      213: -68573643663894825
+    second: ruins_tileset_240
+  - first:
+      213: -1934319438079506722
+    second: ruins_tileset_241
+  - first:
+      213: -8786645033688581315
+    second: ruins_tileset_242
+  - first:
+      213: 2387646302694035641
+    second: ruins_tileset_243
+  - first:
+      213: -8971316626523687422
+    second: ruins_tileset_244
+  - first:
+      213: 4304549762272336080
+    second: ruins_tileset_245
+  - first:
+      213: -1916843970976790260
+    second: ruins_tileset_246
+  - first:
+      213: -7768420061004144921
+    second: ruins_tileset_247
+  - first:
+      213: -5238275793163021482
+    second: ruins_tileset_248
+  - first:
+      213: -6275156987035707067
+    second: ruins_tileset_249
+  - first:
+      213: -3067685072049665834
+    second: ruins_tileset_250
+  - first:
+      213: -9076287437089170953
+    second: ruins_tileset_251
+  - first:
+      213: 5465804607288403905
+    second: ruins_tileset_252
+  - first:
+      213: -5614284221672538670
+    second: ruins_tileset_253
+  - first:
+      213: 1242922121118904909
+    second: ruins_tileset_254
+  - first:
+      213: 2780873612880898912
+    second: ruins_tileset_255
+  - first:
+      213: 3756991734206602885
+    second: ruins_tileset_256
+  - first:
+      213: 4631439636776489777
+    second: ruins_tileset_257
+  - first:
+      213: -8563905136910789819
+    second: ruins_tileset_258
+  - first:
+      213: 8238458833829503342
+    second: ruins_tileset_259
+  - first:
+      213: 3806649661764368167
+    second: ruins_tileset_260
+  - first:
+      213: 7650505386345366811
+    second: ruins_tileset_261
+  - first:
+      213: -7685616015629721520
+    second: ruins_tileset_262
+  - first:
+      213: 6038525239095143674
+    second: ruins_tileset_263
+  - first:
+      213: 665833780503149033
+    second: ruins_tileset_264
+  - first:
+      213: 7900454384160722044
+    second: ruins_tileset_265
+  - first:
+      213: -6733793113629447402
+    second: ruins_tileset_266
+  - first:
+      213: -4562450694927182118
+    second: ruins_tileset_267
+  - first:
+      213: -3450882689968152060
+    second: ruins_tileset_268
+  - first:
+      213: -2558418418491629478
+    second: ruins_tileset_269
+  - first:
+      213: -873293133795216511
+    second: ruins_tileset_270
+  - first:
+      213: 6243569270767362416
+    second: ruins_tileset_271
+  - first:
+      213: 652419414766738764
+    second: ruins_tileset_272
+  - first:
+      213: -9028391286789626524
+    second: ruins_tileset_273
+  - first:
+      213: 2619038093852451910
+    second: ruins_tileset_274
+  - first:
+      213: -4340158143437698098
+    second: ruins_tileset_275
+  - first:
+      213: 8078764916730280077
+    second: ruins_tileset_276
+  - first:
+      213: 7377496184691325584
+    second: ruins_tileset_277
+  - first:
+      213: 3787683483146475742
+    second: ruins_tileset_278
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ruins_r00_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37cdb864d0b80c24d9a9b2e9a99b672c
+      internalID: -537092903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b674dcb7cbd75bb40a94fd27741a6364
+      internalID: 1102320364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce9465b57ca9a246ad438623d8b7d97
+      internalID: 222656534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7adf85b6b3112234ba09f519ec61e77e
+      internalID: -1348570591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff3682623abc6047aaf65c29b876741
+      internalID: -1582212977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 152c47aa1905c3f488245c1effb43902
+      internalID: 801032699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3379e0f1942c1364fac5e410c2c59322
+      internalID: -83619847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e97847b6220efd40bedd1bc58c5661e
+      internalID: -954366813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201541281f2202440995931a26b09749
+      internalID: 991483153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4bec34e43e936d4dbe33fc2167dcfa7
+      internalID: -1732788779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6fd056a07ef793418a092ee624e2b45
+      internalID: -729068904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c11031cc8b68cb4cb858f6884df099b
+      internalID: 841157977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b48903a83ce1ce945920248cb8210ec5
+      internalID: 889410558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80fff6b0fd1695642b95a7e39541ef0e
+      internalID: 1195329532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97202a9cf1065ad4dba01a2952903460
+      internalID: 474474790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c34a8ad934588d4498409ab6bfc8ab9
+      internalID: 1374182255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 240a2ebea37a02745b2e978a9d5761f5
+      internalID: -1155743992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e82ae6770265194ba4b08393e68dd75
+      internalID: -1930695400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eb860f544c632348bd5ccec9e159cb7
+      internalID: 2047028669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e223a0fc7f1f44da37ff574b4fc1e0
+      internalID: 1153096980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7560c1abe5d93e34aac4022ad68dc861
+      internalID: -436375886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cfbb62968760b940b6227e85055475f
+      internalID: -631046922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85506c7b91bdd1840b53fde737fe9b04
+      internalID: 61171914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6889e46aa22ef04d837db6ccb3f92f7
+      internalID: -593289807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc3dfb711bed93b47b69ce99d7af1eb8
+      internalID: -603861408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3cbbcf5b68235447a958cf74ffb4b74
+      internalID: 1080784514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9effee3a7ca911a4abeb5679098022b4
+      internalID: 42971136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89c75ae013ce7424e9d5782adc5e096d
+      internalID: 251799458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 890fb509373dad24fb20861cd2dc8ecf
+      internalID: -1703001955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49f85f996a4b7354a9f8a064303fd54f
+      internalID: -173807709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 468db69e02672f7479f164f6b8affd6b
+      internalID: -1894768740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r00_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 889
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0daba0c24c6d66942907c14bfa5a6036
+      internalID: 1104298609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb511b2e53ec1cd45ac7687027b993a8
+      internalID: 2862877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc14f249918625c4a8f3c33fbb1405c4
+      internalID: 295894217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f85e6624b5c6f041861cc862977510e
+      internalID: 1838725182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7634448373cae4f8bb519971fab1c2
+      internalID: -1504393654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dc5f8b252681684ea446e5fe4cd56a0
+      internalID: -17901475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8fc664921075ea44aa3e4c33c2ca2ec
+      internalID: 1957591930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd56ee13ca12bd4b9aec5edcd971760
+      internalID: 1032559284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a3a8d3d387be044a2c0c865aedac52
+      internalID: 1514408542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c36053fddd32240a09a6c9155d5555
+      internalID: -1030080411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5fba132eedaebb4988c49d6c71db0d8
+      internalID: 1391507057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a528c92c30086545893b14ad3ee44c7
+      internalID: 49958449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a624539e8583f4c8809333dc352ffe
+      internalID: 2030424795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bbe537db4103b84d961c7a9ba81585a
+      internalID: -1982620915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db512f1683163643a5bb0cc4b6804d5
+      internalID: 1893306610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53bef237b7132914d8018f26aaa156fb
+      internalID: -503275991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c2d7f3f202d6247ba23099bba8e601
+      internalID: -1359356735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0160c0f82e6dbfd4b8c3319569abbaa4
+      internalID: -329370597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 323c49415007b414383ee4d9afbaa193
+      internalID: 205473663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f9b1eb46be1e7468a0b49ebcaf906d
+      internalID: 623254427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413a19460513fc341a4a4c43884d9f11
+      internalID: -248755031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3a75d94dfef5b41bc52ae9a75d07c7
+      internalID: 2130699649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce5648262718e841b175f17f57eed3b
+      internalID: 1831821141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b5eaa5882dc15d4abf6df59f9b421c1
+      internalID: 1262188522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b82bd9aa81582f34e8c6bf2cd6e0f6f9
+      internalID: -449091700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c24b6169d6566b4ebfd7d92b7e737ec
+      internalID: -538394045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87fd4b1a83c73004393499722adb3493
+      internalID: -1405868619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9e3fd33c1ee1224895d09ed1e8b75ce
+      internalID: -461547415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc1814a9653bdf449b5264116d923c5b
+      internalID: 1379025690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81d604f8accd995408d8f78da12c803b
+      internalID: 778753880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3088af0814f52614fb9cc65807f372ed
+      internalID: -705520851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb41590922af61c4caef2745f1987d9c
+      internalID: 209770023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r01_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 868
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67743e6b62cee834fbeaf553b8cebbdb
+      internalID: -2029695088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c8f82cfd95aa844941c647c92e0ca7
+      internalID: -1611930511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028b965c8f86fb54b96d9631d8276563
+      internalID: -1204333174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f244ee79e34ae748adf0f11f39d408c
+      internalID: -360446674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 252e11db5c1610946b77213c6e278b5e
+      internalID: 960572279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d11f686e72c160d408e21cfa3436e7fc
+      internalID: -491942579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b639279b5ba8e543a5f1746ac6d898c
+      internalID: 1378613974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eba09cbc94d68e34ca568724582e01e1
+      internalID: -1826662458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c28396f3a8be4dc4da2157559d0356c2
+      internalID: -1707467218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdff473b4c5e676498e8fb49aacc0770
+      internalID: 1739406864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb3ade7d8bb69d84f803027805bdb76c
+      internalID: 1714270885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da646034a66106428e1136ad5d524a6
+      internalID: 730382841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b4a4574e1cf1b41b9baadb57e64a2f
+      internalID: -1198439806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 880ca8d7b57e56c4c8889c872920af2a
+      internalID: -1758077619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea06c41e944b034b8051445266dd175
+      internalID: -1573141248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681a15f6d863aa74bb02da50d651b650
+      internalID: 1691391681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 584c8981fe699d34fbdb7ee13b992e98
+      internalID: -271906970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a8bbc08587c5d43acbb44feed7ee0f
+      internalID: -2044007620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69c3075a1a99c634fbd1e1c5030579b3
+      internalID: 1270336940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a66d82af24a1d54db7696e0fc83cce3
+      internalID: -1692442690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d12eddbddc77e84994c3168f165bcdd
+      internalID: -74389276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78bbebd73ff85cf42917c20a2a6a1e80
+      internalID: 620343536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ff662a4f0c62e4f89d8d0e40c2d40c
+      internalID: -1960308676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dba8f36eb13398343add444e7e098268
+      internalID: -1681547262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7d733b0bedbdcf4db6b3e9b10ba92b7
+      internalID: -106772700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9618a44141ac0343a7696f59cd71ff7
+      internalID: -1246868079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d583c217567f7bb47aa8bb7957e74f94
+      internalID: 2118991482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0623ebdd0ad5df149ac11b580b5de25e
+      internalID: -1364454683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97f02f6509da582459cbc4d26c6f37b9
+      internalID: 812472722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed8bd2ac09eac5145a77fd3913c71006
+      internalID: -1967239026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38466a43f8ea84a42bf817d333fa7ba1
+      internalID: -1519623999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14dd84ef81a84924f938b39d3dd48c70
+      internalID: -1297878875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r02_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 847
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f337637f81b09f64286006323353ffaf
+      internalID: -1467068550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb25652d91673934a8caf984c30f3911
+      internalID: 1909856692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae3a3403a6cfcac4aabcf3744b19e9bc
+      internalID: 940869614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f01386247f79029428037b53fbc32852
+      internalID: 1471384529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d66c2d0495de024f8531f27111ab38f
+      internalID: 751916418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc62ff0452dfa604887865d1561519a8
+      internalID: -1841459039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9fd850fd7a1c941bf124b88a533c54
+      internalID: -315253982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42bd5b17ccd968043a95c07f490eb573
+      internalID: -1438950965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b50357f4c7836541a6e759a1b843cf0
+      internalID: 1671079627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f83950f0657d5404ea1cf3568dd2af9d
+      internalID: 385320683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba05829ca7ecccd4091409fe09313b06
+      internalID: 1196086365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26000d0b8aea0674bb78e7b893d6ffc4
+      internalID: 1491536612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0982b665cac183f4abda52b7bc6722bc
+      internalID: 453609525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78bdfe31992b33c4dae71ced5a0ceb0e
+      internalID: -847310802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af164dd747adcb84395f634bf680c2a7
+      internalID: -1151067370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3545125ca6911ae4ebb86b6f38f87298
+      internalID: 1476604248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d7fe9e55cb3864bae42c993bc8cc00
+      internalID: -636194210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a40105d1979315148a6b9a3c47d69580
+      internalID: 884115871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96f1971487b7c041abc8983145be410
+      internalID: -1878448620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d9e04c5dad0204eb35e3de45c55a64
+      internalID: 1328878914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ead4b2d610582cf4c9d2a6de4a51b6c0
+      internalID: 799498671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd53c598b9496774fb008d525aa28e1a
+      internalID: 804626218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5c53d442d7d8794b8bdf4ea181297f9
+      internalID: 751263355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff47ecce6ed835449f8eb02168b6496
+      internalID: 209938836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e4b50de4de479e478a8dbe03c41a122
+      internalID: -484403112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 907caef835d040d40bc62c01a14e59d2
+      internalID: -1586468260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ac2e4a87a9f7c49a5569927b017e33
+      internalID: 977176753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d5a79737a6579742989beb743803d8e
+      internalID: -66655288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e20fb1df642d647abb94c62582e455
+      internalID: -2031717546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85bc5ff8d73e4e2479636bf0cc72d8e6
+      internalID: -198223470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 848f023d05865904e8e3b8430601fc50
+      internalID: -1337291906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37f88e269cb39d941944a2af88a93d56
+      internalID: -967977053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r03_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 826
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee3308fcf6c30a44e9806e47fb453465
+      internalID: 758747840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82312b9f6d8870c4da4bf6980042b71c
+      internalID: 1338460527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c12116a00b11c8468fe6c6a9461e5b7
+      internalID: -1754267902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e813b4aa46db8ae4a91ca4cdf6d03e53
+      internalID: 1442527135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de258617f6e67f44e893d8c0ca880d80
+      internalID: -2063923444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d7db4d7322cbe9489b3dc3d694391e5
+      internalID: 963280977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74aee5f56b233784b947638b4d6ed9c3
+      internalID: -626071170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28ae2d0a6e355504aba59f616ea36c67
+      internalID: 2098900376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c3dd7530017b4542828dea732da2412
+      internalID: -450563443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 066097e280eb96d4c9cfd86db7b2afa6
+      internalID: 656084543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8353eafb53051e5439dc5d9147551048
+      internalID: -1275034074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f2c6676dc4ec4d438b48f1df65e90f3
+      internalID: -70428035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca2c2b8442c166f49ad38b2b8c9be6c2
+      internalID: -302351979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2f29d22e6a3c9d4bbc527189064a973
+      internalID: 57363683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c064c1265a28d69408c1dd9a4180ad93
+      internalID: -850652875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460ad0dda9a244a4ca68c80bfc6b572a
+      internalID: -1586686179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95a6250c6727e90468e6419b02e45d5e
+      internalID: 897543229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b51f33e48d72bfb4b96492b2de406e31
+      internalID: -2077377555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b793e0bbda91d41ac3e6c388b34f2b
+      internalID: -936766987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae2595873cf20347974eb3b2a43f278
+      internalID: -398356115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ba2143215e8094ba367706735bf2c9
+      internalID: 1737807902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7904fd35ee39aea419a991588b5b13da
+      internalID: -1398242968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b341b58db163c624fac20fdfeff90145
+      internalID: -835169791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff091cc9f603be247a5637dfb1315618
+      internalID: 266649300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a814057944498124aaa0ad6eb1042de7
+      internalID: 1997213903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56336048a4782c48a8b2c7424b608b9
+      internalID: -943557458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e077a1446fda71d41bd9022085ef1099
+      internalID: -505074459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec61d2dcbe0dad1488ca24087dc5b512
+      internalID: 2142353770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae56eb42f0893de40a1e79dc16fd2095
+      internalID: 909002228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7b9582beae59d4eba5cde4852e4f3e
+      internalID: -1594032232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6341120a009741a45a9229be3ee44b0c
+      internalID: 756652868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 768dd5933a7d28e46abe617cedd9e93a
+      internalID: 975877848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r04_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 805
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c241873c8ecb2cf478045f9c896d179f
+      internalID: -104680065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c57bc42a3d7ba134ca2a3bde323605b1
+      internalID: 862111856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6751de492480de45a7164820c8b178d
+      internalID: -1861462494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb7cb9ad73e5d54fbc3d0a8fae8ff0f
+      internalID: -1389045237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf38180d44ef35448f9bf9f9eee27aa
+      internalID: -10330004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bc0e975b8ce4ed49a753a702f480c13
+      internalID: -1356910527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24f14dc505bb008439c4c6b5371d137c
+      internalID: -184931794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028531532b63c294a905a3aadb29bb60
+      internalID: -1668415219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f1fcee43c51734c88df80291025e4b
+      internalID: -550574435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e31f7f6acd0971044ae06928330d999c
+      internalID: -827782099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6023707154783f841a57f586ad58f2ab
+      internalID: 1085106188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3afa7afa20f9c9745bfbecd405216eb3
+      internalID: -985770764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5610a2e64c83e7846aa9f48d27c3f257
+      internalID: 462400937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c430f53a6922c7b4786907aa9a173307
+      internalID: 1824084136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9955f8ab6e4084785ee7e62d1ac14f
+      internalID: -590100815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce27e145365df174090417b3e861e0c6
+      internalID: 2004312617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c997c8c82782b042a35098fa2a066bd
+      internalID: 779510413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 615a87ee026ec3b40b9d6aa20fd93218
+      internalID: -1891238546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24de8618c4ca9974095bcc8f94473008
+      internalID: 1022172287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a090b02560334714891af99399c0dedd
+      internalID: -908882267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e94d225007ba9bf42b39f64ecd3e99ff
+      internalID: -1230672128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057af8f6355d6304c9cd6151ebfa9bcd
+      internalID: -1763559423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8422e38b274314143bdacd67cbfe9e0b
+      internalID: -1074247663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 838df46ace225c6429b432a8482761f9
+      internalID: 1176034362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e8efe56ea66384ebd99eb36f106b3e
+      internalID: 1957028655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80be42f2bc826ea4e88c5fed196ce392
+      internalID: 523237028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9fe2210d9a0874a8180ee7dd3a70c4
+      internalID: 719685688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3540bb9c872d0534085e96580f1bbcab
+      internalID: 1783659735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db255fa96470c264cb503f08bfe27a24
+      internalID: -514541992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e05d5cf076d85894fb5c8609b4a91918
+      internalID: -1370004623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9676cf39731012c4080e0aba2210268b
+      internalID: -1793891184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f11fcaaca010de642876e25ab67b6dc6
+      internalID: -1705387920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r05_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 784
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 931afe424733eaa448cc0f1ce1a20973
+      internalID: -463307109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c00
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15216db7d0e84d747b6d69ff4f18ef2f
+      internalID: -1908186673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c01
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a81f848c032f0248a6fa58fb4aac01a
+      internalID: -1069699956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c02
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b535c0c00c076f34c8147a18612a8f89
+      internalID: 1831320901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9be80fb673b14c94da8854dffa000b7b
+      internalID: 912542324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c04
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0d2ae59db218aa488f5782eda49fa88
+      internalID: 938297649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c05
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb70a94905f35d4990ed259bf945848
+      internalID: 2120090589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c06
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8bcc1e258f71224e9635826cc0132ef
+      internalID: 986970451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c07
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 348ca3c707e53fe4abe3535ba9751db3
+      internalID: -1951985081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c08
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141cb884f02a8614ba1e3388ba8e9399
+      internalID: 1319100822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c09
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71a51bceb06861a439c3956fcd32793c
+      internalID: -1601958069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c10
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262afa3c0121ae94ab2ce6e51bedc6d7
+      internalID: 1138368969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c11
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 041fa2ec34f854547994ec213d0c9abf
+      internalID: -1204002653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c12
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4991612c2e2089a46a2dcd00f8a4df99
+      internalID: 864582759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c13
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf2e3cb0c216c5c4997b0219956dc690
+      internalID: -221731972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5dfa73b2becd3c4ead43a8d3da67836
+      internalID: 879161701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c15
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89299ffb14aa2d142943d10613e5086d
+      internalID: 617821946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c16
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b99d65d8ff7ec46439f5303b87f66819
+      internalID: -1506622993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c17
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36f91d25f2dd6ae4e8615eff493ce1e7
+      internalID: -923748390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c18
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5faf7bb1cf1078d45afff12b27d23ae2
+      internalID: 77795694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c19
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50a14737130686043a91edfca3af03df
+      internalID: -1963894323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c20
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee08c1f91d1987143932ae4d4bcb75c0
+      internalID: 1104145372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e777c309ca28c44d82266969028c0f7
+      internalID: -479826853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c22
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d8ea275ee89e1344b3b09923750541b
+      internalID: 1341691015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c23
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f81a6d1af4ad443a3b0f780e63b9e1
+      internalID: -539489084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c24
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da34779163585644499a106f33cc7065
+      internalID: -1930607992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c25
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d66906cd3f1374041901a8dcee5624fd
+      internalID: -1330153815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c26
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 254d10a707c378d468c9cc2e2bb2721f
+      internalID: -1391217994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dea1a2e1d0eaf4a44b191ec8240cc9a0
+      internalID: 1137485378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4060a4e0cfe65e44ca234b75e1185f38
+      internalID: 136290218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c29
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d88c55c78f10b1448eb6ab0a962fde4
+      internalID: -694154119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab79a496f388f24a9d072ba197015e0
+      internalID: -1965974142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins_r06_c31
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 763
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aed5891ab97d9304a811fe1503723f38
+      internalID: 1368938963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_button_up
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30c5b3a407454204cbbd8a5e7c8ecf20
+      internalID: -1739401300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_button_down
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97eb6edc8e960364a91cb056f93b9632
+      internalID: 846482760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_wall_switch_a
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9104bab732649439ef24e3b0044f5b
+      internalID: -527405785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_wall_switch_b
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ae45eb5c0455449b1833ec9271aafa
+      internalID: 194721406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_spikes_up
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af3293d39fd506c419facdb72e12ed4b
+      internalID: -143398492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_spikes_down
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 742
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fc2e670ca36d354087764553a3af77b
+      internalID: 1915961985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_knob_red
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b8651f00839b414ea4bbea9c5b4ab9d
+      internalID: -1298285516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_knob_blue
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5d5b10874822424bbe78ebc89083e96
+      internalID: 1457653084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_knob_green
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d85c27a7604d484aaed6d2a116bfba8
+      internalID: -424312811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_sign
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f2bd5c53bff5694684dfb1be856e336
+      internalID: -2099379705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_rock
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eaa6e714ef40714b952fed6aa4b0051
+      internalID: -2076593416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_hole
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 721
+        width: 20
+        height: 20
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74242427bbc9e074984d980f033762a7
+      internalID: -616645339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_door
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 660
+        width: 40
+        height: 60
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7897bb1aea3090c42bee79fd170c38c0
+      internalID: 376258966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_pillar
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 660
+        width: 36
+        height: 60
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1bbbc0c556419047b8b6b87297b407b
+      internalID: -122172681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_pillar_ivy
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 660
+        width: 36
+        height: 60
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ee3bb31943657b4b8c1cb4d58f68a4b
+      internalID: -344209845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_pillar_broken
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 660
+        width: 36
+        height: 37
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c201e441806432440bf276346fd4abf7
+      internalID: 1209384434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_web
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 624
+        width: 34
+        height: 32
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a2ae9054efa1b94a97f72b735c331e5
+      internalID: -691172048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_web_small
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 620
+        width: 20
+        height: 19
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 080fc24754e3be14391ddd3e3479f4cf
+      internalID: -181562199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_candy_bowl
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 591
+        width: 20
+        height: 27
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf33afc760707e445b0c1e09903b5074
+      internalID: -873693543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_table
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 570
+        width: 28
+        height: 15
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51f99121408c97b4db65fed3f3ee757e
+      internalID: -1255877501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4de070d71e42e7d4dacaa92aae3ceb13
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      obj_button_down: 846482760
+      obj_button_up: -1739401300
+      obj_candy_bowl: -873693543
+      obj_door: 376258966
+      obj_hole: -616645339
+      obj_knob_blue: 1457653084
+      obj_knob_green: -424312811
+      obj_knob_red: -1298285516
+      obj_pillar: -122172681
+      obj_pillar_broken: 1209384434
+      obj_pillar_ivy: -344209845
+      obj_rock: -2076593416
+      obj_sign: -2099379705
+      obj_spikes_down: 1915961985
+      obj_spikes_up: -143398492
+      obj_table: -1255877501
+      obj_wall_switch_a: -527405785
+      obj_wall_switch_b: 194721406
+      obj_web: -691172048
+      obj_web_small: -181562199
+      ruins_r00_c00: -537092903
+      ruins_r00_c01: 1102320364
+      ruins_r00_c02: 222656534
+      ruins_r00_c03: -1348570591
+      ruins_r00_c04: -1582212977
+      ruins_r00_c05: 801032699
+      ruins_r00_c06: -83619847
+      ruins_r00_c07: -954366813
+      ruins_r00_c08: 991483153
+      ruins_r00_c09: -1732788779
+      ruins_r00_c10: -729068904
+      ruins_r00_c11: 841157977
+      ruins_r00_c12: 889410558
+      ruins_r00_c13: 1195329532
+      ruins_r00_c14: 474474790
+      ruins_r00_c15: 1374182255
+      ruins_r00_c16: -1155743992
+      ruins_r00_c17: -1930695400
+      ruins_r00_c18: 2047028669
+      ruins_r00_c19: 1153096980
+      ruins_r00_c20: -436375886
+      ruins_r00_c21: -631046922
+      ruins_r00_c22: 61171914
+      ruins_r00_c23: -593289807
+      ruins_r00_c24: -603861408
+      ruins_r00_c25: 1080784514
+      ruins_r00_c26: 42971136
+      ruins_r00_c27: 251799458
+      ruins_r00_c28: -1703001955
+      ruins_r00_c29: -173807709
+      ruins_r00_c30: -1894768740
+      ruins_r00_c31: 1104298609
+      ruins_r01_c00: 2862877
+      ruins_r01_c01: 295894217
+      ruins_r01_c02: 1838725182
+      ruins_r01_c03: -1504393654
+      ruins_r01_c04: -17901475
+      ruins_r01_c05: 1957591930
+      ruins_r01_c06: 1032559284
+      ruins_r01_c07: 1514408542
+      ruins_r01_c08: -1030080411
+      ruins_r01_c09: 1391507057
+      ruins_r01_c10: 49958449
+      ruins_r01_c11: 2030424795
+      ruins_r01_c12: -1982620915
+      ruins_r01_c13: 1893306610
+      ruins_r01_c14: -503275991
+      ruins_r01_c15: -1359356735
+      ruins_r01_c16: -329370597
+      ruins_r01_c17: 205473663
+      ruins_r01_c18: 623254427
+      ruins_r01_c19: -248755031
+      ruins_r01_c20: 2130699649
+      ruins_r01_c21: 1831821141
+      ruins_r01_c22: 1262188522
+      ruins_r01_c23: -449091700
+      ruins_r01_c24: -538394045
+      ruins_r01_c25: -1405868619
+      ruins_r01_c26: -461547415
+      ruins_r01_c27: 1379025690
+      ruins_r01_c28: 778753880
+      ruins_r01_c29: -705520851
+      ruins_r01_c30: 209770023
+      ruins_r01_c31: -2029695088
+      ruins_r02_c00: -1611930511
+      ruins_r02_c01: -1204333174
+      ruins_r02_c02: -360446674
+      ruins_r02_c03: 960572279
+      ruins_r02_c04: -491942579
+      ruins_r02_c05: 1378613974
+      ruins_r02_c06: -1826662458
+      ruins_r02_c07: -1707467218
+      ruins_r02_c08: 1739406864
+      ruins_r02_c09: 1714270885
+      ruins_r02_c10: 730382841
+      ruins_r02_c11: -1198439806
+      ruins_r02_c12: -1758077619
+      ruins_r02_c13: -1573141248
+      ruins_r02_c14: 1691391681
+      ruins_r02_c15: -271906970
+      ruins_r02_c16: -2044007620
+      ruins_r02_c17: 1270336940
+      ruins_r02_c18: -1692442690
+      ruins_r02_c19: -74389276
+      ruins_r02_c20: 620343536
+      ruins_r02_c21: -1960308676
+      ruins_r02_c22: -1681547262
+      ruins_r02_c23: -106772700
+      ruins_r02_c24: -1246868079
+      ruins_r02_c25: 2118991482
+      ruins_r02_c26: -1364454683
+      ruins_r02_c27: 812472722
+      ruins_r02_c28: -1967239026
+      ruins_r02_c29: -1519623999
+      ruins_r02_c30: -1297878875
+      ruins_r02_c31: -1467068550
+      ruins_r03_c00: 1909856692
+      ruins_r03_c01: 940869614
+      ruins_r03_c02: 1471384529
+      ruins_r03_c03: 751916418
+      ruins_r03_c04: -1841459039
+      ruins_r03_c05: -315253982
+      ruins_r03_c06: -1438950965
+      ruins_r03_c07: 1671079627
+      ruins_r03_c08: 385320683
+      ruins_r03_c09: 1196086365
+      ruins_r03_c10: 1491536612
+      ruins_r03_c11: 453609525
+      ruins_r03_c12: -847310802
+      ruins_r03_c13: -1151067370
+      ruins_r03_c14: 1476604248
+      ruins_r03_c15: -636194210
+      ruins_r03_c16: 884115871
+      ruins_r03_c17: -1878448620
+      ruins_r03_c18: 1328878914
+      ruins_r03_c19: 799498671
+      ruins_r03_c20: 804626218
+      ruins_r03_c21: 751263355
+      ruins_r03_c22: 209938836
+      ruins_r03_c23: -484403112
+      ruins_r03_c24: -1586468260
+      ruins_r03_c25: 977176753
+      ruins_r03_c26: -66655288
+      ruins_r03_c27: -2031717546
+      ruins_r03_c28: -198223470
+      ruins_r03_c29: -1337291906
+      ruins_r03_c30: -967977053
+      ruins_r03_c31: 758747840
+      ruins_r04_c00: 1338460527
+      ruins_r04_c01: -1754267902
+      ruins_r04_c02: 1442527135
+      ruins_r04_c03: -2063923444
+      ruins_r04_c04: 963280977
+      ruins_r04_c05: -626071170
+      ruins_r04_c06: 2098900376
+      ruins_r04_c07: -450563443
+      ruins_r04_c08: 656084543
+      ruins_r04_c09: -1275034074
+      ruins_r04_c10: -70428035
+      ruins_r04_c11: -302351979
+      ruins_r04_c12: 57363683
+      ruins_r04_c13: -850652875
+      ruins_r04_c14: -1586686179
+      ruins_r04_c15: 897543229
+      ruins_r04_c16: -2077377555
+      ruins_r04_c17: -936766987
+      ruins_r04_c18: -398356115
+      ruins_r04_c19: 1737807902
+      ruins_r04_c20: -1398242968
+      ruins_r04_c21: -835169791
+      ruins_r04_c22: 266649300
+      ruins_r04_c23: 1997213903
+      ruins_r04_c24: -943557458
+      ruins_r04_c25: -505074459
+      ruins_r04_c26: 2142353770
+      ruins_r04_c27: 909002228
+      ruins_r04_c28: -1594032232
+      ruins_r04_c29: 756652868
+      ruins_r04_c30: 975877848
+      ruins_r04_c31: -104680065
+      ruins_r05_c00: 862111856
+      ruins_r05_c01: -1861462494
+      ruins_r05_c02: -1389045237
+      ruins_r05_c03: -10330004
+      ruins_r05_c04: -1356910527
+      ruins_r05_c05: -184931794
+      ruins_r05_c06: -1668415219
+      ruins_r05_c07: -550574435
+      ruins_r05_c08: -827782099
+      ruins_r05_c09: 1085106188
+      ruins_r05_c10: -985770764
+      ruins_r05_c11: 462400937
+      ruins_r05_c12: 1824084136
+      ruins_r05_c13: -590100815
+      ruins_r05_c14: 2004312617
+      ruins_r05_c15: 779510413
+      ruins_r05_c16: -1891238546
+      ruins_r05_c17: 1022172287
+      ruins_r05_c18: -908882267
+      ruins_r05_c19: -1230672128
+      ruins_r05_c20: -1763559423
+      ruins_r05_c21: -1074247663
+      ruins_r05_c22: 1176034362
+      ruins_r05_c23: 1957028655
+      ruins_r05_c24: 523237028
+      ruins_r05_c25: 719685688
+      ruins_r05_c26: 1783659735
+      ruins_r05_c27: -514541992
+      ruins_r05_c28: -1370004623
+      ruins_r05_c29: -1793891184
+      ruins_r05_c30: -1705387920
+      ruins_r05_c31: -463307109
+      ruins_r06_c00: -1908186673
+      ruins_r06_c01: -1069699956
+      ruins_r06_c02: 1831320901
+      ruins_r06_c03: 912542324
+      ruins_r06_c04: 938297649
+      ruins_r06_c05: 2120090589
+      ruins_r06_c06: 986970451
+      ruins_r06_c07: -1951985081
+      ruins_r06_c08: 1319100822
+      ruins_r06_c09: -1601958069
+      ruins_r06_c10: 1138368969
+      ruins_r06_c11: -1204002653
+      ruins_r06_c12: 864582759
+      ruins_r06_c13: -221731972
+      ruins_r06_c14: 879161701
+      ruins_r06_c15: 617821946
+      ruins_r06_c16: -1506622993
+      ruins_r06_c17: -923748390
+      ruins_r06_c18: 77795694
+      ruins_r06_c19: -1963894323
+      ruins_r06_c20: 1104145372
+      ruins_r06_c21: -479826853
+      ruins_r06_c22: 1341691015
+      ruins_r06_c23: -539489084
+      ruins_r06_c24: -1930607992
+      ruins_r06_c25: -1330153815
+      ruins_r06_c26: -1391217994
+      ruins_r06_c27: 1137485378
+      ruins_r06_c28: 136290218
+      ruins_r06_c29: -694154119
+      ruins_r06_c30: -1965974142
+      ruins_r06_c31: 1368938963
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

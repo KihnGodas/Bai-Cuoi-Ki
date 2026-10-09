@@ -103,7 +103,7 @@ Assets/_Project/
 - [ ] `git init` + `.gitignore` cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`, `*.slnx`)
 - [ ] Tạo cây thư mục `Assets/_Project/...` như mục 2
 - [ ] Xoá `SampleScene` / `NewEmptyCSharpScript.cs`; tạo scene `Boot`, `MainMenu`, `Battle`, `Ruins_L01`
-- [ ] Camera: thêm **Pixel Perfect Camera** (URP 2D), chọn độ phân giải tham chiếu (vd. 320×240 hoặc 640×480), Filter Mode = Point cho sprite
+- [ ] Camera: thêm **Pixel Perfect Camera** (URP 2D), độ phân giải tham chiếu 320×240, **PPU 20** (1 tile = 20 px = 1 unit → màn hình hiển thị 16×12 tile), Filter Mode = Point cho sprite
 - [ ] Cấu hình `InputSystem_Actions`: action map `Overworld` (Move, Interact, Cancel, Menu) và `Battle` (Move, Confirm, Cancel)
 - [ ] Chuẩn bị sprite placeholder: nhân vật, tường, sàn, khối đá, trái tim, đạn
 - [ ] Sorting Layers: `Ground`, `Objects`, `Player`, `Above`, `UI`
@@ -219,7 +219,8 @@ Dùng lại các prefab của Phase 1 – 4, mỗi level là 1 scene (`Ruins_L01
 
 ### Phase 6 – Art, Audio, UI polish
 
-- [ ] Tileset Ruins pixel 8-bit (tàn tích, lá vàng, hồ ngầm, đống lửa trại), dùng **Rule Tile** từ Tilemap Extras
+- [x] Tileset Ruins + Rule Tile (tạm dùng asset tham khảo, xem [mục 8](#8-dựng-map-bằng-tilemap) và [Credits](#9-credits--license))
+- [ ] Thay tileset tham khảo bằng art tự vẽ nếu muốn phát hành công khai
 - [ ] Sprite nhân vật + animation 4 hướng; sprite 6 kẻ địch (Hình Nộm, Wispy, Golem, Dơi Đá, Hiệp Sĩ Mù, Boss)
 - [ ] Nhạc: Ruins, battle thường, mini-boss, boss; SFX: bước chân, chữ chạy, trúng đạn, chọn menu, level-up, save
 - [ ] Main Menu (New Game / Continue / Quit), Pause, Game Over, Settings (âm lượng, fullscreen)
@@ -307,3 +308,50 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 - Khu vực **Magma Core** (L31–40): băng chuyền, laser, Trái tim Vàng (bắn trả), Fast Travel, glitch UI
 - Khu vực **The Citadel** (L41–50): khung chiến đấu biến dạng, boss tạo file thật trên Windows, Phán Quyết Cuối Cùng, 2 kết cục
 - Độ khó thay đổi theo `ActionMemory` (lời thoại, nhạc, sức mạnh kẻ địch)
+
+---
+
+## 8. Dựng map bằng Tilemap
+
+### File
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `Assets/_Project/Art/Tilesets/Ruins/ruins_tileset.png` | Tileset đã tách nền trong suốt (bản gốc: `ruins_tileset_src.png`) |
+| `.../Ruins/RuleTiles/` | `RT_Ruins_Floor`, `RT_Ruins_Path`, `RT_Ruins_Wall`, `RT_Ruins_WallDark`, `RT_Ruins_Leaves`, `RT_Ruins_Flowers` |
+| `.../Ruins/Tiles/` | Tile lẻ `T_rRR_cCC` (đúng vị trí hàng/cột trên tileset) + `T_Collision` |
+| `.../Ruins/Palettes/Ruins.prefab` | Tile Palette: hàng trên cùng là Rule Tile, bên dưới là toàn bộ tileset |
+| `Assets/_Project/Prefabs/Environment/` | `RoomGrid` (khung Tilemap chuẩn) + vật thể: Door, Pillar, Sign, Rock, FloorButton, … |
+| `Docs/Reference/` | Ảnh full map Ruins, chỉ dùng tham khảo bố cục (không import vào Unity) |
+
+### Menu `Tools ▸ Final Gem` (chạy theo thứ tự)
+
+1. **Slice Ruins Tileset**: thiết lập import pixel art và cắt tileset (lưới 20×20, offset 1, padding 1, bỏ ô trống)
+2. **Build Ruins Rule Tiles + Palette**: tạo Rule Tile, tile lẻ, tile va chạm và Tile Palette
+3. **Build Ruins Prefabs**: tạo `RoomGrid` và prefab vật thể
+4. **Paint Ruins_L01 Layout**: vẽ sẵn layout Level 1 (cần mở scene `Ruins_L01` trước)
+
+Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè tại chỗ nên tham chiếu trong scene không bị mất.
+
+### Cấu trúc mỗi level (`RoomGrid`)
+
+| Tilemap | Sorting Layer | Vẽ gì |
+|---|---|---|
+| `TM_Floor` | Ground 0 | `RT_Ruins_Floor` + `RT_Ruins_Path` (**cùng một tilemap** để hai loại tự nối góc bo tròn) |
+| `TM_FloorDetail` | Ground 1 | Hoa, lá, vết nứt, đá vụn (tile lẻ hàng 4–6, cột 24–31) |
+| `TM_Walls` | Objects | `RT_Ruins_Wall` / `RT_Ruins_WallDark` |
+| `TM_Above` | Above | Những gì phải che lên người chơi |
+| `TM_Collision` | Above 100 | `T_Collision`; vẫn hiện trong Scene view, tự ẩn khi Play |
+
+### Quy tắc vẽ
+
+- Vẽ **sàn cả bên dưới tường**: Rule Tile sàn chỉ vát góc ở những cạnh giáp khoảng trống.
+- Đường đi (`Path`) nên **rộng ít nhất 2 ô** để góc bo tròn hiển thị đúng.
+- Tường cao 3 ô; hàng dưới cùng tự đổi thành chân tường.
+- Vật thể (cột, cửa, biển báo) có pivot ở đáy. Renderer2D đã bật sắp xếp theo trục Y, nên nhân vật đi phía sau vật thể sẽ bị che đúng.
+
+---
+
+## 9. Credits / License
+
+- Tileset Ruins trong `Art/Tilesets/Ruins/` và ảnh trong `Docs/Reference/` lấy từ **Undertale (© Toby Fox)**, chỉ dùng làm art tạm cho **đồ án học tập, không phát hành công khai hay thương mại**.

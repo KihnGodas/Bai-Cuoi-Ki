@@ -252,7 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  m_AssetsPPU: 16
+  m_AssetsPPU: 20
   m_RefResolutionX: 320
   m_RefResolutionY: 240
   m_CropFrame: 1
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeIntensityEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000e9030000ea030000eb030000ec030000ed030000
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
