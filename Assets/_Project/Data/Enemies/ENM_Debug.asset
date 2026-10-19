@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Debug
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: Debug
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.6, g: 0.6, b: 1, a: 1}
+  checkText: "* K\u1EBB \u0111\u1ECBch d\xF9ng \u0111\u1EC3 test m\u1ECDi ki\u1EC3u
+    \u0111\u1EA1n."
+  encounterText: "* Debug xu\u1EA5t hi\u1EC7n. M\u1ED7i l\u01B0\u1EE3t m\u1ED9t ki\u1EC3u
+    \u0111\u1EA1n."
+  flavorTexts: []
+  spareableText: "* K\u1EBB \u0111\u1ECBch kh\xF4ng c\xF2n mu\u1ED1n \u0111\xE1nh
+    n\u1EEFa."
+  maxHP: 999
+  attack: 3
+  defense: 0
+  expOnKill: 5
+  goldOnKill: 5
+  goldOnSpare: 5
+  mercyToSpare: 100
+  requireConsecutiveActs: 0
+  acts:
+  - actName: "K\u1EBFt th\xFAc"
+    lines:
+    - '* OK.'
+    mercyGain: 100
+    requiresPreviousAct: 
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  attacks:
+  - {fileID: 11400000, guid: b2e1769226e173e4bab71b3385241db6, type: 2}
+  - {fileID: 11400000, guid: d03eed51eb156f04dbf6379a27b186e3, type: 2}
+  - {fileID: 11400000, guid: 2f85f29bc64e581489b62d30658166a0, type: 2}
+  - {fileID: 11400000, guid: 272264cdf0272c3448b55d44dd0dde99, type: 2}
+  - {fileID: 11400000, guid: 575b4e65bed5eb54e8efffe388b48428, type: 2}
+  - {fileID: 11400000, guid: 5126742e820d7a04ea150ebeab29e644, type: 2}

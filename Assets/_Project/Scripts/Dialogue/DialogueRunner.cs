@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,7 @@ public class DialogueRunner : MonoBehaviour
     public static DialogueRunner Instance { get; private set; }
 
     private DialogueBox box;
+    private DialogueData scratch;
     private DialogueData current;
     private Action onFinished;
     private int index;
@@ -26,6 +28,16 @@ public class DialogueRunner : MonoBehaviour
         }
         Instance = this;
         box = gameObject.AddComponent<DialogueBox>();
+    }
+
+    /// <summary>Plays text built at run time (item use, pickups, save point...).</summary>
+    public void Play(IEnumerable<string> pages, Action finished = null)
+    {
+        if (IsRunning) return;
+        if (scratch == null) scratch = ScriptableObject.CreateInstance<DialogueData>();
+        scratch.lines.Clear();
+        foreach (var page in pages) scratch.lines.Add(new DialogueData.Line { text = page });
+        Play(scratch, finished);
     }
 
     public void Play(DialogueData dialogue, Action finished = null)

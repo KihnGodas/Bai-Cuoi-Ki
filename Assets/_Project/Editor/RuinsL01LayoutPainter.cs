@@ -18,7 +18,7 @@ public static class RuinsL01LayoutPainter
     private const string RuleTileDir = "Assets/_Project/Art/Tilesets/Ruins/RuleTiles";
     private const string PrefabDir = "Assets/_Project/Prefabs/Environment";
 
-    [MenuItem("Tools/Final Gem/4. Paint Ruins_L01 Layout")]
+    [MenuItem("Tools/Final Gem/4. Paint Ruins_L01 Layout", false, 4)]
     public static void Paint()
     {
         var scene = SceneManager.GetActiveScene();

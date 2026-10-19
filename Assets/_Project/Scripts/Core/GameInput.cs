@@ -32,6 +32,18 @@ public static class GameInput
     public static bool CancelPressed => Ensure() && cancel.WasPressedThisFrame();
     public static bool MenuPressed => Ensure() && menu.WasPressedThisFrame();
 
+    /// <summary>Menu navigation: one step per key press (-1, 0, +1 on one axis).</summary>
+    public static Vector2Int NavigatePressed
+    {
+        get
+        {
+            if (!Ensure() || !move.WasPressedThisFrame()) return Vector2Int.zero;
+            var v = move.ReadValue<Vector2>();
+            if (Mathf.Abs(v.x) >= Mathf.Abs(v.y)) return new Vector2Int(v.x > 0.3f ? 1 : v.x < -0.3f ? -1 : 0, 0);
+            return new Vector2Int(0, v.y > 0.3f ? 1 : v.y < -0.3f ? -1 : 0);
+        }
+    }
+
     public static void Lock(object owner) => locks.Add(owner);
 
     public static void Unlock(object owner)

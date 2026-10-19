@@ -1,0 +1,302 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Battle HUD built in code on a world-space canvas where 1 canvas unit = 1 screen pixel, so it
+/// lines up exactly with the sprite-based board / soul / bullets (all positions in local px,
+/// origin = screen center). Holds: the board text (typewriter), option lists, the player status
+/// line, the FIGHT / ACT / ITEM / MERCY buttons, damage numbers and the enemy speech bubble.
+/// </summary>
+public class BattleUI : MonoBehaviour
+{
+    public static readonly string[] ButtonLabels = { "FIGHT", "ACT", "ITEM", "MERCY" };
+    public static readonly Color Yellow = new Color(1f, 1f, 0.25f);
+    private static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
+
+    private const int MaxOptions = 8;
+    private const float ButtonY = -102f;
+    private const float StatusY = -80f;
+
+    [SerializeField] private float charactersPerSecond = 30f;
+
+    private TMP_FontAsset font;
+    private RectTransform canvasRect;
+    private RectTransform hud;
+    private Rect textArea;
+
+    private TextMeshProUGUI mainText;
+    private readonly List<TextMeshProUGUI> options = new List<TextMeshProUGUI>();
+    private TextMeshProUGUI statusName, statusHp;
+    private Image hpBack, hpFill;
+    private readonly List<(Image border, TextMeshProUGUI label)> buttons = new List<(Image, TextMeshProUGUI)>();
+    private GameObject bubble;
+    private TextMeshProUGUI bubbleText;
+    private TextMeshProUGUI bigText;
+    private Coroutine typing;
+
+    public bool IsTyping => typing != null;
+
+    /// <param name="boardTextArea">Inner rect of the board in text mode (local px).</param>
+    public void Build(Rect boardTextArea)
+    {
+        textArea = boardTextArea;
+        font = Resources.Load<TMP_FontAsset>(DialogueBox.FontResourcePath);
+
+        var canvasGo = new GameObject("BattleCanvas", typeof(RectTransform), typeof(Canvas));
+        canvasGo.transform.SetParent(transform, false);
+        var canvas = canvasGo.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.sortingLayerName = "UI";
+        canvas.sortingOrder = 20;
+        canvasRect = (RectTransform)canvasGo.transform;
+        canvasRect.sizeDelta = new Vector2(320f, 240f);
+        canvasRect.localScale = Vector3.one / BattleSprites.PPU;
+        canvasRect.localPosition = Vector3.zero;
+
+        var pad = new Vector2(10f, 6f);
+        mainText = CreateText("MainText", textArea.center, textArea.size - pad * 2f, 12, Color.white, TextAlignmentOptions.TopLeft);
+
+        for (int i = 0; i < MaxOptions; i++)
+        {
+            options.Add(CreateText($"Option{i}", Vector2.zero, new Vector2(120f, 14f), 12, Color.white, TextAlignmentOptions.Left));
+        }
+        HideOptions();
+
+        hud = new GameObject("Hud", typeof(RectTransform)).GetComponent<RectTransform>();
+        hud.SetParent(canvasRect, false);
+        hud.sizeDelta = canvasRect.sizeDelta;
+        hud.anchoredPosition = Vector2.zero;
+
+        // Status line: NAME  LV n   HP [bar] hp / max
+        statusName = CreateText("StatusName", new Vector2(-95f, StatusY), new Vector2(120f, 12f), 10, Color.white, TextAlignmentOptions.Left, hud);
+        CreateText("HpLabel", new Vector2(-12f, StatusY), new Vector2(20f, 12f), 8, Color.white, TextAlignmentOptions.Left, hud).text = "HP";
+        hpBack = CreateImage("HpBack", new Vector2(0f, StatusY), new Vector2(24f, 10f), new Color(0.8f, 0f, 0f), hud);
+        hpFill = CreateImage("HpFill", new Vector2(0f, StatusY), new Vector2(24f, 10f), Yellow, hud);
+        statusHp = CreateText("StatusHp", new Vector2(60f, StatusY), new Vector2(60f, 12f), 10, Color.white, TextAlignmentOptions.Left, hud);
+
+        for (int i = 0; i < ButtonLabels.Length; i++)
+        {
+            var center = new Vector2(ButtonX(i), ButtonY);
+            var border = CreateImage($"Button{i}", center, new Vector2(66f, 20f), Orange, hud);
+            CreateImage($"Button{i}Fill", center, new Vector2(62f, 16f), Color.black, hud);
+            var label = CreateText($"Button{i}Label", center + new Vector2(6f, 0f), new Vector2(50f, 16f), 10, Orange, TextAlignmentOptions.Center, hud);
+            label.text = ButtonLabels[i];
+            buttons.Add((border, label));
+        }
+
+        bubble = CreateImage("Bubble", Vector2.zero, new Vector2(110f, 40f), Color.white).gameObject;
+        bubbleText = CreateText("BubbleText", Vector2.zero, new Vector2(102f, 34f), 9, Color.black, TextAlignmentOptions.TopLeft);
+        bubbleText.transform.SetParent(bubble.transform, false);
+        ((RectTransform)bubbleText.transform).anchoredPosition = Vector2.zero;
+        bubble.SetActive(false);
+
+        bigText = CreateText("BigText", new Vector2(0f, 40f), new Vector2(300f, 60f), 32, Color.white, TextAlignmentOptions.Center);
+        bigText.gameObject.SetActive(false);
+
+        SelectButton(-1);
+    }
+
+    // ------------------------------------------------------------------ Board text
+
+    public void StartTyping(string text)
+    {
+        StopTyping();
+        mainText.gameObject.SetActive(true);
+        mainText.text = text;
+        mainText.maxVisibleCharacters = 0;
+        mainText.ForceMeshUpdate();
+        typing = StartCoroutine(TypeRoutine());
+    }
+
+    public void RevealAll()
+    {
+        StopTyping();
+        mainText.maxVisibleCharacters = int.MaxValue;
+    }
+
+    public void ClearText()
+    {
+        StopTyping();
+        mainText.text = string.Empty;
+    }
+
+    /// <summary>Types each page; X reveals the page, Z goes on.</summary>
+    public IEnumerator ShowPages(IEnumerable<string> pages)
+    {
+        foreach (var page in pages)
+        {
+            if (string.IsNullOrEmpty(page)) continue;
+            StartTyping(page);
+            yield return null;
+            while (true)
+            {
+                if (IsTyping && BattleInput.CancelPressed) RevealAll();
+                else if (!IsTyping && BattleInput.ConfirmPressed) break;
+                yield return null;
+            }
+            yield return null; // consume the Z press
+        }
+        ClearText();
+    }
+
+    public IEnumerator ShowPages(params string[] pages) => ShowPages((IEnumerable<string>)pages);
+
+    private void StopTyping()
+    {
+        if (typing != null)
+        {
+            StopCoroutine(typing);
+            typing = null;
+        }
+    }
+
+    private IEnumerator TypeRoutine()
+    {
+        int total = mainText.textInfo.characterCount;
+        float shown = 0f;
+        while (mainText.maxVisibleCharacters < total)
+        {
+            shown += charactersPerSecond * Time.deltaTime;
+            mainText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
+            yield return null;
+        }
+        typing = null;
+    }
+
+    // ------------------------------------------------------------------ Options (2 columns × 4 rows)
+
+    public void ShowOptions(IList<string> labels, IList<Color> colors = null)
+    {
+        ClearText();
+        for (int i = 0; i < options.Count; i++)
+        {
+            bool used = i < labels.Count;
+            options[i].gameObject.SetActive(used);
+            if (!used) continue;
+            options[i].text = "* " + labels[i];
+            options[i].color = colors != null && i < colors.Count ? colors[i] : Color.white;
+            var rt = (RectTransform)options[i].transform;
+            rt.anchoredPosition = OptionLabelPx(i) + new Vector2(60f, 0f); // label rect is 120 wide, left-aligned
+        }
+    }
+
+    public void HideOptions()
+    {
+        foreach (var o in options) o.gameObject.SetActive(false);
+    }
+
+    /// <summary>Where the heart cursor goes for option <paramref name="i"/>.</summary>
+    public Vector2 OptionCursorPx(int i) => OptionLabelPx(i) + new Vector2(-8f, 0f);
+
+    private Vector2 OptionLabelPx(int i)
+    {
+        int col = i % 2, row = i / 2;
+        return new Vector2(textArea.xMin + 26f + col * 140f, textArea.yMax - 12f - row * 16f);
+    }
+
+    // ------------------------------------------------------------------ Status + buttons
+
+    public void UpdateStatus(PlayerStats stats)
+    {
+        statusName.text = $"{stats.name.ToUpperInvariant()}   LV {stats.level}";
+        float maxW = stats.MaxHP * 1.2f;
+        float w = stats.hp * 1.2f;
+        var back = (RectTransform)hpBack.transform;
+        back.sizeDelta = new Vector2(maxW, 10f);
+        back.anchoredPosition = new Vector2(2f + maxW * 0.5f, StatusY);
+        var fill = (RectTransform)hpFill.transform;
+        fill.sizeDelta = new Vector2(w, 10f);
+        fill.anchoredPosition = new Vector2(2f + w * 0.5f, StatusY);
+        var hpText = (RectTransform)statusHp.transform;
+        hpText.anchoredPosition = new Vector2(2f + maxW + 8f + 30f, StatusY);
+        statusHp.text = $"{stats.hp} / {stats.MaxHP}";
+    }
+
+    /// <summary>Highlights button <paramref name="index"/> (-1 = none).</summary>
+    public void SelectButton(int index)
+    {
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            var c = i == index ? Yellow : Orange;
+            buttons[i].border.color = c;
+            buttons[i].label.color = c;
+        }
+    }
+
+    public Vector2 ButtonCursorPx(int i) => new Vector2(ButtonX(i) - 24f, ButtonY);
+
+    private static float ButtonX(int i) => -114f + i * 76f;
+
+    public void SetHudVisible(bool visible)
+    {
+        hud.gameObject.SetActive(visible);
+    }
+
+    // ------------------------------------------------------------------ Effects
+
+    public IEnumerator DamagePopup(Vector2 px, string text, Color color)
+    {
+        var t = CreateText("Damage", px, new Vector2(80f, 20f), 16, color, TextAlignmentOptions.Center);
+        t.text = text;
+        var rt = (RectTransform)t.transform;
+        for (float time = 0f; time < 0.9f; time += Time.deltaTime)
+        {
+            float hop = time < 0.3f ? Mathf.Sin(time / 0.3f * Mathf.PI) * 8f : 0f;
+            rt.anchoredPosition = px + new Vector2(0f, hop);
+            yield return null;
+        }
+        Destroy(t.gameObject);
+    }
+
+    public void ShowBubble(Vector2 enemyTopPx, string text)
+    {
+        bubble.SetActive(true);
+        ((RectTransform)bubble.transform).anchoredPosition = enemyTopPx + new Vector2(80f, -20f);
+        bubbleText.text = text;
+    }
+
+    public void HideBubble() => bubble.SetActive(false);
+
+    public void ShowBigText(string text, Color color)
+    {
+        bigText.gameObject.SetActive(true);
+        bigText.text = text;
+        bigText.color = color;
+    }
+
+    // ------------------------------------------------------------------ Builders
+
+    private TextMeshProUGUI CreateText(string name, Vector2 centerPx, Vector2 sizePx, float size, Color color, TextAlignmentOptions align, RectTransform parent = null)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent != null ? parent : canvasRect, false);
+        var rt = (RectTransform)go.transform;
+        rt.sizeDelta = sizePx;
+        rt.anchoredPosition = centerPx;
+        var t = go.GetComponent<TextMeshProUGUI>();
+        if (font != null) t.font = font;
+        t.fontSize = size;
+        t.color = color;
+        t.alignment = align;
+        t.textWrappingMode = TextWrappingModes.Normal;
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.raycastTarget = false;
+        return t;
+    }
+
+    private Image CreateImage(string name, Vector2 centerPx, Vector2 sizePx, Color color, RectTransform parent = null)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(parent != null ? parent : canvasRect, false);
+        var rt = (RectTransform)go.transform;
+        rt.sizeDelta = sizePx;
+        rt.anchoredPosition = centerPx;
+        var img = go.GetComponent<Image>();
+        img.color = color;
+        img.raycastTarget = false;
+        return img;
+    }
+}

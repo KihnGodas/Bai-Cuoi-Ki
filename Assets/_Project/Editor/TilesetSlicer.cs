@@ -51,7 +51,7 @@ public static class TilesetSlicer
 
     public static string TileSpriteName(int row, int col) => $"ruins_r{row:00}_c{col:00}";
 
-    [MenuItem("Tools/Final Gem/1. Slice Ruins Tileset")]
+    [MenuItem("Tools/Final Gem/1. Slice Ruins Tileset", false, 1)]
     public static void Slice()
     {
         var importer = AssetImporter.GetAtPath(TilesetPath) as TextureImporter;

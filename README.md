@@ -55,8 +55,8 @@ Assets/_Project/
 
 | Hệ thống | Trách nhiệm |
 |---|---|
-| `GameManager` / `GameState` | Singleton giữ trạng thái xuyên scene; chuyển Overworld ↔ Battle (Battle load additive, lưu vị trí người chơi để quay về) |
-| `PlayerStats` | LV, EXP, HP, AT, DF, Vàng. Công thức theo GDD: **HP = 16 + 4·LV**, **AT = 8 + 2·LV**, **DF = 10 + ⌊(LV − 1) / 4⌋** (+ trang bị) |
+| `GameState` / `BattleContext` | Trạng thái xuyên scene (static): `PlayerStats`, kết quả từng encounter, điểm hồi sinh. Chuyển Overworld ↔ Battle bằng load scene thường (không additive); `BattleContext` lưu scene + vị trí người chơi để quay về đúng chỗ |
+| `PlayerStats` | LV, EXP, HP, AT, DF, Vàng. Công thức theo GDD: **HP = 16 + 4·LV**, **AT = 8 + 2·LV**, **DF = 1 + ⌊(LV − 1) / 4⌋** (+ trang bị) |
 | `Inventory` / `Equipment` | Vật phẩm hồi máu, vũ khí (AT), giáp (DF) |
 | `ActionMemory` | Đếm số NPC đã tiêu diệt / làm bạn. Các encounter ở Ruins có cờ `countsTowardMemory = false`; sau khi qua cổng L10 thì bật vĩnh viễn |
 | `SaveSystem` | Lưu JSON vào `Application.persistentDataPath` tại các đống lửa trại (Save Point) |
@@ -65,7 +65,7 @@ Assets/_Project/
 | `FightMinigame` | Thanh trượt chạy ngang, nhấn Z càng gần tâm sát thương càng cao |
 | `ActMenu` | Chọn hành động/câu thoại; mỗi lựa chọn đúng tăng "mercy meter"; đủ → có thể Tha |
 | `SoulController` | Trái tim Đỏ di chuyển tự do 4 hướng trong khung (`BoxCollider2D` làm biên) |
-| `BulletPattern` / `Bullet` | Pattern đạn data-driven; đạn **trắng** = phải né, đạn **xanh lam** = gây sát thương chỉ khi trái tim đang di chuyển |
+| `AttackPattern` / `AttackRunner` | Pattern đạn data-driven (ScriptableObject, nhiều `Wave`); đạn **trắng** = phải né, đạn **xanh lam** = gây sát thương chỉ khi trái tim đang di chuyển |
 
 ### Phím điều khiển
 
@@ -100,13 +100,13 @@ Assets/_Project/
 
 **Mục tiêu:** nền móng kỹ thuật để các phase sau không phải sửa lại.
 
-- [ ] `git init` + `.gitignore` cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`, `*.slnx`)
-- [ ] Tạo cây thư mục `Assets/_Project/...` như mục 2
-- [ ] Xoá `SampleScene` / `NewEmptyCSharpScript.cs`; tạo scene `Boot`, `MainMenu`, `Battle`, `Ruins_L01`
-- [ ] Camera: thêm **Pixel Perfect Camera** (URP 2D), độ phân giải tham chiếu 320×240, **PPU 20** (1 tile = 20 px = 1 unit → màn hình hiển thị 16×12 tile), Filter Mode = Point cho sprite
-- [ ] Cấu hình `InputSystem_Actions`: action map `Overworld` (Move, Interact, Cancel, Menu) và `Battle` (Move, Confirm, Cancel)
-- [ ] Chuẩn bị sprite placeholder: nhân vật, tường, sàn, khối đá, trái tim, đạn
-- [ ] Sorting Layers: `Ground`, `Objects`, `Player`, `Above`, `UI`
+- [x] `git init` + `.gitignore` cho Unity (bỏ `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `*.csproj`, `*.slnx`)
+- [x] Tạo cây thư mục `Assets/_Project/...` như mục 2
+- [x] Xoá `SampleScene` / `NewEmptyCSharpScript.cs`; tạo scene `Boot`, `MainMenu`, `Battle`, `Ruins_L01`
+- [x] Camera: thêm **Pixel Perfect Camera** (URP 2D), độ phân giải tham chiếu 320×240, **PPU 20** (1 tile = 20 px = 1 unit → màn hình hiển thị 16×12 tile), Filter Mode = Point cho sprite
+- [x] Cấu hình `InputSystem_Actions`: action map `Overworld` (Move, Interact, Cancel, Menu) và `Battle` (Move, Confirm, Cancel)
+- [x] Chuẩn bị sprite placeholder: nhân vật, tường, sàn, khối đá, trái tim, đạn
+- [x] Sorting Layers: `Ground`, `Objects`, `Player`, `Above`, `UI`
 
 **Done khi:** mở `Boot` → load được `Ruins_L01` rỗng, commit đầu tiên lên git.
 
@@ -116,13 +116,14 @@ Assets/_Project/
 
 **Mục tiêu:** người chơi đi lại được trong một căn phòng và tương tác với thế giới.
 
-- [ ] `PlayerController`: di chuyển 4 hướng, va chạm với Tilemap (`TilemapCollider2D` + `CompositeCollider2D`), animation 4 hướng
-- [ ] `Interactable` (interface/base class): nhấn Z khi đứng cạnh và nhìn vào vật → gọi `Interact()`
-- [ ] `DialogueBox`: hiện chữ kiểu typewriter, Z để sang trang, X để hiện hết chữ, hỗ trợ tiếng Việt (font pixel có dấu)
-- [ ] Bảng chỉ dẫn / NPC nói chuyện dùng `DialogueData`
-- [ ] `RoomTransition`: cửa / lối đi chuyển giữa các phòng hoặc scene, có fade đen
-- [ ] `CameraFollow` có giới hạn biên phòng
-- [ ] Khoá input người chơi khi đang hội thoại / chuyển cảnh
+- [x] `PlayerController`: di chuyển 4 hướng, va chạm với Tilemap (`TilemapCollider2D` + `CompositeCollider2D`), animation 4 hướng
+- [x] `Interactable` (interface/base class): nhấn Z khi đứng cạnh và nhìn vào vật → gọi `Interact()`
+- [x] `DialogueBox`: hiện chữ kiểu typewriter, Z để sang trang, X để hiện hết chữ
+- [ ] Font **pixel** tiếng Việt có dấu tại `Resources/Fonts/DialogueFont` (hiện dùng LiberationSans SDF mặc định — đã có dấu nhưng không phải pixel)
+- [x] Bảng chỉ dẫn / NPC nói chuyện dùng `DialogueData`
+- [x] `RoomTransition`: cửa / lối đi chuyển giữa các phòng hoặc scene, có fade đen
+- [x] `CameraFollow` có giới hạn biên phòng
+- [x] Khoá input người chơi khi đang hội thoại / chuyển cảnh
 
 **Done khi:** đi được qua 2 phòng của L1, đọc được bảng chỉ dẫn.
 
@@ -133,46 +134,51 @@ Assets/_Project/
 **Mục tiêu:** phase lớn nhất — một trận đấu chơi trọn vẹn theo cả nhánh Tấn công và Làm bạn.
 
 **2a. Luồng trận đấu**
-- [ ] `EncounterTrigger` ở overworld → hiệu ứng chạm trán (nháy + âm thanh) → load scene `Battle` với `EnemyData`
-- [ ] `BattleManager` state machine theo lượt; hỗ trợ **1 hoặc 2 kẻ địch** (cần cho L6)
-- [ ] UI battle: HP bar người chơi, khung text mô tả trạng thái NPC, 4 nút **FIGHT / ACT / ITEM / MERCY**
+- [x] `EncounterTrigger` ở overworld → hiệu ứng chạm trán (nháy; âm thanh gắn ở Phase 6) → load scene `Battle` với `EnemyData`
+- [x] `BattleManager` state machine theo lượt; hỗ trợ **1 hoặc 2 kẻ địch** (cần cho L6)
+- [x] UI battle: HP bar người chơi, khung text mô tả trạng thái NPC, 4 nút **FIGHT / ACT / ITEM / MERCY**
 
 **2b. Tấn công**
-- [ ] `FightMinigame`: thanh trượt, tính hệ số sát thương theo độ lệch tâm
-- [ ] Công thức sát thương dùng AT người chơi và DF kẻ địch; hiệu ứng rung + số damage
+- [x] `FightMinigame`: thanh trượt, tính hệ số sát thương theo độ lệch tâm
+- [x] Công thức sát thương dùng AT người chơi và DF kẻ địch; hiệu ứng rung + số damage
 
 **2c. Làm bạn**
-- [ ] `ActMenu`: danh sách ACT từ `EnemyData`; lựa chọn đúng/sai/chuỗi đúng thứ tự tăng mercy
-- [ ] MERCY → Tha khi mercy đủ; tên NPC đổi màu vàng khi có thể tha
+- [x] `ActMenu`: danh sách ACT từ `EnemyData`; lựa chọn đúng/sai/chuỗi đúng thứ tự tăng mercy
+- [x] MERCY → Tha khi mercy đủ; tên NPC đổi màu vàng khi có thể tha
 
 **2d. Phòng thủ**
-- [ ] Khung chiến đấu (bullet board) có thể đổi kích thước
-- [ ] `SoulController` – Trái tim Đỏ 4 hướng, i-frame sau khi trúng đạn
-- [ ] `Bullet` trắng (né) và **xanh lam** (chỉ gây sát thương khi trái tim di chuyển)
-- [ ] `BulletPattern` data-driven: rơi thẳng, bay hình sin, bay ngang, vòng tròn co lại, sóng quét ngang/dọc
-- [ ] Pattern kết thúc sau N giây → về lượt người chơi
+- [x] Khung chiến đấu (bullet board) có thể đổi kích thước
+- [x] `SoulController` – Trái tim Đỏ 4 hướng, i-frame sau khi trúng đạn
+- [x] `Bullet` trắng (né) và **xanh lam** (chỉ gây sát thương khi trái tim di chuyển)
+- [x] `BulletPattern` data-driven: rơi thẳng, bay hình sin, bay ngang, vòng tròn co lại, sóng quét ngang/dọc
+- [x] Pattern kết thúc sau N giây → về lượt người chơi
 
 **2e. Kết thúc trận**
-- [ ] Thắng → cộng EXP/Vàng, kiểm tra level-up theo bảng EXP (mục 6), trở về overworld đúng vị trí
-- [ ] Thua → màn Game Over → load lại từ Save Point gần nhất
-- [ ] Cờ "tutorial" cho L2: đạn chỉ gây 1 dmg và tự trượt khi HP < 5
+- [x] Thắng → cộng EXP/Vàng, kiểm tra level-up theo bảng EXP (mục 6), trở về overworld đúng vị trí
+- [x] Thua → màn Game Over → về điểm hồi sinh (`GameState.RespawnScene`, tạm thời = scene vừa rời đi)
+- [ ] Game Over load lại từ Save Point gần nhất (cần `SaveSystem` – Phase 3)
+- [x] Cờ "tutorial" cho L2: đạn chỉ gây 1 dmg và tự trượt khi HP < 5
 
 **Done khi:** đánh được trận Hình Nộm (L2) theo cả 2 nhánh và quay về overworld.
+
+> Trạng thái: code xong, **chờ playtest**. L02 chưa có (Phase 5) nên Hình Nộm test được đặt ở Room 2 của `Ruins_L01` (menu 10). Scene `Battle` cũng chạy thẳng được trong Editor nhờ *Debug Encounter* của `BattleManager`.
 
 ---
 
 ### Phase 3 – Hệ thống RPG & dữ liệu
 
-- [ ] `PlayerStats` với công thức HP/AT/DF và bảng EXP
-- [ ] `Inventory` (giới hạn số ô), dùng item trong battle (ITEM) và ngoài overworld (menu C)
-- [ ] `Equipment`: vũ khí (Dao Đồ Chơi +3 AT), giáp (Dải Ruy Băng Cũ +2 DF)
-- [ ] Item hồi máu: Kẹo Đá (+10 HP), Bánh Quy Cổ Đại (hồi đầy), Trái Tim Pha Lê Nhỏ (+20 HP)
-- [ ] `SavePoint` (đống lửa trại): hồi đầy HP + lưu game
-- [ ] `SaveSystem`: lưu stats, túi đồ, level hiện tại, các NPC đã xử lý, trạng thái câu đố đã giải
-- [ ] `ActionMemory`: ghi lại kill/spare theo ID NPC, cờ `countsTowardMemory`
-- [ ] Màn hình trạng thái (LV, HP, AT, DF, EXP, Vàng)
+- [x] `PlayerStats` với công thức HP/AT/DF và bảng EXP (làm sớm ở Phase 2)
+- [x] `Inventory` (giới hạn số ô), dùng item trong battle (ITEM) và ngoài overworld (menu C)
+- [x] `Equipment`: vũ khí (Dao Đồ Chơi +3 AT), giáp (Dải Ruy Băng Cũ +2 DF)
+- [x] Item hồi máu: Kẹo Đá (+10 HP), Bánh Quy Cổ Đại (hồi đầy), Trái Tim Pha Lê Nhỏ (+20 HP)
+- [x] `SavePoint` (đống lửa trại): hồi đầy HP + lưu game
+- [x] `SaveSystem`: lưu stats, túi đồ, level hiện tại, các NPC đã xử lý, trạng thái câu đố đã giải
+- [x] `ActionMemory`: ghi lại kill/spare theo ID NPC, cờ `countsTowardMemory`
+- [x] Màn hình trạng thái (LV, HP, AT, DF, EXP, Vàng)
 
 **Done khi:** thoát game → vào lại → tiếp tục đúng trạng thái tại đống lửa.
+
+> Trạng thái: code xong, **chờ playtest**. Vào game từ scene `Boot`: có file save thì tiếp tục tại đống lửa đã lưu, không có thì New Game (Main Menu thật làm ở Phase 6). Game Over cũng load lại save gần nhất. Trạng thái câu đố / rương lưu bằng *flag* trong `GameState` (`SetFlag` / `HasFlag`) — các cơ chế Phase 4 dùng chung cơ chế này. Đống lửa + rương test đặt ở Room 1 của `Ruins_L01` (menu 12).
 
 ---
 
@@ -333,6 +339,12 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 5. **Slice Player Sprite**: cắt `Art/Sprites/Player.png` (đã tách nền; bản gốc `Player_src.png`) thành 12 frame đi 4 hướng
 6. **Build Player Prefab**: tạo `Prefabs/Player.prefab` (Rigidbody2D, collider ở chân, di chuyển, tương tác, animation)
 7. **Setup Ruins_L01 Gameplay**: tạo object `Gameplay` (SpawnPoint, RoomBounds từng phòng, lối ra cửa Bắc), đặt Player, gắn `CameraFollow` cho camera và hội thoại cho bảng chỉ dẫn. Chạy lại sau mỗi lần dùng menu 4
+8. **Build Battle Data**: tạo `Data/Enemies` (`ENM_Dummy` – Hình Nộm Cổ, `ENM_Wispy` – mẫu L4, `ENM_Debug` – mỗi lượt một kiểu đạn) và `Data/Attacks`
+9. **Setup Battle Scene**: thêm `BattleManager` vào scene `Battle` (cần mở scene `Battle` trước). Bấm Play trong scene này để test thẳng trận *Debug Encounter* (đổi kẻ địch trong Inspector)
+10. **Add Test Dummy to Ruins_L01**: đặt Hình Nộm test ở Room 2 (cần mở `Ruins_L01`; chạy sau menu 7 và 8)
+11. **Build Item Data**: tạo vật phẩm trong `Data/Items` và `Resources/ItemDatabase` (danh sách mọi `ItemData` để save/load theo `id`). **Chạy lại mỗi khi thêm item mới**
+12. **Add Save Point + Test Chest to Ruins_L01**: đống lửa (hồi đầy HP + lưu) và rương test (Kẹo Đá, Dao Đồ Chơi, Dải Ruy Băng Cũ, 10 Vàng) ở Room 1
+- **Delete Save File**: xoá file save (`%USERPROFILE%/AppData/LocalLow/<company>/<product>/save0.json`) để chơi lại từ đầu
 
 Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè tại chỗ nên tham chiếu trong scene không bị mất.
 

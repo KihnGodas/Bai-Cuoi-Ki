@@ -26,6 +26,11 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
 
+        if (SceneLoader.TryTakePendingPosition(out var position, out var facing))
+        {
+            PlaceAt(position, facing);
+            return;
+        }
         var spawn = SpawnPoint.Find(SceneLoader.PendingSpawnId) ?? SpawnPoint.Find(SpawnPoint.DefaultId);
         if (spawn != null) PlaceAt(spawn);
     }
@@ -44,12 +49,14 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = moveDir * moveSpeed;
     }
 
-    public void PlaceAt(SpawnPoint spawn)
+    public void PlaceAt(SpawnPoint spawn) => PlaceAt(spawn.transform.position, spawn.Facing);
+
+    public void PlaceAt(Vector2 position, Vector2Int facing)
     {
-        transform.position = spawn.transform.position;
-        rb.position = spawn.transform.position;
+        transform.position = position;
+        rb.position = position;
         rb.linearVelocity = Vector2.zero;
-        Facing = spawn.Facing;
+        Facing = facing;
         moveDir = Vector2.zero;
     }
 

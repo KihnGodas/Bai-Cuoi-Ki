@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55cde97f11d4dc747b37ad1f37fd384f, type: 3}
+  m_Name: ITM_CrystalHeart
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: crystal_heart
+  displayName: "Tr\xE1i Tim Pha L\xEA Nh\u1ECF"
+  description: "* M\u1ED9t tr\xE1i tim pha l\xEA l\u1EA5p l\xE1nh.\n* H\u1ED3i 20
+    HP."
+  type: 0
+  healAmount: 20
+  healFull: 0
+  attack: 0
+  defense: 0

@@ -38,7 +38,7 @@ public static class Phase1Setup
 
     // ---------------------------------------------------------------- 5. Slice
 
-    [MenuItem("Tools/Final Gem/5. Slice Player Sprite")]
+    [MenuItem("Tools/Final Gem/5. Slice Player Sprite", false, 5)]
     public static void SlicePlayer()
     {
         var importer = AssetImporter.GetAtPath(PlayerSheetPath) as TextureImporter;
@@ -86,7 +86,7 @@ public static class Phase1Setup
 
     // ---------------------------------------------------------------- 6. Player prefab
 
-    [MenuItem("Tools/Final Gem/6. Build Player Prefab")]
+    [MenuItem("Tools/Final Gem/6. Build Player Prefab", false, 6)]
     public static void BuildPlayerPrefab()
     {
         var sprites = AssetDatabase.LoadAllAssetsAtPath(PlayerSheetPath).OfType<Sprite>()
@@ -141,7 +141,7 @@ public static class Phase1Setup
 
     // ---------------------------------------------------------------- 7. Ruins_L01 wiring
 
-    [MenuItem("Tools/Final Gem/7. Setup Ruins_L01 Gameplay")]
+    [MenuItem("Tools/Final Gem/7. Setup Ruins_L01 Gameplay", false, 7)]
     public static void SetupRuinsL01()
     {
         var scene = SceneManager.GetActiveScene();

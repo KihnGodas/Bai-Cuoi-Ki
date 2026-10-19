@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96a79000a5a9fa442b1794a7827c4828, type: 3}
+  m_Name: ATK_Debug_Rain
+  m_EditorClassIdentifier: Assembly-CSharp::AttackPattern
+  boardSize: {x: 100, y: 80}
+  duration: 4
+  introLine: Rain
+  waves:
+  - shape: 0
+    color: 0
+    startTime: 0
+    count: 12
+    interval: 0.25
+    speed: 60
+    size: 3
+    amplitude: 12
+    frequency: 1.5
+    bulletsPerSpawn: 8
+    alternateSides: 1

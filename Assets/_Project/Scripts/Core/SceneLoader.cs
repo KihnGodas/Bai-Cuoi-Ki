@@ -14,6 +14,11 @@ public class SceneLoader : MonoBehaviour
     /// <summary>Spawn id the next loaded scene should place the player at.</summary>
     public static string PendingSpawnId { get; private set; } = SpawnPoint.DefaultId;
 
+    // Exact position to restore instead of a spawn point (coming back from a battle).
+    private static bool hasPendingPosition;
+    private static Vector2 pendingPosition;
+    private static Vector2Int pendingFacing;
+
     public bool IsBusy { get; private set; }
 
     private void Awake()
@@ -27,12 +32,84 @@ public class SceneLoader : MonoBehaviour
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => PendingSpawnId = SpawnPoint.DefaultId;
+    private static void ResetStatics()
+    {
+        PendingSpawnId = SpawnPoint.DefaultId;
+        hasPendingPosition = false;
+    }
+
+    /// <summary>Called by the player on scene load: the exact position to restore, if any.</summary>
+    public static bool TryTakePendingPosition(out Vector2 position, out Vector2Int facing)
+    {
+        position = pendingPosition;
+        facing = pendingFacing;
+        bool had = hasPendingPosition;
+        hasPendingPosition = false;
+        return had;
+    }
 
     public void LoadScene(string sceneName, string spawnId = null)
     {
         if (IsBusy) return;
+        hasPendingPosition = false;
         StartCoroutine(LoadRoutine(sceneName, string.IsNullOrEmpty(spawnId) ? SpawnPoint.DefaultId : spawnId));
+    }
+
+    /// <summary>Loads a scene and puts the player at an exact position (e.g. back from a battle).</summary>
+    public void LoadScene(string sceneName, Vector2 position, Vector2Int facing)
+    {
+        if (IsBusy) return;
+        hasPendingPosition = true;
+        pendingPosition = position;
+        pendingFacing = facing;
+        StartCoroutine(LoadRoutine(sceneName, SpawnPoint.DefaultId));
+    }
+
+    /// <summary>Encounter flash, then loads the Battle scene. The player returns to where they stand now.</summary>
+    public void StartBattle(Encounter encounter, PlayerController player)
+    {
+        if (IsBusy || encounter == null || encounter.enemies.Count == 0) return;
+        BattleContext.Begin(encounter, SceneManager.GetActiveScene().name, player.transform.position, player.Facing);
+        StartCoroutine(BattleRoutine());
+    }
+
+    /// <summary>Back to the overworld scene and position the current battle started from.</summary>
+    public void ReturnFromBattle()
+    {
+        string scene = BattleContext.ReturnScene;
+        var position = BattleContext.ReturnPosition;
+        var facing = BattleContext.ReturnFacing;
+        BattleContext.End();
+
+        if (string.IsNullOrEmpty(scene))
+        {
+            Debug.LogWarning("[SceneLoader] Battle không có scene để quay về (đang test thẳng scene Battle?).");
+            return;
+        }
+        LoadScene(scene, position, facing);
+    }
+
+    private IEnumerator BattleRoutine()
+    {
+        IsBusy = true;
+        GameInput.Lock(this);
+
+        // Classic encounter blink (SFX hook goes here in Phase 6).
+        for (int i = 0; i < 3; i++)
+        {
+            yield return ScreenFader.Instance.FadeOut(0f);
+            yield return new WaitForSecondsRealtime(0.07f);
+            yield return ScreenFader.Instance.FadeIn(0f);
+            yield return new WaitForSecondsRealtime(0.07f);
+        }
+        yield return ScreenFader.Instance.FadeOut(0.2f);
+
+        yield return SceneManager.LoadSceneAsync(BattleContext.BattleSceneName);
+        yield return null;
+        yield return ScreenFader.Instance.FadeIn();
+
+        GameInput.Unlock(this);
+        IsBusy = false;
     }
 
     /// <summary>Moves the player to another spawn point in the current scene, with a fade.</summary>

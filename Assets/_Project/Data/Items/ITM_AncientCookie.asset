@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55cde97f11d4dc747b37ad1f37fd384f, type: 3}
+  m_Name: ITM_AncientCookie
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: ancient_cookie
+  displayName: "B\xE1nh Quy C\u1ED5 \u0110\u1EA1i"
+  description: "* Chi\u1EBFc b\xE1nh quy t\u1EEB th\u1EDDi xa x\u01B0a.\n* H\u1ED3i
+    to\xE0n b\u1ED9 HP."
+  type: 0
+  healAmount: 0
+  healFull: 1
+  attack: 0
+  defense: 0

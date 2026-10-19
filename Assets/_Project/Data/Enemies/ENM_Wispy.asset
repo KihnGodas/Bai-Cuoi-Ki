@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Wispy
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: Wispy
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.8, g: 0.95, b: 1, a: 1}
+  checkText: "* M\u1ED9t \u0111\u1ED1m s\xE1ng nh\u1ECF l\u1EA1c l\u1ED1i.\n* R\u1EA5t
+    th\xEDch \u0111\u01B0\u1EE3c ng\u01B0\u1EDDi kh\xE1c ch\xFA \xFD."
+  encounterText: "* Wispy l\u1EEFng l\u1EDD bay t\u1EDBi!"
+  flavorTexts:
+  - "* Wispy l\u01A1 l\u1EEDng, to\u1EA3 \xE1nh s\xE1ng y\u1EBFu \u1EDBt."
+  - "* Wispy li\u1EBFc nh\xECn b\u1EA1n \u0111\u1EA7y t\xF2 m\xF2."
+  spareableText: "* Wispy \u0111ang vui v\u1EBB nh\u1EA3y m\xFAa."
+  maxHP: 18
+  attack: 4
+  defense: 0
+  expOnKill: 10
+  goldOnKill: 8
+  goldOnSpare: 10
+  mercyToSpare: 100
+  requireConsecutiveActs: 0
+  acts:
+  - actName: "Khen ng\u1EE3i \xE1nh s\xE1ng"
+    lines:
+    - "* B\u1EA1n khen \xE1nh s\xE1ng c\u1EE7a Wispy th\u1EADt \u0111\u1EB9p.\n*
+      Wispy s\xE1ng r\u1EF1c l\xEAn m\u1ED9t ch\xFAt."
+    mercyGain: 30
+    requiresPreviousAct: 
+    wrongOrderLines: []
+  - actName: "Kh\xEDch l\u1EC7"
+    lines:
+    - "* B\u1EA1n kh\xEDch l\u1EC7 Wispy.\n* Wispy vui v\u1EBB xoay v\xF2ng!"
+    mercyGain: 100
+    requiresPreviousAct: "Khen ng\u1EE3i \xE1nh s\xE1ng"
+    wrongOrderLines:
+    - "* Wispy kh\xF4ng hi\u1EC3u b\u1EA1n \u0111ang kh\xEDch l\u1EC7 \u0111i\u1EC1u
+      g\xEC..."
+  - actName: "\u0110e do\u1EA1"
+    lines:
+    - "* Wispy co r\xFAm l\u1EA1i s\u1EE3 h\xE3i."
+    mercyGain: 0
+    requiresPreviousAct: 
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  attacks:
+  - {fileID: 11400000, guid: 693713d451c471141993bd22b737488a, type: 2}

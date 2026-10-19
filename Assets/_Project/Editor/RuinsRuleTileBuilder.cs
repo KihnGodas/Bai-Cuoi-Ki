@@ -46,7 +46,7 @@ public static class RuinsRuleTileBuilder
 
     private static Dictionary<string, Sprite> sprites;
 
-    [MenuItem("Tools/Final Gem/2. Build Ruins Rule Tiles + Palette")]
+    [MenuItem("Tools/Final Gem/2. Build Ruins Rule Tiles + Palette", false, 2)]
     public static void BuildAll()
     {
         if (!LoadSprites()) return;
@@ -64,7 +64,7 @@ public static class RuinsRuleTileBuilder
         Debug.Log($"[RuinsRuleTileBuilder] Đã tạo {ruleTiles.Count} Rule Tile, {plainTiles.Count} Tile và palette '{PaletteName}'.");
     }
 
-    [MenuItem("Tools/Final Gem/3. Build Ruins Prefabs")]
+    [MenuItem("Tools/Final Gem/3. Build Ruins Prefabs", false, 3)]
     public static void BuildPrefabs()
     {
         if (!LoadSprites()) return;

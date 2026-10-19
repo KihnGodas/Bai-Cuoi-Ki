@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Dummy
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "H\xECnh N\u1ED9m C\u1ED5"
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.65, g: 0.45, b: 0.25, a: 1}
+  checkText: "* M\u1ED9t h\xECnh n\u1ED9m g\u1ED7 c\u0169 k\u1EF9 d\xF9ng \u0111\u1EC3
+    luy\u1EC7n t\u1EADp.\n* C\xF3 v\u1EBB n\xF3 kh\xF4ng mu\u1ED1n l\xE0m h\u1EA1i
+    ai."
+  encounterText: "* H\xECnh N\u1ED9m C\u1ED5 ch\u1EAFn \u0111\u01B0\u1EDDng!"
+  flavorTexts:
+  - "* H\xECnh N\u1ED9m C\u1ED5 \u0111\u1EE9ng im l\xECm."
+  - "* Gi\xF3 l\xF9a qua nh\u1EEFng khe g\u1ED7 n\u1EE9t."
+  spareableText: "* H\xECnh N\u1ED9m C\u1ED5 c\xF3 v\u1EBB h\xE0i l\xF2ng.\n* (Ch\u1ECDn
+    MERCY \u2192 Tha)"
+  maxHP: 15
+  attack: 10
+  defense: 1
+  expOnKill: 100000
+  goldOnKill: 5
+  goldOnSpare: 5
+  mercyToSpare: 100
+  requireConsecutiveActs: 0
+  acts:
+  - actName: "N\xF3i chuy\u1EC7n"
+    lines:
+    - "* B\u1EA1n b\u1EAFt chuy\u1EC7n v\u1EDBi H\xECnh N\u1ED9m."
+    - "* N\xF3 kh\xF4ng tr\u1EA3 l\u1EDDi...\n* nh\u01B0ng c\xF3 v\u1EBB \u0111ang
+      l\u1EAFng nghe."
+    mercyGain: 100
+    requiresPreviousAct: 
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  attacks:
+  - {fileID: 11400000, guid: 10761973e68a5554f94ff087f22875fe, type: 2}
