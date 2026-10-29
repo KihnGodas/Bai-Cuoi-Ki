@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 854340e454193c94bb78a6b095696b14, type: 3}
+  m_Name: DLG_L08_Hint
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: 
+    text: "* Ng\u01B0\u01A1i \u0111\u1ECBnh qua c\u1EA7u \xE0?\n* Hi\u1EC7p S\u0129
+      M\xF9 g\xE1c \u1EDF \u0111\xF3 \u0111\xE3 nhi\u1EC1u n\u0103m r\u1ED3i."
+  - speaker: 
+    text: "* \xD4ng \u1EA5y kh\xF4ng nh\xECn th\u1EA5y g\xEC...\n* ch\u1EC9 nghe
+      ti\u1EBFng \u0111\u1ED9ng m\xE0 th\xF4i."
+  - speaker: 
+    text: "* <color=#7fc8ff>H\xE3y \u0111\u1EE9ng y\xEAn nh\u01B0 t\u01B0\u1EE3ng
+      \u0111\xE1\n* khi c\u01A1n gi\xF3 xanh th\u1ED5i qua.</color>"
+  - speaker: 
+    text: "* V\xE0 n\u1EBFu kh\xF4ng mu\u1ED1n \u0111\xE1nh nhau...\n* h\xE3y b\u01B0\u1EDBc
+      th\u1EADt kh\u1EBD. Nhi\u1EC1u l\u1EA7n."

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Knight
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "Hi\u1EC7p S\u0129 M\xF9"
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
+  checkText: "* \u0110\u1ED9i tr\u01B0\u1EDFng \u0111\u1ED9i tu\u1EA7n tra, \u0111\xE3
+    m\xF9 t\u1EEB l\xE2u.\n* \xD4ng \u1EA5y ch\u1EC9 nghe \u0111\u01B0\u1EE3c ti\u1EBFng
+    \u0111\u1ED9ng."
+  encounterText: "* Hi\u1EC7p S\u0129 M\xF9 ch\u1EB7n gi\u1EEFa c\xE2y c\u1EA7u!"
+  flavorTexts:
+  - "* Hi\u1EC7p S\u0129 M\xF9 nghi\xEAng \u0111\u1EA7u l\u1EAFng nghe."
+  - "* Thanh ki\u1EBFm c\u1EE7a Hi\u1EC7p S\u0129 kh\u1EBD rung l\xEAn."
+  spareableText: "* Hi\u1EC7p S\u0129 M\xF9 h\u1EA1 ki\u1EBFm xu\u1ED1ng."
+  maxHP: 45
+  attack: 5
+  defense: 1
+  expOnKill: 35
+  goldOnKill: 0
+  goldOnSpare: 30
+  mercyToSpare: 100
+  requireConsecutiveActs: 1
+  acts:
+  - actName: "B\u01B0\u1EDBc nh\u1EB9 nh\xE0ng"
+    lines:
+    - "* B\u1EA1n b\u01B0\u1EDBc th\u1EADt kh\u1EBD, kh\xF4ng g\xE2y ra ti\u1EBFng
+      \u0111\u1ED9ng."
+    - "* Hi\u1EC7p S\u0129 M\xF9 c\xF3 v\u1EBB b\u1ED1i r\u1ED1i..."
+    mercyGain: 34
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  - actName: "H\xE9t l\u1EDBn"
+    lines:
+    - "* B\u1EA1n h\xE9t th\u1EADt to!"
+    - "* Hi\u1EC7p S\u0129 M\xF9 gi\u1EADn d\u1EEF vung ki\u1EBFm v\u1EC1 ph\xEDa
+      ti\u1EBFng \u0111\u1ED9ng!"
+    mercyGain: 0
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks: []
+  panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
+  attacks:
+  - {fileID: 11400000, guid: f715b4625409924429e04ab73c30ac5e, type: 2}
+  - {fileID: 11400000, guid: 10edd275db1c8c84e96d69e3a72c5b1c, type: 2}
+  - {fileID: 11400000, guid: dbe577dd3770aa044afe22a514cc4b6f, type: 2}
+  attackLoopStart: 0

@@ -58,3 +58,4 @@ MonoBehaviour:
     d\u1EADp v\xE0 nhanh h\u01A1n!"
   attacks:
   - {fileID: 11400000, guid: 53b739c5abe566749a5854f99698ea19, type: 2}
+  attackLoopStart: 0

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
@@ -13,6 +14,17 @@ using UnityEngine;
 ///   16. L02 Hình Nộm Cổ: first campfire, the tutorial dummy blocks the stairs.
 ///   17. L03 Hành Lang Đá Rời: L-shaped room, push the block onto the switch (blocks only) to
 ///       lower the east spikes; reset button at the entrance; Kẹo Đá chest behind the spikes.
+///   18. L04 Wispy: the wisp blocks a 2-tile bridge over the underground lake.
+///   19. L05 Phòng Bóng Tối: dark plaza, torch from the central campfire, 3 lamps → sealed door,
+///       Dao Đồ Chơi, Chìa Khoá Cổ under the leaves (north-west) → locked door.
+///   20. L06 Golem Nhỏ & Dơi Đá: double battle in front of the stairs down.
+///   21. L07 Sàn Sập & Khối Đá Đôi: cracked field, 2 blocks into the 1-tile chasm; falling lands on the
+///       lower floor (hint map, Dải Ruy Băng Cũ, stairs back up).
+///   22. L08 Hiệp Sĩ Mù: hint NPC, mini-boss on the bridge, Bánh Quy Cổ Đại when spared.
+///   23. L09 Đại Sảnh Ba Phong Ấn: last campfire, 3 side rooms (lamps / leaf piles / block on cracks)
+///       give the 3 relic pieces, the pedestal opens the boss gate (Trái Tim Pha Lê Nhỏ behind it).
+///   24. L10 Kẻ Canh Giữ: boss, farewell / last words, then the gate to Snow (end of the demo).
+///   25. Demo_End: the "Hết demo" screen.
 /// </summary>
 public static class Phase5Setup
 {
@@ -331,6 +343,372 @@ public static class Phase5Setup
         b.Finish(new Vector2(6f, 0f));
     }
 
+    // ================================================================== L07
+
+    // Upper floor of L07 (x 0..11, y 0..8): the cells that do NOT crack. They are exactly the
+    // route needed to push both blocks into the 1-tile chasm at x 5 (map on the lower floor).
+    private static bool L07Safe(int x, int y)
+    {
+        if (x <= 3 && y <= 3) return true;              // entrance (+ block 1 at (2, 2))
+        if ((y == 1 || y == 2) && x >= 1 && x <= 10) return true; // rows to push the blocks to x 5
+        return x == 5;                                  // column up to the chasm
+    }
+
+    [MenuItem("Tools/Final Gem/21. Build Ruins_L07", false, 21)]
+    public static void BuildL07()
+    {
+        var b = LevelBuilder.Begin("Ruins_L07");
+        if (b == null) return;
+
+        // Upper floor: cracked field, chasm (y 9..10) only crossable at x 5 where 2 pits take the 2
+        // blocks (the first block fills the near pit, the second rolls over it into the far one).
+        b.Floor(1, -3, 2, -1);
+        b.Floor(0, 0, 11, 8);
+        b.Floor(5, 9, 5, 10);
+        b.Floor(3, 11, 7, 12);
+        b.Floor(5, 13, 6, 15);
+        b.Wall(3, 13, 4, 15);
+        b.Wall(7, 13, 7, 15);
+        b.Path(1, -3, 2, 0);
+        b.Path(5, 11, 6, 15);
+        // Lower floor (x 20..31): safe, the hint map, the ribbon in a hidden corner, stairs back up.
+        b.Floor(20, 0, 31, 8);
+        b.Wall(20, 9, 20, 11, dark: true);
+        b.Wall(23, 9, 31, 11, dark: true);
+        b.Path(21, 4, 22, 11);
+        b.Leaves(28, 6, 31, 8);
+
+        b.Spawn("start", new Vector2(2f, 0f), Vector2Int.up);
+        b.Spawn("north", new Vector2(6f, 12f), Vector2Int.down);
+        b.Spawn("below", new Vector2(25.5f, 4f), Vector2Int.down);
+        b.Room("Upper", new Vector2(6f, 6f), new Vector2(14f, 20f));
+        b.Room("Lower", new Vector2(26f, 5.5f), new Vector2(14f, 13f));
+        b.Exit("South", new Vector2(2f, -2.6f), new Vector2(2f, 0.8f), "Ruins_L06", "stairs");
+        b.Exit("North", new Vector2(6f, 15.6f), new Vector2(2f, 0.8f), "Ruins_L08", "start");
+        b.Exit("StairsUp", new Vector2(22f, 10.6f), new Vector2(2f, 0.8f), null, "start");
+
+        for (int x = 0; x <= 11; x++)
+        for (int y = 0; y <= 8; y++)
+        {
+            if (!L07Safe(x, y)) b.Cracked(x, y, "below");
+        }
+
+        var block1 = b.Puzzle("PushBlock", "Block1", new Vector2(2.5f, 2f));
+        var block2 = b.Puzzle("PushBlock", "Block2", new Vector2(9.5f, 2f));
+        LevelBuilder.Set(block1.GetComponent<PushableBlock>(), so => so.FindProperty("flagId").stringValue = "L07_Block1");
+        LevelBuilder.Set(block2.GetComponent<PushableBlock>(), so => so.FindProperty("flagId").stringValue = "L07_Block2");
+        for (int y = 9; y <= 10; y++)
+        {
+            var pit = b.Puzzle("Pit", $"Pit_{y}", new Vector2(5.5f, y));
+            int row = y;
+            LevelBuilder.Set(pit.GetComponent<Pit>(), so => so.FindProperty("flagId").stringValue = $"L07_Pit{row}");
+        }
+        var reset = b.Puzzle("ResetButton", "Reset", new Vector2(0.5f, 3f));
+        LevelBuilder.Set(reset.GetComponent<ResetButton>(), so => LevelBuilder.SetList(so.FindProperty("blocks"),
+            new Object[] { block1.GetComponent<PushableBlock>(), block2.GetComponent<PushableBlock>() }));
+        b.Sign("Sign_Cracks", new Vector2(3.5f, 3f), "DLG_L07_Sign",
+            SignHeader,
+            "* \"Phiến đá nứt chỉ chịu nổi một bước chân.\n* Bước lần thứ hai, nó sẽ sụp xuống.\"",
+            "* \"Kẻ đi lạc hãy tìm tấm bản đồ ở tầng dưới.\"");
+
+        b.Npc("MapStone", new Vector2(24f, 7f), L07MapSprite(), new Vector2(1.6f, 0.5f), "DLG_L07_Map",
+            "* (Một tấm bản đồ khắc trên phiến đá.)",
+            "* (Những ô sáng là phiến đá chắc chắn.)\n* (Các ô tối... chắc chắn sẽ sụp.)",
+            "* (Hai khối đá được vẽ dọc theo đường sáng,\n* cùng dồn về một chỗ hẹp trên miệng vực.)");
+        b.Prop("Pillar", new Vector2(29f, 5f));
+        b.Chest("Chest_Ribbon", new Vector2(30.5f, 7f), "L07_Chest", 0, "ITM_OldRibbon");
+
+        b.Finish(new Vector2(2f, 0f));
+    }
+
+    // ================================================================== L08
+
+    [MenuItem("Tools/Final Gem/22. Build Ruins_L08", false, 22)]
+    public static void BuildL08()
+    {
+        var b = LevelBuilder.Begin("Ruins_L08");
+        if (b == null) return;
+
+        // Antechamber (the hint NPC) → 2-tile stone bridge over the void (the knight) → temple landing.
+        b.Floor(4, -3, 5, -1);
+        b.Floor(0, 0, 9, 5);
+        b.Floor(4, 6, 5, 14);
+        b.Floor(2, 15, 7, 17);
+        b.Floor(4, 18, 5, 20);
+        b.Wall(0, 6, 3, 8);
+        b.Wall(6, 6, 9, 8);
+        b.Wall(2, 18, 3, 20, dark: true);
+        b.Wall(6, 18, 7, 20, dark: true);
+        b.Path(4, -3, 5, 20);
+        b.Flowers(7, 0, 8, 1);
+
+        b.Spawn("start", new Vector2(5f, 0f), Vector2Int.up);
+        b.Spawn("north", new Vector2(5f, 17f), Vector2Int.down);
+        b.Room("Bridge", new Vector2(5f, 8.5f), new Vector2(12f, 25f));
+        b.Exit("South", new Vector2(5f, -2.6f), new Vector2(2f, 0.8f), "Ruins_L07", "north");
+        b.Exit("North", new Vector2(5f, 19.6f), new Vector2(2f, 0.8f), "Ruins_L09", "start");
+
+        b.Npc("Npc_Hint", new Vector2(1.5f, 3f), HintNpcSprite(), new Vector2(0.7f, 0.4f), "DLG_L08_Hint",
+            "* Ngươi định qua cầu à?\n* Hiệp Sĩ Mù gác ở đó đã nhiều năm rồi.",
+            "* Ông ấy không nhìn thấy gì...\n* chỉ nghe tiếng động mà thôi.",
+            "* <color=#7fc8ff>Hãy đứng yên như tượng đá\n* khi cơn gió xanh thổi qua.</color>",
+            "* Và nếu không muốn đánh nhau...\n* hãy bước thật khẽ. Nhiều lần.");
+
+        var pre = LevelBuilder.Dialogue("DLG_L08_Knight",
+            "* (Tiếng áo giáp vang lên giữa cây cầu...)",
+            "* Hiệp Sĩ Mù: Ai đó?\n* Ta nghe thấy tiếng bước chân của ngươi.");
+        b.Encounter("Encounter_Knight", new Vector2(5f, 10f), KnightSprite(), new Vector2(2f, 0.5f),
+            "L08_Knight", false, pre, "ENM_Knight");
+        b.Aftermath("L08_Knight",
+            new[]
+            {
+                "* Hiệp Sĩ Mù: ...Những bước chân nhẹ nhàng như vậy.\n* Ngươi không phải kẻ thù.",
+                "* Hiệp Sĩ Mù: Cầm lấy. Ngươi sẽ cần nó cho chặng đường phía trước.",
+            },
+            new[] { "ITM_AncientCookie" },
+            new[] { "* (Chiếc mũ giáp rỗng lăn lóc trên cây cầu đá...)" });
+
+        b.Finish(new Vector2(5f, 0f));
+    }
+
+    // ================================================================== L09
+
+    // Cells of the L09 east room (x 18..28, y 0..9) that do NOT crack: the block route along y 2
+    // and up x 26 to the switch, then the way to the spike gate at x 22..23. Column x 17 (the
+    // entrance) is never cracked.
+    private static bool L09EastSafe(int x, int y)
+    {
+        if (y == 2 && x <= 25) return true;
+        if (y == 1 && (x == 25 || x == 26)) return true;
+        if (x == 26 && y >= 1 && y <= 7) return true;   // (26, 7) is the switch
+        if (y == 6 && x >= 22 && x <= 25) return true;
+        return (x == 22 || x == 23) && y >= 6;
+    }
+
+    [MenuItem("Tools/Final Gem/23. Build Ruins_L09", false, 23)]
+    public static void BuildL09()
+    {
+        var b = LevelBuilder.Begin("Ruins_L09");
+        if (b == null) return;
+
+        // Hub (x 0..13, y 0..9): last campfire, relic pedestal + story, boss gate (north-east gap).
+        b.Floor(6, -3, 7, -1);
+        b.Floor(0, 0, 13, 9);
+        b.Wall(0, 10, 1, 12);
+        b.Wall(4, 10, 9, 12);
+        b.Wall(12, 10, 13, 12);
+        // West room (dark, 2 lamps → sealed alcove: Sun).
+        b.Floor(-3, 4, -1, 5);
+        b.Wall(-3, 6, -1, 8);
+        b.Floor(-12, 0, -4, 9);
+        b.Wall(-12, 10, -10, 12, dark: true);
+        b.Wall(-7, 10, -4, 12, dark: true);
+        b.Floor(-9, 10, -8, 12);
+        b.Floor(-10, 13, -7, 15);
+        b.Wall(-10, 16, -7, 18, dark: true);
+        // Top room (search the leaf piles: Moon).
+        b.Floor(2, 10, 3, 12);
+        b.Floor(-1, 13, 6, 20);
+        b.Wall(-1, 21, 6, 23);
+        // East room (push the block over cracked floor → spikes: Star).
+        b.Floor(14, 4, 16, 5);
+        b.Wall(14, 6, 16, 8);
+        b.Floor(17, 0, 28, 9);
+        b.Wall(17, 10, 21, 12);
+        b.Wall(24, 10, 28, 12);
+        b.Floor(22, 10, 23, 12);
+        b.Floor(21, 13, 24, 14);
+        b.Wall(21, 15, 24, 17);
+        // Boss gate → antechamber (Trái Tim Pha Lê Nhỏ) → L10.
+        b.Floor(10, 10, 11, 12);
+        b.Floor(9, 13, 12, 16);
+        b.Wall(9, 17, 9, 19, dark: true);
+        b.Wall(12, 17, 12, 19, dark: true);
+        b.Path(6, -3, 7, 3);
+        b.Path(-3, 4, 0, 5);
+        b.Path(13, 4, 17, 5);
+        b.Path(2, 10, 3, 13);
+        b.Path(10, 10, 11, 19);
+        b.Leaves(-1, 18, 1, 20);
+        b.Leaves(4, 13, 6, 15);
+
+        b.Spawn("start", new Vector2(7f, 0f), Vector2Int.up);
+        b.Spawn("north", new Vector2(11f, 16f), Vector2Int.down);
+        b.Spawn("east_in", new Vector2(16.5f, 4.5f), Vector2Int.right);
+        b.Room("Hub", new Vector2(7f, 4.5f), new Vector2(20f, 17f));
+        b.Room("West", new Vector2(-7.5f, 9f), new Vector2(11f, 20f));
+        b.Room("East", new Vector2(22.5f, 8.5f), new Vector2(13f, 19f));
+        b.Room("Top", new Vector2(2.5f, 18f), new Vector2(9f, 12f));
+        b.Room("Gate", new Vector2(10.5f, 16.5f), new Vector2(5f, 9f));
+        b.Exit("South", new Vector2(7f, -2.6f), new Vector2(2f, 0.8f), "Ruins_L08", "north");
+        b.Exit("North", new Vector2(11f, 19.6f), new Vector2(2f, 0.8f), "Ruins_L10", "start");
+
+        // --- Hub
+        var fire = b.Campfire(new Vector2(7f, 4.5f), "Tàn tích - Đại Sảnh Ba Phong Ấn", new Vector2(7f, 3.3f),
+            "* (Ánh lửa trại ấm áp xua đi cái lạnh của đại sảnh.)",
+            "* (Phía sau cánh cổng lớn, có thứ gì đó đang chờ đợi.)\n* (Hãy kiểm tra trang bị và hồi đầy HP trước khi đi tiếp.)");
+        LevelBuilder.Glow(fire, new Vector2(0f, 0.5f), new Color(1f, 0.7f, 0.4f), 3.5f, 0.8f);
+        var gate = b.Puzzle("StoneDoor", "Door_BossGate", new Vector2(11f, 10f));
+        LevelBuilder.Set(gate.GetComponent<Door>(), so =>
+        {
+            so.FindProperty("flagId").stringValue = "L09_Gate";
+            so.FindProperty("lockedText").stringValue = "* Cánh cổng lớn bị phong ấn bằng ba lớp đá.\n* Có lẽ bệ phù điêu kia là chìa khoá.";
+        });
+        var pedestal = b.Puzzle("RelicPedestal", "Pedestal", new Vector2(3.5f, 7f));
+        LevelBuilder.Set(pedestal.GetComponent<RelicPedestal>(), so =>
+        {
+            so.FindProperty("flagId").stringValue = "L09_Pedestal";
+            LevelBuilder.SetList(so.FindProperty("targets"), new Object[] { gate });
+        });
+        b.Sign("Sign_Story", new Vector2(6f, 8f), "DLG_L09_Story",
+            SignHeader,
+            "* \"Mặt Trời thức giấc trước tiên, sưởi ấm tàn tích.\n* Khi Mặt Trời ngủ, Mặt Trăng lên ngôi.\"",
+            "* \"Và sau cùng, những Vì Sao canh giấc\n* cho kẻ lữ hành tìm đường về nhà.\"");
+        b.Chest("Chest_CrystalHeart", new Vector2(9.5f, 15f), "L09_Chest", 0, "ITM_CrystalHeart");
+
+        // --- West: dark room, 2 lamps open the alcove with the Sun piece (torch from the hub campfire).
+        b.DarkZone(new Vector2(-7.5f, 5f), new Vector2(9f, 10f));
+        var sealW = b.Puzzle("StoneDoor", "Door_West", new Vector2(-8f, 10f));
+        LevelBuilder.Set(sealW.GetComponent<Door>(), so =>
+        {
+            so.FindProperty("flagId").stringValue = "L09_SealWest";
+            so.FindProperty("lockedText").stringValue = "* Cánh cửa khắc hình mặt trời.\n* Hai ngọn đèn hai bên đã tắt.";
+        });
+        var lampsW = new[] { new Vector2(-11f, 7f), new Vector2(-5f, 2f) };
+        for (int i = 0; i < lampsW.Length; i++)
+        {
+            var lamp = b.Puzzle("LampPillar", $"LampWest{i + 1}", lampsW[i]);
+            int n = i + 1;
+            LevelBuilder.Set(lamp.GetComponent<LampPillar>(), so =>
+            {
+                so.FindProperty("flagId").stringValue = $"L09_Lamp{n}";
+                LevelBuilder.SetList(so.FindProperty("targets"), new Object[] { sealW });
+            });
+        }
+        b.FloorItem("Relic_Sun", new Vector2(-8.5f, 14f), LevelBuilder.SpriteAt("Placeholder_RelicSun.png"), "L09_Sun", "ITM_RelicSun");
+
+        // --- Top: four leaf piles, the Moon piece is under the one farthest from the campfire.
+        b.Sign("Sign_Top", new Vector2(2.5f, 20f), "DLG_L09_TopSign",
+            SignHeader,
+            "* \"Mặt Trăng ghét ánh lửa.\n* Nó trốn ở nơi xa ngọn lửa nhất.\"");
+        b.FloorItem("Relic_Moon", new Vector2(-0.5f, 19f), LeafPileSprite(), "L09_Moon", "ITM_RelicMoon");
+        foreach (var p in new[] { new Vector2(5.5f, 19f), new Vector2(0.5f, 14f), new Vector2(5.5f, 16f) })
+        {
+            b.Npc("LeafPile", p, LeafPileSprite(), new Vector2(0.8f, 0.3f), "DLG_L09_Leaves",
+                "* (Bạn bới đống lá khô...)\n* (Chỉ có lá và bụi.)");
+        }
+
+        // --- East: push the block over the cracked floor onto the switch; spikes guard the Star piece.
+        var block = b.Puzzle("PushBlock", "Block", new Vector2(19.5f, 2f));
+        var spikes = new List<Object>();
+        for (int x = 22; x <= 23; x++)
+        {
+            var g = b.Puzzle("SpikeGate", $"Spikes_{x}", new Vector2(x + 0.5f, 10f));
+            int col = x;
+            LevelBuilder.Set(g.GetComponent<Door>(), so => so.FindProperty("flagId").stringValue = $"L09_Spikes{col}");
+            spikes.Add(g);
+        }
+        var sw = b.Puzzle("FloorSwitch", "Switch_Hold", new Vector2(26.5f, 7f));
+        LevelBuilder.Set(sw.GetComponent<FloorSwitch>(), so =>
+        {
+            so.FindProperty("blocksOnly").boolValue = true;
+            LevelBuilder.SetList(so.FindProperty("targets"), spikes);
+        });
+        var reset = b.Puzzle("ResetButton", "Reset", new Vector2(17.5f, 8f));
+        LevelBuilder.Set(reset.GetComponent<ResetButton>(), so =>
+            LevelBuilder.SetList(so.FindProperty("blocks"), new Object[] { block.GetComponent<PushableBlock>() }));
+        for (int x = 18; x <= 28; x++)
+        for (int y = 0; y <= 9; y++)
+        {
+            if (!L09EastSafe(x, y)) b.Cracked(x, y, "east_in");
+        }
+        b.FloorItem("Relic_Star", new Vector2(22.5f, 13f), LevelBuilder.SpriteAt("Placeholder_RelicStar.png"), "L09_Star", "ITM_RelicStar");
+
+        b.Finish(new Vector2(7f, 0f));
+    }
+
+    // ================================================================== L10
+
+    [MenuItem("Tools/Final Gem/24. Build Ruins_L10", false, 24)]
+    public static void BuildL10()
+    {
+        var b = LevelBuilder.Begin("Ruins_L10");
+        if (b == null) return;
+
+        // Great vault with a huge campfire; the guardian stands in the north gate to Snow.
+        b.Floor(7, -3, 8, -1);
+        b.Floor(0, 0, 15, 11);
+        b.Wall(0, 12, 6, 14, dark: true);
+        b.Wall(9, 12, 15, 14, dark: true);
+        b.Path(7, -3, 8, 14);
+
+        b.Spawn("start", new Vector2(8f, 0f), Vector2Int.up);
+        b.Spawn("gate", new Vector2(8f, 11f), Vector2Int.up);
+        b.Room("Vault", new Vector2(8f, 6f), new Vector2(18f, 20f));
+        b.Exit("South", new Vector2(8f, -2.6f), new Vector2(2f, 0.8f), "Ruins_L09", "north");
+
+        var fire = b.Npc("BigCampfire", new Vector2(4f, 5f), LevelBuilder.SpriteAt("Placeholder_Campfire.png"),
+            new Vector2(0.8f, 0.4f), "DLG_L10_Fire",
+            "* (Một đống lửa cổ xưa cháy rực giữa căn hầm.)\n* (Tro tàn bay lên như những bông tuyết đen.)");
+        fire.transform.localScale = new Vector3(2f, 2f, 1f);
+        LevelBuilder.Glow(fire, new Vector2(0f, 0.5f), new Color(1f, 0.6f, 0.3f), 3f, 1f);
+        foreach (var p in new[] { new Vector2(1.5f, 9f), new Vector2(14.5f, 9f), new Vector2(1.5f, 1f), new Vector2(14.5f, 1f) })
+        {
+            b.Prop("Pillar", p);
+        }
+
+        // Snow light behind the gate; the exit only exists once the guardian is spared or killed.
+        var snow = b.Obj("SnowLight", new Vector2(8f, 14f));
+        LevelBuilder.Glow(snow, Vector2.zero, new Color(0.8f, 0.9f, 1f), 2.5f, 0.9f);
+        var endGate = b.EndGate(new Vector2(8f, 14.6f), new Vector2(2f, 0.8f), "gate");
+
+        var pre = LevelBuilder.Dialogue("DLG_L10_Guardian",
+            "* (Một bóng người cao lớn đứng trước cánh cổng phủ đầy tuyết trắng...)",
+            "* Kẻ Canh Giữ: Dừng lại, đứa trẻ.\n* Bên ngoài cánh cổng này là một thế giới tàn nhẫn.",
+            "* Kẻ Canh Giữ: Nếu muốn đi qua...\n* hãy cho ta thấy quyết tâm của ngươi.");
+        b.Encounter("Encounter_Guardian", new Vector2(8f, 12f), GuardianSprite(), new Vector2(2f, 0.5f),
+            "L10_Guardian", false, pre, "ENM_Guardian");
+        b.Aftermath("L10_Guardian",
+            new[]
+            {
+                "* Kẻ Canh Giữ: ...Ngươi thật sự không muốn làm hại ai.",
+                "* Kẻ Canh Giữ: Cánh cổng này dẫn ra thế giới bên ngoài.\n* Hãy giữ lời hứa của ngươi... và sống sót.",
+                "* (Cánh cổng phía Bắc từ từ mở ra.)\n* (Gió lạnh mang theo những bông tuyết ùa vào.)",
+            },
+            new string[0],
+            new[]
+            {
+                "* Kẻ Canh Giữ: Hừ... vậy ra...\n* đó mới là con người thật của ngươi...",
+                "* Kẻ Canh Giữ: Thế giới bên ngoài...\n* rồi sẽ nhớ điều này...",
+                "* (Cánh cổng phía Bắc từ từ mở ra.)\n* (Gió lạnh mang theo những bông tuyết ùa vào.)",
+            },
+            snow, endGate);
+
+        b.Finish(new Vector2(8f, 0f));
+    }
+
+    // ================================================================== Demo end
+
+    [MenuItem("Tools/Final Gem/25. Build Demo_End Scene", false, 25)]
+    public static void BuildDemoEnd()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        const string path = LevelBuilder.SceneDir + "/Demo_End.unity";
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+        var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
+        var cam = camGo.AddComponent<Camera>();
+        cam.orthographic = true;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.backgroundColor = Color.black;
+        camGo.transform.position = new Vector3(0f, 0f, -10f);
+        new GameObject("DemoEnd").AddComponent<DemoEndScreen>();
+
+        EditorSceneManager.SaveScene(scene, path);
+        LevelBuilder.AddToBuildSettings(path);
+        Debug.Log("[Phase5Setup] Đã dựng Demo_End.");
+    }
+
     // ================================================================== All
 
     [MenuItem("Tools/Final Gem/Build All Ruins Levels", false, 40)]
@@ -343,6 +721,11 @@ public static class Phase5Setup
         BuildL04();
         BuildL05();
         BuildL06();
+        BuildL07();
+        BuildL08();
+        BuildL09();
+        BuildL10();
+        BuildDemoEnd();
     }
 
     // ================================================================== Placeholder sprites
@@ -425,6 +808,84 @@ public static class Phase5Setup
             float bx = x - 31f, by = y - 20f;
             if (bx * bx + by * by <= 9f) return (x == 30 || x == 32) && y == 21 ? eye : bat;
             if (Mathf.Abs(bx) >= 3f && Mathf.Abs(bx) <= 8f && by >= -1f && by <= 3f - Mathf.Abs(bx) * 0.3f) return bat;
+            return Clear;
+        });
+    }
+
+    /// <summary>
+    /// 36×39 map of the L07 upper floor carved in stone, 3 px per tile: light = safe tile, dark red =
+    /// cracked, blue = the two pits, gray squares = the blocks. Drawn from <see cref="L07Safe"/>.
+    /// </summary>
+    private static Sprite L07MapSprite()
+    {
+        var stone = new Color32(90, 84, 78, 255);
+        var safe = new Color32(225, 215, 170, 255);
+        var cracked = new Color32(120, 45, 40, 255);
+        var pit = new Color32(70, 120, 200, 255);
+        var block = new Color32(160, 160, 170, 255);
+        return PlaceholderSprites.LoadOrCreate($"{LevelBuilder.SpriteDir}/Placeholder_L07Map.png", 36, 39, (px, py) =>
+        {
+            int x = px / 3, y = py / 3;
+            bool edge = px % 3 == 2 || py % 3 == 2;
+            if (y <= 8)
+            {
+                if ((x == 2 || x == 9) && y == 2 && !edge) return block;
+                return edge ? stone : L07Safe(x, y) ? safe : cracked;
+            }
+            if (y <= 10) return x == 5 && !edge ? pit : stone;
+            return (x >= 3 && x <= 7 || y >= 13 && x >= 5 && x <= 6) && !edge ? safe : stone;
+        });
+    }
+
+    /// <summary>14×18 small hooded ruins dweller.</summary>
+    private static Sprite HintNpcSprite()
+    {
+        var cloak = new Color32(110, 140, 110, 255);
+        var face = new Color32(230, 210, 180, 255);
+        return PlaceholderSprites.LoadOrCreate($"{LevelBuilder.SpriteDir}/Placeholder_HintNpc.png", 14, 18, (x, y) =>
+        {
+            float dx = x - 6.5f;
+            if (y >= 10 && dx * dx + (y - 13f) * (y - 13f) <= 16f)
+                return dx * dx + (y - 12f) * (y - 12f) <= 4f ? face : cloak;
+            if (y < 11 && Mathf.Abs(dx) <= 2f + (11 - y) * 0.4f) return cloak;
+            return Clear;
+        });
+    }
+
+    /// <summary>24×34 armored knight with a blindfold, sword at its side.</summary>
+    private static Sprite KnightSprite()
+    {
+        var armor = new Color32(185, 190, 205, 255);
+        var dark = new Color32(95, 100, 115, 255);
+        var cloth = new Color32(200, 60, 60, 255);
+        var blade = new Color32(225, 235, 255, 255);
+        return PlaceholderSprites.LoadOrCreate($"{LevelBuilder.SpriteDir}/Placeholder_Knight.png", 24, 34, (x, y) =>
+        {
+            if (x >= 20 && x <= 21 && y >= 4 && y <= 26) return blade;      // sword
+            if (x >= 18 && x <= 23 && y == 8) return dark;                  // hilt guard
+            if (x >= 8 && x <= 15 && y >= 25 && y <= 32)                    // helmet
+                return y == 28 || y == 29 ? cloth : armor;                  // blindfold
+            if (x >= 6 && x <= 17 && y >= 10 && y <= 24) return y == 17 ? dark : armor; // body
+            if ((x >= 7 && x <= 10 || x >= 13 && x <= 16) && y <= 9) return dark;        // legs
+            return Clear;
+        });
+    }
+
+    /// <summary>30×44 tall robed guardian wreathed in embers.</summary>
+    private static Sprite GuardianSprite()
+    {
+        var robe = new Color32(70, 55, 60, 255);
+        var ash = new Color32(150, 140, 135, 255);
+        var ember = new Color32(255, 130, 50, 255);
+        var eye = new Color32(255, 220, 120, 255);
+        return PlaceholderSprites.LoadOrCreate($"{LevelBuilder.SpriteDir}/Placeholder_Guardian.png", 30, 44, (x, y) =>
+        {
+            float dx = x - 14.5f;
+            if ((x == 12 || x == 17) && y == 36) return eye;
+            if (y >= 31 && dx * dx + (y - 36f) * (y - 36f) <= 30f) return ash;     // head / hood
+            if (y < 32 && Mathf.Abs(dx) <= 6f + (31 - y) * 0.25f)                  // robe
+                return (x * 5 + y * 3) % 17 == 0 ? ember : robe;
+            if (y >= 18 && y <= 26 && Mathf.Abs(dx) >= 9f && Mathf.Abs(dx) <= 13f && (x + y) % 4 == 0) return ember; // sparks
             return Clear;
         });
     }

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96a79000a5a9fa442b1794a7827c4828, type: 3}
+  m_Name: ATK_Knight_Swords
+  m_EditorClassIdentifier: Assembly-CSharp::AttackPattern
+  boardSize: {x: 130, y: 80}
+  duration: 6
+  introLine: "* ...Ta nghe th\u1EA5y ng\u01B0\u01A1i."
+  waves:
+  - shape: 2
+    color: 0
+    startTime: 0
+    count: 6
+    interval: 0.8
+    speed: 70
+    size: 3
+    amplitude: 12
+    frequency: 1.5
+    bulletsPerSpawn: 8
+    alternateSides: 1
+  - shape: 2
+    color: 1
+    startTime: 0.4
+    count: 6
+    interval: 0.8
+    speed: 70
+    size: 3
+    amplitude: 12
+    frequency: 1.5
+    bulletsPerSpawn: 8
+    alternateSides: 1

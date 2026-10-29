@@ -426,7 +426,7 @@ public class BattleManager : MonoBehaviour
         {
             var attacks = (e.Panicked ? e.Data.panicAttacks : e.Data.attacks).Where(a => a != null).ToList();
             if (attacks.Count == 0) continue;
-            var p = attacks[e.AttackIndex % attacks.Count];
+            var p = attacks[PatternIndex(e.AttackIndex, attacks.Count, e.Panicked ? 0 : e.Data.attackLoopStart)];
             e.AttackIndex++;
             patterns.Add((p, Mathf.Max(1, e.Data.attack - Player.Defense / 5)));
             if (introLine == null && !string.IsNullOrEmpty(p.introLine))
@@ -456,6 +456,14 @@ public class BattleManager : MonoBehaviour
         soul.Hide();
 
         if (!Player.IsDead) yield return board.ResizeTo(TextBoardSize);
+    }
+
+    /// <summary>Turn n uses pattern n; past the end it cycles from <paramref name="loopStart"/> (multi-phase bosses).</summary>
+    private static int PatternIndex(int turn, int count, int loopStart)
+    {
+        if (turn < count) return turn;
+        loopStart = Mathf.Clamp(loopStart, 0, count - 1);
+        return loopStart + (turn - count) % (count - loopStart);
     }
 
     private bool OnBulletHit(int damage)

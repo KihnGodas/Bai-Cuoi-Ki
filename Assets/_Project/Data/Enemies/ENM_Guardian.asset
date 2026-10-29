@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Guardian
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "K\u1EBB Canh Gi\u1EEF"
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.85, g: 0.45, b: 0.25, a: 1}
+  checkText: "* K\u1EBB Canh Gi\u1EEF \u0110\u1ED1ng Tro T\xE0n.\n* \xD4ng \u1EA5y
+    \u0111\xE3 b\u1EA3o v\u1EC7 c\xE1nh c\u1ED5ng n\xE0y qua bao th\u1EBF h\u1EC7."
+  encounterText: "* K\u1EBB Canh Gi\u1EEF \u0110\u1ED1ng Tro T\xE0n ch\u1EB7n tr\u01B0\u1EDBc
+    c\xE1nh c\u1ED5ng!"
+  flavorTexts:
+  - "* Ng\u1ECDn l\u1EEDa quanh K\u1EBB Canh Gi\u1EEF b\xF9ng l\xEAn d\u1EEF d\u1ED9i."
+  - "* K\u1EBB Canh Gi\u1EEF nh\xECn b\u1EA1n, \xE1nh m\u1EAFt \u0111\u1EA7y lo l\u1EAFng."
+  - "* Tro t\xE0n l\u1EB7ng l\u1EBD r\u01A1i xu\u1ED1ng nh\u01B0 tuy\u1EBFt."
+  spareableText: "* K\u1EBB Canh Gi\u1EEF t\u1EEB t\u1EEB h\u1EA1 v\u0169 kh\xED
+    xu\u1ED1ng."
+  maxHP: 100
+  attack: 5
+  defense: 2
+  expOnKill: 80
+  goldOnKill: 0
+  goldOnSpare: 50
+  mercyToSpare: 100
+  requireConsecutiveActs: 1
+  acts:
+  - actName: "Tr\xF2 chuy\u1EC7n"
+    lines:
+    - "* B\u1EA1n k\u1EC3 cho K\u1EBB Canh Gi\u1EEF nghe v\u1EC1 con \u0111\u01B0\u1EDDng
+      \u0111\xE3 \u0111i qua."
+    - "* \xD4ng \u1EA5y im l\u1EB7ng l\u1EAFng nghe."
+    mercyGain: 17
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  - actName: "H\u1EE9a s\u1EBD an to\xE0n"
+    lines:
+    - "* B\u1EA1n h\u1EE9a s\u1EBD c\u1EA9n th\u1EADn \u1EDF th\u1EBF gi\u1EDBi b\xEAn
+      ngo\xE0i."
+    - "* Ng\u1ECDn l\u1EEDa c\u1EE7a K\u1EBB Canh Gi\u1EEF d\u1ECBu \u0111i m\u1ED9t
+      ch\xFAt."
+    mercyGain: 17
+    requiresPreviousAct: "Tr\xF2 chuy\u1EC7n"
+    requiresAllyCalmed: 0
+    wrongOrderLines:
+    - "* K\u1EBB Canh Gi\u1EEF: L\u1EDDi h\u1EE9a c\u1EE7a k\u1EBB l\u1EA1 m\u1EB7t\n*
+      ch\u1EB3ng c\xF3 \xFD ngh\u0129a g\xEC v\u1EDBi ta."
+  - actName: "Tha th\u1EE9"
+    lines:
+    - "* B\u1EA1n n\xF3i r\u1EB1ng b\u1EA1n kh\xF4ng tr\xE1ch \xF4ng \u1EA5y."
+    - "* \u0110\xF4i tay K\u1EBB Canh Gi\u1EEF kh\u1EBD run l\xEAn."
+    mercyGain: 17
+    requiresPreviousAct: "H\u1EE9a s\u1EBD an to\xE0n"
+    requiresAllyCalmed: 0
+    wrongOrderLines:
+    - "* K\u1EBB Canh Gi\u1EEF: Tha th\u1EE9...?\n* Ng\u01B0\u01A1i c\xF2n ch\u01B0a
+      hi\u1EC3u ta l\xE0 ai."
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks: []
+  panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
+  attacks:
+  - {fileID: 11400000, guid: 3bb1467c0c24c334b84f5d1ed18987d1, type: 2}
+  - {fileID: 11400000, guid: e6d9c7b95ea20944f8feb9d5682439aa, type: 2}
+  - {fileID: 11400000, guid: fa930313e7b9ef549a1ad03cbb8a60f7, type: 2}
+  - {fileID: 11400000, guid: 2799c1415f20e5442b5e7b59853f7bf6, type: 2}
+  - {fileID: 11400000, guid: e7edb4a7bea540a4599aab91c3d5ffe0, type: 2}
+  - {fileID: 11400000, guid: 68abdc494fdc3ca4a993d143e59f3814, type: 2}
+  attackLoopStart: 3

@@ -122,18 +122,19 @@ public class LevelBuilder
         var cam = Camera.main;
         if (cam != null) cam.transform.position = new Vector3(playerStart.x, playerStart.y, cam.transform.position.z);
 
-        string path = Scene.path;
-        var buildScenes = EditorBuildSettings.scenes.ToList();
-        if (buildScenes.All(s => s.path != path))
-        {
-            buildScenes.Add(new EditorBuildSettingsScene(path, true));
-            EditorBuildSettings.scenes = buildScenes.ToArray();
-        }
-
+        AddToBuildSettings(Scene.path);
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(Scene);
         EditorSceneManager.SaveScene(Scene);
         Debug.Log($"[LevelBuilder] Đã dựng {sceneName}.");
+    }
+
+    public static void AddToBuildSettings(string scenePath)
+    {
+        var buildScenes = EditorBuildSettings.scenes.ToList();
+        if (buildScenes.Any(s => s.path == scenePath)) return;
+        buildScenes.Add(new EditorBuildSettingsScene(scenePath, true));
+        EditorBuildSettings.scenes = buildScenes.ToArray();
     }
 
     // ================================================================== Tiles
@@ -379,6 +380,44 @@ public class LevelBuilder
             SetList(e.FindPropertyRelative("enemies"), enemies.Cast<Object>().ToList());
             so.FindProperty("preBattleDialogue").objectReferenceValue = preBattle;
         });
+        return go;
+    }
+
+    /// <summary>Weak floor tile on cell (x, y): 1st step cracks it, 2nd drops the player to <paramref name="fallSpawnId"/> in this scene.</summary>
+    public GameObject Cracked(int x, int y, string fallSpawnId)
+    {
+        var go = Puzzle("CrackedFloor", $"Crack_{x}_{y}", new Vector2(x + 0.5f, y));
+        Set(go.GetComponent<CrackedFloor>(), so => so.FindProperty("fallSpawnId").stringValue = fallSpawnId);
+        return go;
+    }
+
+    /// <summary>
+    /// Lines + items once the encounter is over (see <see cref="EncounterAftermath"/>);
+    /// <paramref name="activateWhenResolved"/> objects are only on after it.
+    /// </summary>
+    public EncounterAftermath Aftermath(string encounterId, string[] sparedLines, string[] sparedItems,
+        string[] killedLines, params GameObject[] activateWhenResolved)
+    {
+        var go = Obj($"Aftermath_{encounterId}", Vector2.zero);
+        var aftermath = go.AddComponent<EncounterAftermath>();
+        Set(aftermath, so =>
+        {
+            so.FindProperty("encounterId").stringValue = encounterId;
+            SetStrings(so.FindProperty("sparedLines"), sparedLines);
+            SetStrings(so.FindProperty("killedLines"), killedLines);
+            SetList(so.FindProperty("sparedItems"), sparedItems.Select(a => (Object)Item(a)).ToList());
+            SetList(so.FindProperty("activateWhenResolved"), activateWhenResolved.Cast<Object>().ToList());
+        });
+        return aftermath;
+    }
+
+    /// <summary>Gate out of the Ruins: switches ActionMemory on, saves at <paramref name="spawnId"/>, shows Demo_End.</summary>
+    public GameObject EndGate(Vector2 center, Vector2 size, string spawnId)
+    {
+        var go = Obj("EndOfDemoGate", center);
+        go.AddComponent<EndOfDemoGate>();
+        go.GetComponent<BoxCollider2D>().size = size;
+        Set(go.GetComponent<EndOfDemoGate>(), so => so.FindProperty("spawnId").stringValue = spawnId);
         return go;
     }
 

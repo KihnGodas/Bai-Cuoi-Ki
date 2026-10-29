@@ -7,7 +7,8 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// Phase 2 (Battle core) setup, run in order after menus 1 → 7:
 ///   8. Build the battle data assets: Hình Nộm Cổ (L2 tutorial), Wispy (L4: sine bullets + ACT chain),
-///      Golem Nhỏ + Dơi Đá (L6: 2 enemies, panic) and a debug enemy that cycles through every bullet shape.
+///      Golem Nhỏ + Dơi Đá (L6: 2 enemies, panic), Hiệp Sĩ Mù (L8: blue swords, 3 consecutive ACTs),
+///      Kẻ Canh Giữ (L10 boss: 2 phases, 6-turn ACT chain) and a debug enemy with every bullet shape.
 ///   9. Wire the Battle scene (BattleManager + debug encounter so the scene can be played directly).
 ///  10. Put a test Hình Nộm in Room 2 of Ruins_L01 (L02 does not exist until Phase 5).
 /// All menus are safe to re-run: assets are overwritten in place, scene objects are reused.
@@ -185,6 +186,125 @@ public static class Phase2Setup
             e.panicAttacks = new List<AttackPattern> { wavesPanic };
             e.panicText = "* Dơi Đá hoảng loạn!\n* Sóng âm dồn dập và nhanh hơn!";
             e.attacks = new List<AttackPattern> { waves };
+        });
+
+        // --- L8 Hiệp Sĩ Mù (mini-boss): white swords (dodge) mixed with blue swords (stand still).
+        // Spare: "Bước nhẹ nhàng" 3 turns in a row (34 mercy each, any other action resets it).
+        // Rewards (GDD): spare 30 Gold (+ Bánh Quy Cổ Đại, given in the overworld), kill 35 EXP.
+        var swords = Pattern("ATK_Knight_Swords", new Vector2(130f, 80f), 6f, "* ...Ta nghe thấy ngươi.",
+            new AttackPattern.Wave { shape = WaveShape.Horizontal, count = 6, interval = 0.8f, speed = 70f, size = 3f },
+            new AttackPattern.Wave { shape = WaveShape.Horizontal, color = BulletColor.Blue, startTime = 0.4f, count = 6, interval = 0.8f, speed = 70f, size = 3f });
+        var blueWind = Pattern("ATK_Knight_BlueWind", new Vector2(120f, 80f), 6f, "* Gió xanh... hãy đứng yên.",
+            new AttackPattern.Wave { shape = WaveShape.SweepVertical, color = BulletColor.Blue, count = 3, interval = 1.6f, speed = 45f, amplitude = 0f },
+            new AttackPattern.Wave { shape = WaveShape.Rain, startTime = 0.8f, count = 8, interval = 0.6f, speed = 45f, size = 3f });
+        var cross = Pattern("ATK_Knight_Cross", new Vector2(130f, 90f), 7f, "* Không ai qua được cây cầu này.",
+            new AttackPattern.Wave { shape = WaveShape.SweepHorizontal, color = BulletColor.Blue, count = 3, interval = 2f, speed = 55f, amplitude = 0f },
+            new AttackPattern.Wave { shape = WaveShape.Horizontal, startTime = 1f, count = 10, interval = 0.5f, speed = 80f, size = 3f });
+
+        Enemy("ENM_Knight", e =>
+        {
+            e.displayName = "Hiệp Sĩ Mù";
+            e.placeholderColor = new Color(0.75f, 0.78f, 0.85f);
+            e.checkText = "* Đội trưởng đội tuần tra, đã mù từ lâu.\n* Ông ấy chỉ nghe được tiếng động.";
+            e.encounterText = "* Hiệp Sĩ Mù chặn giữa cây cầu!";
+            e.flavorTexts = new List<string> { "* Hiệp Sĩ Mù nghiêng đầu lắng nghe.", "* Thanh kiếm của Hiệp Sĩ khẽ rung lên." };
+            e.spareableText = "* Hiệp Sĩ Mù hạ kiếm xuống.";
+            e.maxHP = 45;
+            e.attack = 5;
+            e.defense = 1;
+            e.expOnKill = 35;
+            e.goldOnKill = 0;
+            e.goldOnSpare = 30;
+            e.requireConsecutiveActs = true;
+            e.acts = new List<EnemyData.ActOption>
+            {
+                new EnemyData.ActOption
+                {
+                    actName = "Bước nhẹ nhàng",
+                    lines = new List<string> { "* Bạn bước thật khẽ, không gây ra tiếng động.", "* Hiệp Sĩ Mù có vẻ bối rối..." },
+                    mercyGain = 34,
+                },
+                new EnemyData.ActOption
+                {
+                    actName = "Hét lớn",
+                    lines = new List<string> { "* Bạn hét thật to!", "* Hiệp Sĩ Mù giận dữ vung kiếm về phía tiếng động!" },
+                    mercyGain = 0,
+                },
+            };
+            e.attacks = new List<AttackPattern> { swords, blueWind, cross };
+        });
+
+        // --- L10 Kẻ Canh Giữ Đống Tro Tàn (boss). Phase 1 (turns 1-3): spinning white fire rings in a
+        // shrinking board. Phase 2 (turns 4-6, then repeating): horizontal / vertical fire sweeps mixed
+        // with blue fire. Spare: "Trò chuyện" → "Hứa sẽ an toàn" → "Tha thứ" chained without a break
+        // for 6 turns (17 mercy each). Rewards (GDD): spare 50 Gold, kill 80 EXP.
+        var bossPatterns = new List<AttackPattern>
+        {
+            Pattern("ATK_Boss_Ring1", new Vector2(110f, 90f), 6f, "* Ngọn lửa này đã cháy hàng nghìn năm.",
+                new AttackPattern.Wave { shape = WaveShape.ShrinkingRing, count = 3, interval = 1.8f, speed = 22f, amplitude = 44f, frequency = 50f, bulletsPerSpawn = 10 }),
+            Pattern("ATK_Boss_Ring2", new Vector2(90f, 80f), 6f, "* Ngươi không thể rời khỏi nơi này.",
+                new AttackPattern.Wave { shape = WaveShape.ShrinkingRing, count = 4, interval = 1.4f, speed = 25f, amplitude = 40f, frequency = -70f, bulletsPerSpawn = 11 }),
+            Pattern("ATK_Boss_Ring3", new Vector2(70f, 70f), 6f, "* Thế giới bên ngoài sẽ huỷ hoại ngươi.",
+                new AttackPattern.Wave { shape = WaveShape.ShrinkingRing, count = 4, interval = 1.3f, speed = 26f, amplitude = 34f, frequency = 90f, bulletsPerSpawn = 9 },
+                new AttackPattern.Wave { shape = WaveShape.Rain, startTime = 0.5f, count = 8, interval = 0.6f, speed = 45f, size = 3f }),
+            Pattern("ATK_Boss_SweepH", new Vector2(140f, 90f), 7f, "* Hãy nhìn ngọn lửa của ta!",
+                new AttackPattern.Wave { shape = WaveShape.SweepHorizontal, count = 4, interval = 1.5f, speed = 70f, amplitude = 26f },
+                new AttackPattern.Wave { shape = WaveShape.Rain, color = BulletColor.Blue, startTime = 0.7f, count = 12, interval = 0.45f, speed = 55f }),
+            Pattern("ATK_Boss_SweepV", new Vector2(120f, 96f), 7f, "* Tro tàn... rồi sẽ phủ lên tất cả.",
+                new AttackPattern.Wave { shape = WaveShape.SweepVertical, count = 4, interval = 1.5f, speed = 55f, amplitude = 28f },
+                new AttackPattern.Wave { shape = WaveShape.Horizontal, color = BulletColor.Blue, startTime = 0.7f, count = 10, interval = 0.55f, speed = 70f }),
+            Pattern("ATK_Boss_Cross", new Vector2(140f, 96f), 8f, "* ...Tại sao ngươi vẫn chưa gục ngã?",
+                new AttackPattern.Wave { shape = WaveShape.SweepHorizontal, count = 3, interval = 2.4f, speed = 65f, amplitude = 28f },
+                new AttackPattern.Wave { shape = WaveShape.SweepVertical, startTime = 1.2f, count = 3, interval = 2.4f, speed = 50f, amplitude = 30f },
+                new AttackPattern.Wave { shape = WaveShape.Rain, color = BulletColor.Blue, startTime = 0.4f, count = 10, interval = 0.7f, speed = 50f }),
+        };
+        Enemy("ENM_Guardian", e =>
+        {
+            e.displayName = "Kẻ Canh Giữ";
+            e.placeholderColor = new Color(0.85f, 0.45f, 0.25f);
+            e.checkText = "* Kẻ Canh Giữ Đống Tro Tàn.\n* Ông ấy đã bảo vệ cánh cổng này qua bao thế hệ.";
+            e.encounterText = "* Kẻ Canh Giữ Đống Tro Tàn chặn trước cánh cổng!";
+            e.flavorTexts = new List<string>
+            {
+                "* Ngọn lửa quanh Kẻ Canh Giữ bùng lên dữ dội.",
+                "* Kẻ Canh Giữ nhìn bạn, ánh mắt đầy lo lắng.",
+                "* Tro tàn lặng lẽ rơi xuống như tuyết.",
+            };
+            e.spareableText = "* Kẻ Canh Giữ từ từ hạ vũ khí xuống.";
+            e.maxHP = 100;
+            e.attack = 5;
+            e.defense = 2;
+            e.expOnKill = 80;
+            e.goldOnKill = 0;
+            e.goldOnSpare = 50;
+            e.requireConsecutiveActs = true;
+            e.acts = new List<EnemyData.ActOption>
+            {
+                new EnemyData.ActOption
+                {
+                    actName = "Trò chuyện",
+                    lines = new List<string> { "* Bạn kể cho Kẻ Canh Giữ nghe về con đường đã đi qua.", "* Ông ấy im lặng lắng nghe." },
+                    mercyGain = 17,
+                },
+                new EnemyData.ActOption
+                {
+                    actName = "Hứa sẽ an toàn",
+                    lines = new List<string> { "* Bạn hứa sẽ cẩn thận ở thế giới bên ngoài.", "* Ngọn lửa của Kẻ Canh Giữ dịu đi một chút." },
+                    mercyGain = 17,
+                    requiresPreviousAct = "Trò chuyện",
+                    wrongOrderLines = new List<string> { "* Kẻ Canh Giữ: Lời hứa của kẻ lạ mặt\n* chẳng có ý nghĩa gì với ta." },
+                },
+                new EnemyData.ActOption
+                {
+                    actName = "Tha thứ",
+                    lines = new List<string> { "* Bạn nói rằng bạn không trách ông ấy.", "* Đôi tay Kẻ Canh Giữ khẽ run lên." },
+                    mercyGain = 17,
+                    requiresPreviousAct = "Hứa sẽ an toàn",
+                    wrongOrderLines = new List<string> { "* Kẻ Canh Giữ: Tha thứ...?\n* Ngươi còn chưa hiểu ta là ai." },
+                },
+            };
+            e.attacks = bossPatterns;
+            e.attackLoopStart = 3; // turns 7+ stay in phase 2
         });
 
         // --- Debug: every bullet shape, one per turn (blue rain last).

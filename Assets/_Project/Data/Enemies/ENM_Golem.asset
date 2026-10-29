@@ -60,3 +60,4 @@ MonoBehaviour:
     d\u1EADp h\u01A1n!"
   attacks:
   - {fileID: 11400000, guid: 5287e4345d81f024b96e90aad673dba6, type: 2}
+  attackLoopStart: 0

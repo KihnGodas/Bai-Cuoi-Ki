@@ -66,4 +66,6 @@ public class EnemyData : ScriptableObject
     [Header("Defense phase")]
     [Tooltip("One pattern per enemy turn, cycling. With 2 enemies both patterns run at once.")]
     public List<AttackPattern> attacks = new List<AttackPattern>();
+    [Tooltip("After the last pattern, cycle again from this index (boss: 3 = stay in phase 2 instead of going back to turn 1).")]
+    public int attackLoopStart;
 }

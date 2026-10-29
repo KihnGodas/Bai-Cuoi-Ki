@@ -48,3 +48,4 @@ MonoBehaviour:
   panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
   attacks:
   - {fileID: 11400000, guid: 10761973e68a5554f94ff087f22875fe, type: 2}
+  attackLoopStart: 0
