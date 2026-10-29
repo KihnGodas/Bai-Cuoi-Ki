@@ -104,7 +104,8 @@ public static class Phase1Setup
         {
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprites["player_down_0"];
-            sr.sortingLayerName = "Player";
+            // Same layer as props so the Y sort (feet pivot) decides who is in front of a pillar.
+            sr.sortingLayerName = "Objects";
             sr.spriteSortPoint = SpriteSortPoint.Pivot;
 
             var rb = go.AddComponent<Rigidbody2D>();

@@ -375,6 +375,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1893492857}
     m_Modifications:
+    - target: {fileID: 4128779543194533383, guid: ebb0ae45ba719ba4491c3f191d943668, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8138721382081075486, guid: ebb0ae45ba719ba4491c3f191d943668, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11
@@ -529,10 +533,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+    x: 0.26055703
+    y: 0.1010938
+    width: 0.47918534
+    height: 0.7954922
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34

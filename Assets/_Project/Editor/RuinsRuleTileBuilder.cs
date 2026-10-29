@@ -290,7 +290,8 @@ public static class RuinsRuleTileBuilder
         {
             AddTilemap(grid, "TM_Floor", "Ground", 0);
             AddTilemap(grid, "TM_FloorDetail", "Ground", 1);
-            AddTilemap(grid, "TM_Walls", "Objects", 0);
+            // Chunk mode sorts the whole tilemap as one item: keep walls behind the Y-sorted player / props.
+            AddTilemap(grid, "TM_Walls", "Objects", -10);
             AddTilemap(grid, "TM_Above", "Above", 0);
 
             var collision = AddTilemap(grid, "TM_Collision", "Above", 100);
@@ -319,6 +320,8 @@ public static class RuinsRuleTileBuilder
         return go;
     }
 
+    private static readonly HashSet<string> FloorProps = new HashSet<string> { "FloorButton" };
+
     private static void BuildPropPrefab(string name, Sprite sprite, bool solid)
     {
         var go = new GameObject(name);
@@ -326,7 +329,14 @@ public static class RuinsRuleTileBuilder
         {
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
-            sr.sortingLayerName = "Objects";
+            // Sort by the base (pivot), not the middle of a tall sprite. Flat floor props sit under the player.
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
+            if (FloorProps.Contains(name))
+            {
+                sr.sortingLayerName = "Ground";
+                sr.sortingOrder = 5;
+            }
+            else sr.sortingLayerName = "Objects";
 
             if (solid)
             {

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55cde97f11d4dc747b37ad1f37fd384f, type: 3}
+  m_Name: ITM_RelicMoon
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: relic_moon
+  displayName: "M\u1EA3nh Ph\xF9 \u0110i\xEAu M\u1EB7t Tr\u0103ng"
+  description: "* M\u1EA3nh ph\xF9 \u0111i\xEAu kh\u1EAFc h\xECnh v\u1EA7ng tr\u0103ng
+    khuy\u1EBFt."
+  type: 3
+  healAmount: 10
+  healFull: 0
+  attack: 0
+  defense: 0

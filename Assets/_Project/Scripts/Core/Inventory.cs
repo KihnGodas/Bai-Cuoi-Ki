@@ -31,6 +31,11 @@ public class Inventory
         return true;
     }
 
+    public bool Contains(ItemData item) => item != null && items.Contains(item);
+
+    /// <summary>Removes one copy (keys used on a door, relic pieces put on a pedestal).</summary>
+    public bool Remove(ItemData item) => item != null && items.Remove(item);
+
     public void Clear()
     {
         items.Clear();

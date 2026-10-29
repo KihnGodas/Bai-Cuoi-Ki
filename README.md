@@ -156,12 +156,12 @@ Assets/_Project/
 **2e. Kết thúc trận**
 - [x] Thắng → cộng EXP/Vàng, kiểm tra level-up theo bảng EXP (mục 6), trở về overworld đúng vị trí
 - [x] Thua → màn Game Over → về điểm hồi sinh (`GameState.RespawnScene`, tạm thời = scene vừa rời đi)
-- [ ] Game Over load lại từ Save Point gần nhất (cần `SaveSystem` – Phase 3)
+- [x] Game Over load lại từ Save Point gần nhất (làm cùng `SaveSystem` ở Phase 3)
 - [x] Cờ "tutorial" cho L2: đạn chỉ gây 1 dmg và tự trượt khi HP < 5
 
 **Done khi:** đánh được trận Hình Nộm (L2) theo cả 2 nhánh và quay về overworld.
 
-> Trạng thái: code xong, **chờ playtest**. L02 chưa có (Phase 5) nên Hình Nộm test được đặt ở Room 2 của `Ruins_L01` (menu 10). Scene `Battle` cũng chạy thẳng được trong Editor nhờ *Debug Encounter* của `BattleManager`.
+> Trạng thái: **xong, đã playtest**. L02 chưa có (Phase 5) nên Hình Nộm test được đặt ở Room 2 của `Ruins_L01` (menu 10). Scene `Battle` cũng chạy thẳng được trong Editor nhờ *Debug Encounter* của `BattleManager`.
 
 ---
 
@@ -178,7 +178,7 @@ Assets/_Project/
 
 **Done khi:** thoát game → vào lại → tiếp tục đúng trạng thái tại đống lửa.
 
-> Trạng thái: code xong, **chờ playtest**. Vào game từ scene `Boot`: có file save thì tiếp tục tại đống lửa đã lưu, không có thì New Game (Main Menu thật làm ở Phase 6). Game Over cũng load lại save gần nhất. Trạng thái câu đố / rương lưu bằng *flag* trong `GameState` (`SetFlag` / `HasFlag`) — các cơ chế Phase 4 dùng chung cơ chế này. Đống lửa + rương test đặt ở Room 1 của `Ruins_L01` (menu 12).
+> Trạng thái: **xong, đã playtest**. Vào game từ scene `Boot`: có file save thì tiếp tục tại đống lửa đã lưu, không có thì New Game (Main Menu thật làm ở Phase 6). Game Over cũng load lại save gần nhất. Trạng thái câu đố / rương lưu bằng *flag* trong `GameState` (`SetFlag` / `HasFlag`) — các cơ chế Phase 4 dùng chung cơ chế này. Đống lửa + rương test đặt ở Room 1 của `Ruins_L01` (menu 12).
 
 ---
 
@@ -186,17 +186,22 @@ Assets/_Project/
 
 Mỗi cơ chế là một prefab độc lập, có thể kết nối với nhau qua sự kiện (`UnityEvent` hoặc interface `IActivatable`).
 
-- [ ] `FloorSwitch` – công tắc sàn (giữ khi có vật / người đứng lên, hoặc bấm một lần)
-- [ ] `Door` / `SpikeGate` – mở khi nhận tín hiệu
-- [ ] `PushableBlock` – đẩy theo ô lưới, viền sáng để phân biệt với tường
-- [ ] `ResetButton` – đưa các khối về vị trí ban đầu
-- [ ] `CrackedFloor` – bước lần 1 nứt, lần 2 sập → rơi xuống tầng dưới (không mất máu)
-- [ ] `TorchLight` – dùng **Light 2D** của URP: vùng sáng quanh người chơi, đuốc tắt sau 20 giây, thắp lại ở đống lửa
-- [ ] `LampPillar` – trụ đèn thắp bằng đuốc
-- [ ] `Pickup` – nhặt Chìa Khoá Cổ, mảnh phù điêu, rương đồ
-- [ ] `RelicPedestal` – đặt 3 mảnh phù điêu đúng thứ tự
+Code nằm ở `Scripts/Puzzle/`, prefab ở `Prefabs/Puzzle/`. Nguồn tín hiệu (`SignalSource`: công tắc, trụ đèn, bệ phù điêu) kéo các object nhận (`ISignalReceiver`: cửa, hàng chông) vào danh sách **Targets**. Trạng thái lưu bằng *flag* (`flagId`) nên giữ nguyên sau khi save/load.
+
+- [x] `FloorSwitch` – công tắc sàn: **Hold** (giữ khi người / khối đá đứng lên, tuỳ chọn *chỉ khối đá*) hoặc **Once** (bấm một lần, lưu flag)
+- [x] `Door` – cửa đá / hàng chông (`SpikeGate` là prefab dùng chung script): mở khi đủ **tất cả** hoặc **bất kỳ** tín hiệu, hoặc bằng chìa khoá (Z khi có item); có thể khoá mở vĩnh viễn bằng flag
+- [x] `PushableBlock` – đẩy theo ô lưới (đi vào khối ~0.2 s), không đi xuyên tường / khối khác / cửa đóng; viền sáng để phân biệt với tường
+- [x] `ResetButton` – nút **dẫm lên** ở đầu phòng (GDD L3), đưa các khối về vị trí ban đầu
+- [x] `CrackedFloor` – bước lần 1 nứt, lần 2 sập → rơi xuống tầng dưới (SpawnPoint trong cùng scene hoặc scene khác, không mất máu)
+- [x] `Pit` – ô vực: người không đi qua được, đẩy khối đá xuống để lấp thành cầu (GDD L7 "tạo cầu qua vực")
+- [x] `PlayerTorch` + `DarkZone` – Light 2D của URP: trong vùng tối, Global Light tối đi, chỉ còn vùng sáng quanh người chơi; đuốc thắp ở đống lửa cháy 20 giây (nhấp nháy mạnh 3 giây cuối)
+- [x] `LampPillar` – trụ đèn thắp bằng đuốc (lưu flag); Z vào trụ đã sáng để thắp lại đuốc
+- [x] `Pickup` – dùng `ItemPickup` có sẵn (Phase 3) cho Chìa Khoá Cổ, mảnh phù điêu, rương đồ
+- [x] `RelicPedestal` – 3 hốc; Z vào một hốc để xoay vòng các mảnh đang mang (trống → mảnh 1 → mảnh 2 → … → trống); đúng thứ tự Mặt Trời → Mặt Trăng → Ngôi Sao thì phát tín hiệu
 
 **Done khi:** có một scene test chứa tất cả cơ chế hoạt động đúng.
+
+> Trạng thái: **xong, đã playtest** trong scene `Puzzle_Test` (menu 13 → 14). Bố cục: 5 phòng xếp dọc nối bằng lối đi ở giữa — R1 đống lửa + chìa khoá + 3 mảnh phù điêu + cửa khoá; R2 khối đá + công tắc giữ → hàng chông + nút Reset; R3 phòng tối + 3 trụ đèn → cửa phong ấn; R4 bệ phù điêu + công tắc một lần → cửa, ô sàn nứt rơi xuống phòng *Below* (có cầu thang quay lại); R5 hàng vực, đẩy khối đá lấp để tới rương.
 
 ---
 
@@ -344,6 +349,8 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 10. **Add Test Dummy to Ruins_L01**: đặt Hình Nộm test ở Room 2 (cần mở `Ruins_L01`; chạy sau menu 7 và 8)
 11. **Build Item Data**: tạo vật phẩm trong `Data/Items` và `Resources/ItemDatabase` (danh sách mọi `ItemData` để save/load theo `id`). **Chạy lại mỗi khi thêm item mới**
 12. **Add Save Point + Test Chest to Ruins_L01**: đống lửa (hồi đầy HP + lưu) và rương test (Kẹo Đá, Dao Đồ Chơi, Dải Ruy Băng Cũ, 10 Vàng) ở Room 1
+13. **Build Puzzle Prefabs + Relic Items**: tạo prefab giải đố trong `Prefabs/Puzzle` và 3 mảnh phù điêu (`ITM_RelicSun/Moon/Star`), cập nhật `ItemDatabase`
+14. **Build Puzzle Test Scene**: dựng lại toàn bộ `Scenes/Puzzle_Test.unity` (copy camera / Global Light / Player từ `Ruins_L01`) và thêm vào Build Settings. Scene này dựng tự động, không nên sửa tay
 - **Delete Save File**: xoá file save (`%USERPROFILE%/AppData/LocalLow/<company>/<product>/save0.json`) để chơi lại từ đầu
 
 Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè tại chỗ nên tham chiếu trong scene không bị mất.
@@ -363,7 +370,8 @@ Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè t�
 - Vẽ **sàn cả bên dưới tường**: Rule Tile sàn chỉ vát góc ở những cạnh giáp khoảng trống.
 - Đường đi (`Path`) nên **rộng ít nhất 2 ô** để góc bo tròn hiển thị đúng.
 - Tường cao 3 ô; hàng dưới cùng tự đổi thành chân tường.
-- Vật thể (cột, cửa, biển báo) có pivot ở đáy. Renderer2D đã bật sắp xếp theo trục Y, nên nhân vật đi phía sau vật thể sẽ bị che đúng.
+- Vật thể (cột, cửa, biển báo) có pivot ở đáy và *Sort Point = Pivot*. Renderer2D đã bật sắp xếp theo trục Y, nên nhân vật đi phía sau vật thể sẽ bị che đúng — với điều kiện Player và vật thể **cùng sorting layer `Objects`, cùng order 0** (sắp xếp Y chỉ có tác dụng trong cùng layer + order).
+- Vật thể phẳng trên sàn (công tắc, nút, chông đã hạ) đặt ở `Ground` order 5 để luôn nằm dưới chân nhân vật. `TM_Walls` ở `Objects` order −10 nên tường luôn nằm sau; thứ gì cần che nhân vật thì vẽ vào `TM_Above`.
 
 ---
 
