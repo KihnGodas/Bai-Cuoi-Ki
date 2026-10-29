@@ -209,12 +209,14 @@ Code nằm ở `Scripts/Puzzle/`, prefab ở `Prefabs/Puzzle/`. Nguồn tín hi�
 
 Dùng lại các prefab của Phase 1 – 4, mỗi level là 1 scene (`Ruins_L01` … `Ruins_L10`). Bảng theo dõi ở mục 4.
 
-- [ ] **L1 – Cú Ngã Vào Tàn Tích:** 2 phòng, ký hiệu điều khiển phát sáng trên sàn, công tắc mở cửa đá
-- [ ] **L2 – Hình Nộm Cổ:** đống lửa trại đầu tiên, battle tutorial (3 đợt giọt nước, 5 giây)
-- [ ] **L3 – Hành Lang Đá Rời:** phòng chữ L, 1 khối đá, 1 công tắc, nút Reset, rương Kẹo Đá
-- [ ] **L4 – Wispy:** cầu qua hồ ngầm; đạn sin từ 2 bên; ACT "Khen ngợi ánh sáng" → "Khích lệ"
-- [ ] **L5 – Phòng Bóng Tối & Ngọn Đuốc:** quảng trường tối, 3 trụ đèn, Chìa Khoá Cổ góc Tây Bắc, Dao Đồ Chơi
-- [ ] **L6 – Golem Nhỏ & Dơi Đá:** 2 địch, đá rơi dọc + sóng âm ngang; ACT "Kể chuyện cười" (Dơi) → "Nhường đường" (Golem); địch còn lại hoảng loạn nếu 1 con bị giết
+Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ helper `Editor/LevelBuilder.cs`) giống `Puzzle_Test`: menu của level copy scene mẫu `Ruins_L01` (camera, Global Light, Player) nếu chưa có, xoá `RoomGrid_*` + `Gameplay` cũ rồi dựng lại, tự sinh collision và thêm vào Build Settings. **Không sửa tay các scene này** — sửa code rồi chạy lại menu. Các level nối nhau bằng lối ra (có đường quay lại); lối ra tới level chưa dựng chỉ ghi cảnh báo trong Console.
+
+- [ ] **L1 – Cú Ngã Vào Tàn Tích:** 2 phòng, ký hiệu điều khiển phát sáng trên sàn, công tắc mở cửa đá — *xong, đã playtest* (lời dẫn rơi xuống giếng; chỉ công tắc sáng mở cửa, 2 công tắc mờ là mồi)
+- [ ] **L2 – Hình Nộm Cổ:** đống lửa trại đầu tiên, battle tutorial (3 đợt giọt nước, 5 giây) — *xong, đã playtest* (Hình Nộm chắn kín cầu thang đến khi đánh / tha)
+- [ ] **L3 – Hành Lang Đá Rời:** phòng chữ L, 1 khối đá, 1 công tắc, nút Reset, rương Kẹo Đá — *xong, đã playtest* (đẩy khối sang phải theo hàng y 2 tới x 15 rồi đẩy lên công tắc; hàng chông hạ vĩnh viễn)
+- [ ] **L4 – Wispy:** cầu qua hồ ngầm; đạn sin từ 2 bên; ACT "Khen ngợi ánh sáng" → "Khích lệ" — *xong, đã playtest* (Wispy chắn kín cầu 2 ô; nước là ô không đi được)
+- [ ] **L5 – Phòng Bóng Tối & Ngọn Đuốc:** quảng trường tối, 3 trụ đèn, Chìa Khoá Cổ góc Tây Bắc, Dao Đồ Chơi — *xong, đã playtest* (Z vào đống lửa giữa quảng trường để thắp đuốc; 3 trụ đèn mở cửa phong ấn phía Bắc → phòng sáng có rương Dao Đồ Chơi → cửa khoá cần Chìa Khoá Cổ dưới đống lá góc Tây Bắc)
+- [ ] **L6 – Golem Nhỏ & Dơi Đá:** 2 địch, đá rơi dọc + sóng âm ngang; ACT "Kể chuyện cười" (Dơi) → "Nhường đường" (Golem); địch còn lại hoảng loạn nếu 1 con bị giết — *xong, đã playtest*. Battle có thêm 2 tuỳ chọn trong `EnemyData`: ACT `requiresAllyCalmed` (chỉ có tác dụng khi đồng đội đã tha được / đã đi) và `panicAttacks` + `panicText` (đổi bộ pattern khi đồng đội bị giết)
 - [ ] **L7 – Mê Cung Sàn Sập & Khối Đá Đôi:** 2 tầng, bản đồ gợi ý ở tầng dưới, Dải Ruy Băng Cũ
 - [ ] **L8 – Hiệp Sĩ Mù (mini-boss):** kiếm trắng + kiếm xanh; ACT "Bước nhẹ nhàng" 3 lượt liên tiếp; NPC gợi ý trước cửa
 - [ ] **L9 – Đại Sảnh Ba Phong Ấn:** hub + 3 phòng nhỏ, 3 mảnh phù điêu, Save Point cuối trước boss
@@ -351,6 +353,7 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 12. **Add Save Point + Test Chest to Ruins_L01**: đống lửa (hồi đầy HP + lưu) và rương test (Kẹo Đá, Dao Đồ Chơi, Dải Ruy Băng Cũ, 10 Vàng) ở Room 1
 13. **Build Puzzle Prefabs + Relic Items**: tạo prefab giải đố trong `Prefabs/Puzzle` và 3 mảnh phù điêu (`ITM_RelicSun/Moon/Star`), cập nhật `ItemDatabase`
 14. **Build Puzzle Test Scene**: dựng lại toàn bộ `Scenes/Puzzle_Test.unity` (copy camera / Global Light / Player từ `Ruins_L01`) và thêm vào Build Settings. Scene này dựng tự động, không nên sửa tay
+15 → 20. **Build Ruins_L01 … L06** (Phase 5): dựng lại scene của level đó từ đầu (xem Phase 5). Chạy lại **menu 8** trước để có dữ liệu Golem Nhỏ / Dơi Đá. **Build All Ruins Levels** chạy tất cả theo thứ tự (L01 trước vì là scene mẫu). Từ Phase 5, menu 4 / 7 / 10 / 12 (layout cũ + đồ test trong `Ruins_L01`) **không dùng nữa** — chạy lại chúng sẽ thêm lại đồ test vào L01
 - **Delete Save File**: xoá file save (`%USERPROFILE%/AppData/LocalLow/<company>/<product>/save0.json`) để chơi lại từ đầu
 
 Các menu chạy lại nhiều lần đều an toàn: asset được ghi đè tại chỗ nên tham chiếu trong scene không bị mất.

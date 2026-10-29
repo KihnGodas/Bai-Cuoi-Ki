@@ -37,12 +37,14 @@ MonoBehaviour:
       Wispy s\xE1ng r\u1EF1c l\xEAn m\u1ED9t ch\xFAt."
     mercyGain: 30
     requiresPreviousAct: 
+    requiresAllyCalmed: 0
     wrongOrderLines: []
   - actName: "Kh\xEDch l\u1EC7"
     lines:
     - "* B\u1EA1n kh\xEDch l\u1EC7 Wispy.\n* Wispy vui v\u1EBB xoay v\xF2ng!"
     mercyGain: 100
     requiresPreviousAct: "Khen ng\u1EE3i \xE1nh s\xE1ng"
+    requiresAllyCalmed: 0
     wrongOrderLines:
     - "* Wispy kh\xF4ng hi\u1EC3u b\u1EA1n \u0111ang kh\xEDch l\u1EC7 \u0111i\u1EC1u
       g\xEC..."
@@ -51,8 +53,11 @@ MonoBehaviour:
     - "* Wispy co r\xFAm l\u1EA1i s\u1EE3 h\xE3i."
     mercyGain: 0
     requiresPreviousAct: 
+    requiresAllyCalmed: 0
     wrongOrderLines: []
   fleesWhenAllyKilled: 0
   fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks: []
+  panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
   attacks:
   - {fileID: 11400000, guid: 693713d451c471141993bd22b737488a, type: 2}

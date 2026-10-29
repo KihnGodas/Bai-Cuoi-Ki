@@ -29,6 +29,8 @@ public class BattleEnemy : MonoBehaviour
     /// <summary>Got mercy this turn (used by <see cref="EnemyData.requireConsecutiveActs"/>).</summary>
     public bool GotMercyThisTurn { get; set; }
     public int AttackIndex { get; set; }
+    /// <summary>An ally was killed: attacks with <see cref="EnemyData.panicAttacks"/>.</summary>
+    public bool Panicked { get; set; }
 
     public bool IsActive => State == EnemyState.Active;
     public bool CanSpare => IsActive && Mercy >= Data.mercyToSpare;

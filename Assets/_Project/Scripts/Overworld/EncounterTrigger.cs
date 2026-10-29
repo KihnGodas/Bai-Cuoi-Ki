@@ -37,9 +37,9 @@ public class EncounterTrigger : MonoBehaviour, IInteractable
 
     private void Begin(PlayerController player)
     {
-        if (encounter.enemies.Count == 0)
+        if (!encounter.enemies.Exists(e => e != null))
         {
-            Debug.LogWarning($"[EncounterTrigger] '{name}' chưa có kẻ địch.", this);
+            Debug.LogWarning($"[EncounterTrigger] '{name}' chưa có kẻ địch (hoặc tham chiếu bị mất).", this);
             return;
         }
         if (preBattleDialogue != null)

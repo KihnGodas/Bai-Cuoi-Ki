@@ -50,7 +50,7 @@ public class SceneLoader : MonoBehaviour
 
     public void LoadScene(string sceneName, string spawnId = null)
     {
-        if (IsBusy) return;
+        if (IsBusy || !CanLoad(sceneName)) return;
         hasPendingPosition = false;
         StartCoroutine(LoadRoutine(sceneName, string.IsNullOrEmpty(spawnId) ? SpawnPoint.DefaultId : spawnId));
     }
@@ -58,11 +58,19 @@ public class SceneLoader : MonoBehaviour
     /// <summary>Loads a scene and puts the player at an exact position (e.g. back from a battle).</summary>
     public void LoadScene(string sceneName, Vector2 position, Vector2Int facing)
     {
-        if (IsBusy) return;
+        if (IsBusy || !CanLoad(sceneName)) return;
         hasPendingPosition = true;
         pendingPosition = position;
         pendingFacing = facing;
         StartCoroutine(LoadRoutine(sceneName, SpawnPoint.DefaultId));
+    }
+
+    // An exit to a level that is not built yet (or not in Build Settings) must not leave a black screen.
+    private static bool CanLoad(string sceneName)
+    {
+        if (Application.CanStreamedLevelBeLoaded(sceneName)) return true;
+        Debug.LogWarning($"[SceneLoader] Scene '{sceneName}' chưa có hoặc chưa nằm trong Build Settings.");
+        return false;
     }
 
     /// <summary>Encounter flash, then loads the Battle scene. The player returns to where they stand now.</summary>

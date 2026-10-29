@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Phase 2 (Battle core) setup, run in order after menus 1 → 7:
-///   8. Build the battle data assets: Hình Nộm Cổ (L2 tutorial), Wispy (L4 sample: sine bullets +
-///      ACT chain) and a debug enemy that cycles through every bullet shape.
+///   8. Build the battle data assets: Hình Nộm Cổ (L2 tutorial), Wispy (L4: sine bullets + ACT chain),
+///      Golem Nhỏ + Dơi Đá (L6: 2 enemies, panic) and a debug enemy that cycles through every bullet shape.
 ///   9. Wire the Battle scene (BattleManager + debug encounter so the scene can be played directly).
 ///  10. Put a test Hình Nộm in Room 2 of Ruins_L01 (L02 does not exist until Phase 5).
 /// All menus are safe to re-run: assets are overwritten in place, scene objects are reused.
@@ -102,6 +102,89 @@ public static class Phase2Setup
                 },
             };
             e.attacks = new List<AttackPattern> { sine };
+        });
+
+        // --- L6 Golem Nhỏ & Dơi Đá: falling rocks + horizontal sound waves at the same time (a grid to
+        // weave through diagonally). Spare the bat first ("Kể chuyện cười"), then "Nhường đường" works on
+        // the golem. Killing one makes the other panic: faster, denser attacks.
+        // Rewards (GDD, both): spare 18 Gold, kill 15 Gold + 22 EXP.
+        var rocks = Pattern("ATK_Golem_Rocks", new Vector2(110f, 80f), 6f, "* Ầm... ầm...",
+            new AttackPattern.Wave { shape = WaveShape.Rain, count = 9, interval = 0.6f, speed = 50f, size = 4f });
+        var rocksPanic = Pattern("ATK_Golem_RocksPanic", new Vector2(110f, 80f), 6f, "* ẦM! ẦM! ẦM!",
+            new AttackPattern.Wave { shape = WaveShape.Rain, count = 22, interval = 0.25f, speed = 80f, size = 4f });
+        var waves = Pattern("ATK_Bat_Waves", new Vector2(110f, 80f), 6f, "* Kíttt~",
+            new AttackPattern.Wave { shape = WaveShape.Horizontal, count = 8, interval = 0.7f, speed = 60f, size = 3f });
+        var wavesPanic = Pattern("ATK_Bat_WavesPanic", new Vector2(110f, 80f), 6f, "* KÍTTTTT!!",
+            new AttackPattern.Wave { shape = WaveShape.Horizontal, count = 18, interval = 0.3f, speed = 95f, size = 3f });
+
+        Enemy("ENM_Golem", e =>
+        {
+            e.displayName = "Golem Nhỏ";
+            e.placeholderColor = new Color(0.55f, 0.5f, 0.45f);
+            e.checkText = "* Một khối đá biết đi, chậm chạp nhưng tận tuỵ.\n* Nó chỉ làm theo người bạn Dơi Đá.";
+            e.encounterText = "* Golem Nhỏ và Dơi Đá chặn lối xuống cầu thang!";
+            e.flavorTexts = new List<string> { "* Golem Nhỏ đứng im như một tảng đá.", "* Golem Nhỏ liếc nhìn Dơi Đá chờ ra hiệu." };
+            e.spareableText = "* Golem Nhỏ đã chịu nhường đường.";
+            e.maxHP = 30;
+            e.attack = 4;
+            e.defense = 1;
+            e.expOnKill = 11;
+            e.goldOnKill = 8;
+            e.goldOnSpare = 9;
+            e.acts = new List<EnemyData.ActOption>
+            {
+                new EnemyData.ActOption
+                {
+                    actName = "Nhường đường",
+                    lines = new List<string> { "* Bạn nép sang một bên, nhường lối cho Golem.", "* Golem Nhỏ gật gù...\n* Nó cũng bước sang một bên." },
+                    mercyGain = 100,
+                    requiresAllyCalmed = true,
+                    wrongOrderLines = new List<string> { "* Golem Nhỏ liếc nhìn Dơi Đá đang vỗ cánh loạn xạ...\n* Nó không chịu nhúc nhích." },
+                },
+                new EnemyData.ActOption
+                {
+                    actName = "Đẩy",
+                    lines = new List<string> { "* Bạn cố đẩy Golem Nhỏ.\n* Nó không suy suyển chút nào." },
+                    mercyGain = 0,
+                },
+            };
+            e.panicAttacks = new List<AttackPattern> { rocksPanic };
+            e.panicText = "* Golem Nhỏ hoảng loạn!\n* Đá rơi dồn dập hơn!";
+            e.attacks = new List<AttackPattern> { rocks };
+        });
+
+        Enemy("ENM_Bat", e =>
+        {
+            e.displayName = "Dơi Đá";
+            e.placeholderColor = new Color(0.45f, 0.4f, 0.6f);
+            e.checkText = "* Một con dơi nhỏ hiếu động.\n* Nó rất thích nghe chuyện vui.";
+            e.encounterText = "* Golem Nhỏ và Dơi Đá chặn lối xuống cầu thang!";
+            e.flavorTexts = new List<string> { "* Dơi Đá bay vòng vòng, kêu inh ỏi.", "* Dơi Đá treo ngược và ngáp dài." };
+            e.spareableText = "* Dơi Đá cười khúc khích không ngừng.";
+            e.maxHP = 20;
+            e.attack = 4;
+            e.defense = 0;
+            e.expOnKill = 11;
+            e.goldOnKill = 7;
+            e.goldOnSpare = 9;
+            e.acts = new List<EnemyData.ActOption>
+            {
+                new EnemyData.ActOption
+                {
+                    actName = "Kể chuyện cười",
+                    lines = new List<string> { "* Bạn kể chuyện con dơi đi lạc vì... quên bật đèn.", "* Dơi Đá cười lăn lộn!" },
+                    mercyGain = 100,
+                },
+                new EnemyData.ActOption
+                {
+                    actName = "Xua đuổi",
+                    lines = new List<string> { "* Bạn xua tay đuổi Dơi Đá.\n* Nó càng kêu to hơn." },
+                    mercyGain = 0,
+                },
+            };
+            e.panicAttacks = new List<AttackPattern> { wavesPanic };
+            e.panicText = "* Dơi Đá hoảng loạn!\n* Sóng âm dồn dập và nhanh hơn!";
+            e.attacks = new List<AttackPattern> { waves };
         });
 
         // --- Debug: every bullet shape, one per turn (blue rain last).

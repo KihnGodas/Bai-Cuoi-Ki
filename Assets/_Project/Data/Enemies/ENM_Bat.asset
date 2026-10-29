@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Bat
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "D\u01A1i \u0110\xE1"
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.45, g: 0.4, b: 0.6, a: 1}
+  checkText: "* M\u1ED9t con d\u01A1i nh\u1ECF hi\u1EBFu \u0111\u1ED9ng.\n* N\xF3
+    r\u1EA5t th\xEDch nghe chuy\u1EC7n vui."
+  encounterText: "* Golem Nh\u1ECF v\xE0 D\u01A1i \u0110\xE1 ch\u1EB7n l\u1ED1i xu\u1ED1ng
+    c\u1EA7u thang!"
+  flavorTexts:
+  - "* D\u01A1i \u0110\xE1 bay v\xF2ng v\xF2ng, k\xEAu inh \u1ECFi."
+  - "* D\u01A1i \u0110\xE1 treo ng\u01B0\u1EE3c v\xE0 ng\xE1p d\xE0i."
+  spareableText: "* D\u01A1i \u0110\xE1 c\u01B0\u1EDDi kh\xFAc kh\xEDch kh\xF4ng
+    ng\u1EEBng."
+  maxHP: 20
+  attack: 4
+  defense: 0
+  expOnKill: 11
+  goldOnKill: 7
+  goldOnSpare: 9
+  mercyToSpare: 100
+  requireConsecutiveActs: 0
+  acts:
+  - actName: "K\u1EC3 chuy\u1EC7n c\u01B0\u1EDDi"
+    lines:
+    - "* B\u1EA1n k\u1EC3 chuy\u1EC7n con d\u01A1i \u0111i l\u1EA1c v\xEC... qu\xEAn
+      b\u1EADt \u0111\xE8n."
+    - "* D\u01A1i \u0110\xE1 c\u01B0\u1EDDi l\u0103n l\u1ED9n!"
+    mercyGain: 100
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  - actName: "Xua \u0111u\u1ED5i"
+    lines:
+    - "* B\u1EA1n xua tay \u0111u\u1ED5i D\u01A1i \u0110\xE1.\n* N\xF3 c\xE0ng k\xEAu
+      to h\u01A1n."
+    mercyGain: 0
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks:
+  - {fileID: 11400000, guid: 49d998b6720a53e4e9a884e124453148, type: 2}
+  panicText: "* D\u01A1i \u0110\xE1 ho\u1EA3ng lo\u1EA1n!\n* S\xF3ng \xE2m d\u1ED3n
+    d\u1EADp v\xE0 nhanh h\u01A1n!"
+  attacks:
+  - {fileID: 11400000, guid: 53b739c5abe566749a5854f99698ea19, type: 2}

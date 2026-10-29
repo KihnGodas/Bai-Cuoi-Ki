@@ -36,9 +36,12 @@ MonoBehaviour:
     - '* OK.'
     mercyGain: 100
     requiresPreviousAct: 
+    requiresAllyCalmed: 0
     wrongOrderLines: []
   fleesWhenAllyKilled: 0
   fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks: []
+  panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
   attacks:
   - {fileID: 11400000, guid: b2e1769226e173e4bab71b3385241db6, type: 2}
   - {fileID: 11400000, guid: d03eed51eb156f04dbf6379a27b186e3, type: 2}

@@ -20,6 +20,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Puzzle_Test.unity
     guid: 13f0bc951136a224a845518844a759a8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ruins_L02.unity
+    guid: 55a8d007b26bbf14bbf215daa63ad6d9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ruins_L03.unity
+    guid: 58dd2578e3ce1684986d7032e7eb2786
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ruins_L04.unity
+    guid: 827e3985dad07d7499084af75a526f7c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ruins_L05.unity
+    guid: 22f493bb7aaf59a459d2a39c18e37ecb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ruins_L06.unity
+    guid: dfdc3c4e157a8d6479049a412061885a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

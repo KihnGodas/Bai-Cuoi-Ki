@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7415d9c8d22c246a5e6b605ec49523, type: 3}
+  m_Name: ENM_Golem
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: "Golem Nh\u1ECF"
+  sprite: {fileID: 0}
+  placeholderColor: {r: 0.55, g: 0.5, b: 0.45, a: 1}
+  checkText: "* M\u1ED9t kh\u1ED1i \u0111\xE1 bi\u1EBFt \u0111i, ch\u1EADm ch\u1EA1p
+    nh\u01B0ng t\u1EADn tu\u1EF5.\n* N\xF3 ch\u1EC9 l\xE0m theo ng\u01B0\u1EDDi b\u1EA1n
+    D\u01A1i \u0110\xE1."
+  encounterText: "* Golem Nh\u1ECF v\xE0 D\u01A1i \u0110\xE1 ch\u1EB7n l\u1ED1i xu\u1ED1ng
+    c\u1EA7u thang!"
+  flavorTexts:
+  - "* Golem Nh\u1ECF \u0111\u1EE9ng im nh\u01B0 m\u1ED9t t\u1EA3ng \u0111\xE1."
+  - "* Golem Nh\u1ECF li\u1EBFc nh\xECn D\u01A1i \u0110\xE1 ch\u1EDD ra hi\u1EC7u."
+  spareableText: "* Golem Nh\u1ECF \u0111\xE3 ch\u1ECBu nh\u01B0\u1EDDng \u0111\u01B0\u1EDDng."
+  maxHP: 30
+  attack: 4
+  defense: 1
+  expOnKill: 11
+  goldOnKill: 8
+  goldOnSpare: 9
+  mercyToSpare: 100
+  requireConsecutiveActs: 0
+  acts:
+  - actName: "Nh\u01B0\u1EDDng \u0111\u01B0\u1EDDng"
+    lines:
+    - "* B\u1EA1n n\xE9p sang m\u1ED9t b\xEAn, nh\u01B0\u1EDDng l\u1ED1i cho Golem."
+    - "* Golem Nh\u1ECF g\u1EADt g\xF9...\n* N\xF3 c\u0169ng b\u01B0\u1EDBc sang
+      m\u1ED9t b\xEAn."
+    mercyGain: 100
+    requiresPreviousAct: 
+    requiresAllyCalmed: 1
+    wrongOrderLines:
+    - "* Golem Nh\u1ECF li\u1EBFc nh\xECn D\u01A1i \u0110\xE1 \u0111ang v\u1ED7 c\xE1nh
+      lo\u1EA1n x\u1EA1...\n* N\xF3 kh\xF4ng ch\u1ECBu nh\xFAc nh\xEDch."
+  - actName: "\u0110\u1EA9y"
+    lines:
+    - "* B\u1EA1n c\u1ED1 \u0111\u1EA9y Golem Nh\u1ECF.\n* N\xF3 kh\xF4ng suy suy\u1EC3n
+      ch\xFAt n\xE0o."
+    mercyGain: 0
+    requiresPreviousAct: 
+    requiresAllyCalmed: 0
+    wrongOrderLines: []
+  fleesWhenAllyKilled: 0
+  fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks:
+  - {fileID: 11400000, guid: ff4547fbd0873764e951821124ad4b1a, type: 2}
+  panicText: "* Golem Nh\u1ECF ho\u1EA3ng lo\u1EA1n!\n* \u0110\xE1 r\u01A1i d\u1ED3n
+    d\u1EADp h\u01A1n!"
+  attacks:
+  - {fileID: 11400000, guid: 5287e4345d81f024b96e90aad673dba6, type: 2}

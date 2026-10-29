@@ -19,7 +19,9 @@ public class EnemyData : ScriptableObject
         public int mercyGain = 100;
         [Tooltip("Optional: this ACT only works right after the ACT with this name (e.g. 'Khen ngợi' → 'Khích lệ').")]
         public string requiresPreviousAct;
-        [Tooltip("Pages shown instead when the required previous ACT was not done.")]
+        [Tooltip("Optional (2-enemy battles): only works once every other enemy is spared or can be spared (e.g. Golem: 'Nhường đường' after the bat).")]
+        public bool requiresAllyCalmed;
+        [Tooltip("Pages shown instead when the required previous ACT (or calmed ally) is missing.")]
         [TextArea(2, 4)] public List<string> wrongOrderLines = new List<string>();
     }
 
@@ -57,6 +59,9 @@ public class EnemyData : ScriptableObject
     [Tooltip("If another enemy in the battle is killed, this one runs away.")]
     public bool fleesWhenAllyKilled;
     [TextArea(1, 3)] public string fleeText = "* Kẻ địch hoảng sợ bỏ chạy!";
+    [Tooltip("If another enemy is killed (and this one does not flee), it panics and uses these patterns instead.")]
+    public List<AttackPattern> panicAttacks = new List<AttackPattern>();
+    [TextArea(1, 3)] public string panicText = "* Kẻ địch hoảng loạn!";
 
     [Header("Defense phase")]
     [Tooltip("One pattern per enemy turn, cycling. With 2 enemies both patterns run at once.")]

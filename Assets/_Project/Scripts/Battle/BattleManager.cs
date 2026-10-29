@@ -326,10 +326,19 @@ public class BattleManager : MonoBehaviour
     {
         foreach (var other in Active.ToList())
         {
-            if (other == killed || !other.Data.fleesWhenAllyKilled) continue;
-            other.MarkFled();
-            yield return ui.ShowPages(other.Data.fleeText);
-            yield return other.ExitRoutine();
+            if (other == killed) continue;
+            if (other.Data.fleesWhenAllyKilled)
+            {
+                other.MarkFled();
+                yield return ui.ShowPages(other.Data.fleeText);
+                yield return other.ExitRoutine();
+            }
+            else if (!other.Panicked && other.Data.panicAttacks.Any(a => a != null))
+            {
+                other.Panicked = true;
+                other.AttackIndex = 0;
+                yield return ui.ShowPages(other.Data.panicText);
+            }
         }
     }
 
@@ -346,7 +355,8 @@ public class BattleManager : MonoBehaviour
         }
 
         var act = target.Data.acts[actIndex - 1];
-        bool inOrder = string.IsNullOrEmpty(act.requiresPreviousAct) || target.LastAct == act.requiresPreviousAct;
+        bool inOrder = (string.IsNullOrEmpty(act.requiresPreviousAct) || target.LastAct == act.requiresPreviousAct)
+            && (!act.requiresAllyCalmed || enemies.All(o => o == target || !o.IsActive || o.CanSpare));
         target.LastAct = act.actName;
 
         List<string> pages;
@@ -414,7 +424,7 @@ public class BattleManager : MonoBehaviour
         string introLine = null;
         foreach (var e in Active)
         {
-            var attacks = e.Data.attacks.Where(a => a != null).ToList();
+            var attacks = (e.Panicked ? e.Data.panicAttacks : e.Data.attacks).Where(a => a != null).ToList();
             if (attacks.Count == 0) continue;
             var p = attacks[e.AttackIndex % attacks.Count];
             e.AttackIndex++;

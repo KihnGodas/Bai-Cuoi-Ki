@@ -25,9 +25,9 @@ MonoBehaviour:
   spareableText: "* H\xECnh N\u1ED9m C\u1ED5 c\xF3 v\u1EBB h\xE0i l\xF2ng.\n* (Ch\u1ECDn
     MERCY \u2192 Tha)"
   maxHP: 15
-  attack: 10
-  defense: 1
-  expOnKill: 100000
+  attack: 1
+  defense: 0
+  expOnKill: 5
   goldOnKill: 5
   goldOnSpare: 5
   mercyToSpare: 100
@@ -40,8 +40,11 @@ MonoBehaviour:
       l\u1EAFng nghe."
     mercyGain: 100
     requiresPreviousAct: 
+    requiresAllyCalmed: 0
     wrongOrderLines: []
   fleesWhenAllyKilled: 0
   fleeText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng s\u1EE3 b\u1ECF ch\u1EA1y!"
+  panicAttacks: []
+  panicText: "* K\u1EBB \u0111\u1ECBch ho\u1EA3ng lo\u1EA1n!"
   attacks:
   - {fileID: 11400000, guid: 10761973e68a5554f94ff087f22875fe, type: 2}
