@@ -19,6 +19,8 @@ public class BattleUI : MonoBehaviour
     private const int MaxOptions = 8;
     private const float ButtonY = -102f;
     private const float StatusY = -80f;
+    private const float OptionWidth = 130f; // columns are 140 px apart
+    private const float HpTextWidth = 70f;
 
     [SerializeField] private float charactersPerSecond = 30f;
 
@@ -61,7 +63,9 @@ public class BattleUI : MonoBehaviour
 
         for (int i = 0; i < MaxOptions; i++)
         {
-            options.Add(CreateText($"Option{i}", Vector2.zero, new Vector2(120f, 14f), 12, Color.white, TextAlignmentOptions.Left));
+            // One line each: long ACT / item names ("* Trái Tim Pha Lê Nhỏ") shrink instead of wrapping.
+            options.Add(UIFactory.FitOneLine(CreateText($"Option{i}", Vector2.zero, new Vector2(OptionWidth, 14f),
+                UIFactory.SmallText, Color.white, TextAlignmentOptions.Left)));
         }
         HideOptions();
 
@@ -71,11 +75,13 @@ public class BattleUI : MonoBehaviour
         hud.anchoredPosition = Vector2.zero;
 
         // Status line: NAME  LV n   HP [bar] hp / max
-        statusName = CreateText("StatusName", new Vector2(-95f, StatusY), new Vector2(120f, 12f), 10, Color.white, TextAlignmentOptions.Left, hud);
+        statusName = CreateText("StatusName", new Vector2(-95f, StatusY), new Vector2(120f, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
+        UIFactory.FitOneLine(statusName);
         CreateText("HpLabel", new Vector2(-12f, StatusY), new Vector2(20f, 12f), 8, Color.white, TextAlignmentOptions.Left, hud).text = "HP";
         hpBack = CreateImage("HpBack", new Vector2(0f, StatusY), new Vector2(24f, 10f), new Color(0.8f, 0f, 0f), hud);
         hpFill = CreateImage("HpFill", new Vector2(0f, StatusY), new Vector2(24f, 10f), Yellow, hud);
-        statusHp = CreateText("StatusHp", new Vector2(60f, StatusY), new Vector2(60f, 12f), 10, Color.white, TextAlignmentOptions.Left, hud);
+        statusHp = CreateText("StatusHp", new Vector2(60f, StatusY), new Vector2(HpTextWidth, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
+        UIFactory.FitOneLine(statusHp);
 
         for (int i = 0; i < ButtonLabels.Length; i++)
         {
@@ -179,7 +185,7 @@ public class BattleUI : MonoBehaviour
             options[i].text = "* " + labels[i];
             options[i].color = colors != null && i < colors.Count ? colors[i] : Color.white;
             var rt = (RectTransform)options[i].transform;
-            rt.anchoredPosition = OptionLabelPx(i) + new Vector2(60f, 0f); // label rect is 120 wide, left-aligned
+            rt.anchoredPosition = OptionLabelPx(i) + new Vector2(OptionWidth * 0.5f, 0f); // left-aligned label rect
         }
     }
 
@@ -211,7 +217,7 @@ public class BattleUI : MonoBehaviour
         fill.sizeDelta = new Vector2(w, 10f);
         fill.anchoredPosition = new Vector2(2f + w * 0.5f, StatusY);
         var hpText = (RectTransform)statusHp.transform;
-        hpText.anchoredPosition = new Vector2(2f + maxW + 8f + 30f, StatusY);
+        hpText.anchoredPosition = new Vector2(2f + maxW + 8f + HpTextWidth * 0.5f, StatusY);
         statusHp.text = $"{stats.hp} / {stats.MaxHP}";
     }
 

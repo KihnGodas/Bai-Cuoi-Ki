@@ -38,6 +38,9 @@ public class CrackedFloor : MonoBehaviour
         box.isTrigger = true;
         if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
         Show();
+        // FixedUpdate only runs while the player is on the tile (levels have ~80 of them).
+        // Trigger messages still reach a disabled script.
+        enabled = false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -45,6 +48,7 @@ public class CrackedFloor : MonoBehaviour
         if (other.attachedRigidbody != null && other.attachedRigidbody.TryGetComponent<PlayerController>(out _))
         {
             player = other.attachedRigidbody;
+            enabled = true;
         }
     }
 
@@ -54,6 +58,7 @@ public class CrackedFloor : MonoBehaviour
         {
             player = null;
             feetInside = false;
+            enabled = false;
         }
     }
 

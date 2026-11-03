@@ -6,10 +6,21 @@ using UnityEngine;
 /// <summary>
 /// Plays <see cref="AttackPattern"/>s during the defense phase: spawns bullets per wave, moves
 /// them, hides them outside the board (mask) and reports hits on the soul.
-/// Bullets are plain objects with pooled SpriteRenderers — no physics.
+/// Bullets are plain pooled objects (renderer included) with their motion stored as numbers, so a
+/// battle allocates nothing per bullet (no closures) and causes no garbage-collection hitches.
 /// </summary>
 public class AttackRunner : MonoBehaviour
 {
+    private enum Motion
+    {
+        /// <summary>start + velocity · t</summary>
+        Linear,
+        /// <summary>Linear along x, plus amplitude · sin(phase + t · frequency) on y.</summary>
+        Sine,
+        /// <summary>Around center: radius = amplitude − speed · t, angle = angle0 + spin · t.</summary>
+        Ring,
+    }
+
     private class Bullet
     {
         public SpriteRenderer renderer;
@@ -17,17 +28,37 @@ public class AttackRunner : MonoBehaviour
         public float radius;
         public int damage;
         public float age;
-        /// <summary>Position (local px) as a function of age.</summary>
-        public Func<float, Vector2> path;
         public Vector2 position;
         public bool dead;
+
+        public Motion motion;
+        public Vector2 start, velocity;
+        public float amplitude, frequency, phase, speed, angle0;
+
+        /// <summary>Position (local px) at <paramref name="t"/> seconds of age.</summary>
+        public Vector2 PositionAt(float t)
+        {
+            switch (motion)
+            {
+                case Motion.Sine:
+                    return start + new Vector2(velocity.x * t, amplitude * Mathf.Sin(phase + t * frequency * Mathf.PI * 2f));
+                case Motion.Ring:
+                    float r = amplitude - speed * t;
+                    if (r <= 0f) dead = true;
+                    float a = (angle0 + frequency * t) * Mathf.Deg2Rad;
+                    return start + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Mathf.Max(0f, r);
+                default:
+                    return start + velocity * t;
+            }
+        }
     }
 
     private static readonly Color BlueColor = new Color(0.2f, 0.75f, 1f);
     private const float Margin = 30f;
 
     private readonly List<Bullet> bullets = new List<Bullet>();
-    private readonly Stack<SpriteRenderer> pool = new Stack<SpriteRenderer>();
+    private readonly Stack<Bullet> pool = new Stack<Bullet>();
+    private readonly List<Coroutine> waves = new List<Coroutine>();
     private BulletBoard board;
     private SoulController soul;
     private Func<int, bool> onHit;
@@ -48,7 +79,7 @@ public class AttackRunner : MonoBehaviour
         onHit = hit;
         stopRequested = false;
         float duration = 0f;
-        var waves = new List<Coroutine>();
+        waves.Clear();
         foreach (var (pattern, damage) in patterns)
         {
             duration = Mathf.Max(duration, pattern.duration);
@@ -70,7 +101,7 @@ public class AttackRunner : MonoBehaviour
 
     public void Clear()
     {
-        foreach (var b in bullets) Release(b.renderer);
+        foreach (var b in bullets) Release(b);
         bullets.Clear();
     }
 
@@ -83,12 +114,12 @@ public class AttackRunner : MonoBehaviour
         {
             var b = bullets[i];
             b.age += dt;
-            b.position = b.path(b.age);
+            b.position = b.PositionAt(b.age);
             b.renderer.transform.localPosition = BattleSprites.Px(Mathf.Round(b.position.x), Mathf.Round(b.position.y));
 
             if (b.dead || b.age > 20f || (b.age > 0.5f && !bounds.Contains(b.position)))
             {
-                Release(b.renderer);
+                Release(b);
                 bullets.RemoveAt(i);
                 continue;
             }
@@ -106,10 +137,11 @@ public class AttackRunner : MonoBehaviour
     private IEnumerator WaveRoutine(AttackPattern.Wave wave, int damage)
     {
         if (wave.startTime > 0f) yield return new WaitForSeconds(wave.startTime);
+        var wait = wave.interval > 0f ? new WaitForSeconds(wave.interval) : null; // reused for every spawn
         for (int i = 0; i < wave.count; i++)
         {
             Spawn(wave, i, damage);
-            if (wave.interval > 0f) yield return new WaitForSeconds(wave.interval);
+            if (wait != null) yield return wait;
         }
     }
 
@@ -124,23 +156,25 @@ public class AttackRunner : MonoBehaviour
             case WaveShape.Rain:
             {
                 var start = new Vector2(UnityEngine.Random.Range(r.xMin + w.size, r.xMax - w.size), r.yMax + w.size + 4f);
-                Add(w, damage, t => start + Vector2.down * (w.speed * t));
+                Add(w, damage, Motion.Linear, start, Vector2.down * w.speed);
                 break;
             }
             case WaveShape.Horizontal:
             {
                 var start = new Vector2(fromLeft ? r.xMin - w.size - 4f : r.xMax + w.size + 4f,
                     UnityEngine.Random.Range(r.yMin + w.size, r.yMax - w.size));
-                Add(w, damage, t => start + Vector2.right * (dir * w.speed * t));
+                Add(w, damage, Motion.Linear, start, Vector2.right * (dir * w.speed));
                 break;
             }
             case WaveShape.Sine:
             {
                 var start = new Vector2(fromLeft ? r.xMin - w.size - 4f : r.xMax + w.size + 4f,
                     UnityEngine.Random.Range(r.yMin + w.amplitude, r.yMax - w.amplitude));
-                float phase = UnityEngine.Random.value * Mathf.PI * 2f;
-                Add(w, damage, t => start + new Vector2(dir * w.speed * t,
-                    w.amplitude * Mathf.Sin(phase + t * w.frequency * Mathf.PI * 2f)));
+                var b = Add(w, damage, Motion.Sine, start, new Vector2(dir * w.speed, 0f));
+                b.amplitude = w.amplitude;
+                b.frequency = w.frequency;
+                b.phase = UnityEngine.Random.value * Mathf.PI * 2f;
+                b.position = b.PositionAt(0f);
                 break;
             }
             case WaveShape.ShrinkingRing:
@@ -150,15 +184,12 @@ public class AttackRunner : MonoBehaviour
                 float baseAngle = UnityEngine.Random.value * 360f;
                 for (int k = 0; k < n; k++)
                 {
-                    float a0 = baseAngle + k * 360f / n;
-                    Bullet b = null;
-                    b = Add(w, damage, t =>
-                    {
-                        float radius = w.amplitude - w.speed * t;
-                        if (radius <= 0f && b != null) b.dead = true;
-                        float a = (a0 + w.frequency * t) * Mathf.Deg2Rad;
-                        return c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Mathf.Max(0f, radius);
-                    });
+                    var b = Add(w, damage, Motion.Ring, c, Vector2.zero);
+                    b.amplitude = w.amplitude;
+                    b.speed = w.speed;
+                    b.frequency = w.frequency;
+                    b.angle0 = baseAngle + k * 360f / n;
+                    b.position = b.PositionAt(0f);
                 }
                 break;
             }
@@ -182,48 +213,50 @@ public class AttackRunner : MonoBehaviour
                     if (p > gapStart && p < gapStart + gap) continue;
                     var start = vertical ? new Vector2(p, startAxis) : new Vector2(startAxis, p);
                     var velocity = (vertical ? Vector2.up : Vector2.right) * (move * w.speed);
-                    Add(w, damage, t => start + velocity * t);
+                    Add(w, damage, Motion.Linear, start, velocity);
                 }
                 break;
             }
         }
     }
 
-    private Bullet Add(AttackPattern.Wave w, int damage, Func<float, Vector2> path)
+    /// <summary>Takes a pooled bullet. Extra motion fields (sine / ring) are set by the caller.</summary>
+    private Bullet Add(AttackPattern.Wave w, int damage, Motion motion, Vector2 start, Vector2 velocity)
     {
-        var b = new Bullet
-        {
-            renderer = Get(),
-            color = w.color,
-            radius = w.size,
-            damage = damage,
-            path = path,
-        };
+        var b = Get();
+        b.color = w.color;
+        b.radius = w.size;
+        b.damage = damage;
+        b.age = 0f;
+        b.dead = false;
+        b.motion = motion;
+        b.start = start;
+        b.velocity = velocity;
         b.renderer.color = w.color == BulletColor.Blue ? BlueColor : Color.white;
         float scale = w.size * 2f / 8f; // Circle sprite is 8 px wide
         b.renderer.transform.localScale = new Vector3(scale, scale, 1f);
-        b.position = path(0f);
+        b.position = b.PositionAt(0f);
         b.renderer.transform.localPosition = BattleSprites.Px(b.position.x, b.position.y);
         bullets.Add(b);
         return b;
     }
 
-    private SpriteRenderer Get()
+    private Bullet Get()
     {
         if (pool.Count > 0)
         {
-            var sr = pool.Pop();
-            sr.gameObject.SetActive(true);
-            return sr;
+            var b = pool.Pop();
+            b.renderer.gameObject.SetActive(true);
+            return b;
         }
         var r = BattleSprites.CreateRenderer("Bullet", transform, BattleSprites.Circle, Color.white, 5);
         r.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-        return r;
+        return new Bullet { renderer = r };
     }
 
-    private void Release(SpriteRenderer sr)
+    private void Release(Bullet b)
     {
-        sr.gameObject.SetActive(false);
-        pool.Push(sr);
+        b.renderer.gameObject.SetActive(false);
+        pool.Push(b);
     }
 }

@@ -119,7 +119,7 @@ Assets/_Project/
 - [x] `PlayerController`: di chuyển 4 hướng, va chạm với Tilemap (`TilemapCollider2D` + `CompositeCollider2D`), animation 4 hướng
 - [x] `Interactable` (interface/base class): nhấn Z khi đứng cạnh và nhìn vào vật → gọi `Interact()`
 - [x] `DialogueBox`: hiện chữ kiểu typewriter, Z để sang trang, X để hiện hết chữ
-- [ ] Font **pixel** tiếng Việt có dấu tại `Resources/Fonts/DialogueFont` (hiện dùng LiberationSans SDF mặc định — đã có dấu nhưng không phải pixel)
+- [ ] Font **pixel** tiếng Việt có dấu tại `Resources/Fonts/DialogueFont` — *đã có, chờ kiểm tra*: **KVN-97** (`Assets/_Project/font/kvn-97.ttf`, đủ bộ chữ tiếng Việt), tạo bằng menu 26. Font vẽ trên lưới 9 px / em: đang dùng SDF nên hiển thị tốt ở mọi cỡ; muốn nét pixel sắc tuyệt đối thì đổi cỡ chữ UI sang bội số của 9 (Phase 6). Ký tự font không có (→, ♥...) tự lấy từ LiberationSans SDF
 - [x] Bảng chỉ dẫn / NPC nói chuyện dùng `DialogueData`
 - [x] `RoomTransition`: cửa / lối đi chuyển giữa các phòng hoặc scene, có fade đen
 - [x] `CameraFollow` có giới hạn biên phòng
@@ -355,6 +355,7 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 12. **Add Save Point + Test Chest to Ruins_L01**: đống lửa (hồi đầy HP + lưu) và rương test (Kẹo Đá, Dao Đồ Chơi, Dải Ruy Băng Cũ, 10 Vàng) ở Room 1
 13. **Build Puzzle Prefabs + Relic Items**: tạo prefab giải đố trong `Prefabs/Puzzle` và 3 mảnh phù điêu (`ITM_RelicSun/Moon/Star`), cập nhật `ItemDatabase`
 14. **Build Puzzle Test Scene**: dựng lại toàn bộ `Scenes/Puzzle_Test.unity` (copy camera / Global Light / Player từ `Ruins_L01`) và thêm vào Build Settings. Scene này dựng tự động, không nên sửa tay
+26. **Build Dialogue Font (KVN-97)**: tạo `Resources/Fonts/DialogueFont` (TMP Font Asset, atlas tĩnh gồm ASCII + toàn bộ chữ tiếng Việt, dự phòng LiberationSans) — hộp thoại, battle và menu tự dùng font này. Chạy lại nếu thay file `.ttf`
 15 → 24. **Build Ruins_L01 … L10** (Phase 5): dựng lại scene của level đó từ đầu (xem Phase 5). 25. **Build Demo_End Scene**: màn hình "Hết demo". Chạy lại **menu 8** trước để có dữ liệu Golem Nhỏ / Dơi Đá / Hiệp Sĩ Mù / Kẻ Canh Giữ. **Build All Ruins Levels** chạy tất cả theo thứ tự (L01 trước vì là scene mẫu). Từ Phase 5, menu 4 / 7 / 10 / 12 (layout cũ + đồ test trong `Ruins_L01`) **không dùng nữa** — chạy lại chúng sẽ thêm lại đồ test vào L01
 - **Delete Save File**: xoá file save (`%USERPROFILE%/AppData/LocalLow/<company>/<product>/save0.json`) để chơi lại từ đầu
 

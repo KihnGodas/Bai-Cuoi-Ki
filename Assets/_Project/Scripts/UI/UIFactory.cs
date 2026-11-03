@@ -12,6 +12,8 @@ public static class UIFactory
     public static readonly Color Yellow = new Color(1f, 1f, 0.25f);
     public static readonly Color Gray = new Color(0.5f, 0.5f, 0.5f);
     public const float BorderWidth = 3f;
+    /// <summary>Menu / status text: KVN-97 is drawn on a 9 px em, so 9 = one font pixel per screen pixel.</summary>
+    public const float SmallText = 9f;
 
     private static TMP_FontAsset font;
     private static bool fontLoaded;
@@ -94,6 +96,19 @@ public static class UIFactory
         t.textWrappingMode = TextWrappingModes.Normal;
         t.overflowMode = TextOverflowModes.Overflow;
         t.raycastTarget = false;
+        return t;
+    }
+
+    /// <summary>
+    /// Single-line label that never wraps: a text too long for its box (long item / place names in
+    /// the wide monospace KVN-97 font) shrinks down to <paramref name="minSize"/> instead.
+    /// </summary>
+    public static TextMeshProUGUI FitOneLine(TextMeshProUGUI t, float minSize = 6f)
+    {
+        t.textWrappingMode = TextWrappingModes.NoWrap;
+        t.fontSizeMax = t.fontSize;
+        t.fontSizeMin = minSize;
+        t.enableAutoSizing = true;
         return t;
     }
 

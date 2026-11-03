@@ -71,6 +71,7 @@ public class SaveMenu : MonoBehaviour
         }
 
         var nav = GameInput.NavigatePressed;
+        int before = index;
         if (nav.x != 0) index = Mathf.Clamp(index + nav.x, 0, OptionX.Length - 1);
 
         if (back || (confirm && index == 1))
@@ -87,7 +88,8 @@ public class SaveMenu : MonoBehaviour
                 return;
             }
         }
-        Render();
+        if (saved || index != before) Render(); // only when something changed
+
     }
 
     private void Close()
@@ -122,12 +124,13 @@ public class SaveMenu : MonoBehaviour
         root = UIFactory.CreateCentered("SaveMenu", canvas, new Vector2(240f, 84f));
         var box = UIFactory.CreateBox("Box", root, Vector2.zero, new Vector2(240f, 84f));
 
-        header = UIFactory.CreateText("Header", box, new Vector2(12f, 8f), new Vector2(210f, 14f), 11, Color.white);
-        location = UIFactory.CreateText("Location", box, new Vector2(12f, 28f), new Vector2(210f, 14f), 11, Color.white);
+        header = UIFactory.CreateText("Header", box, new Vector2(12f, 8f), new Vector2(210f, 14f), UIFactory.SmallText, Color.white);
+        location = UIFactory.CreateText("Location", box, new Vector2(12f, 28f), new Vector2(210f, 14f), UIFactory.SmallText, Color.white);
+        UIFactory.FitOneLine(location); // long place names ("Tàn tích - Đại Sảnh Ba Phong Ấn")
         options = new TextMeshProUGUI[OptionX.Length];
         for (int i = 0; i < OptionX.Length; i++)
         {
-            options[i] = UIFactory.CreateText($"Option{i}", box, new Vector2(OptionX[i], OptionY), new Vector2(90f, 14f), 11, Color.white);
+            options[i] = UIFactory.CreateText($"Option{i}", box, new Vector2(OptionX[i], OptionY), new Vector2(90f, 14f), UIFactory.SmallText, Color.white);
         }
         options[1].text = "Quay lại";
         heart = UIFactory.CreateHeart(box);
