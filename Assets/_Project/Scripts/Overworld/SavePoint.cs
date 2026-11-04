@@ -24,6 +24,7 @@ public class SavePoint : MonoBehaviour, IInteractable
     public void Interact(PlayerController player)
     {
         GameState.Player.HealFull();
+        AudioManager.Play(Sfx.Heal);
         Rested?.Invoke(this);
 
         var pages = new List<string>(lines) { "* HP đã hồi đầy." };

@@ -28,6 +28,7 @@ public class DialogueRunner : MonoBehaviour
         }
         Instance = this;
         box = gameObject.AddComponent<DialogueBox>();
+        box.CharacterRevealed += () => AudioManager.Play(Sfx.Blip);
     }
 
     /// <summary>Plays text built at run time (item use, pickups, save point...).</summary>

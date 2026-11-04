@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Creates the persistent "[Systems]" object (fader, scene loader, dialogue, C menu, save menu,
+/// Creates the persistent "[Systems]" object (audio, fader, scene loader, dialogue, C menu, save menu,
 /// play time) before the first
 /// scene loads — whether the game starts from Boot or from any level opened in the Editor.
 /// </summary>
@@ -31,6 +31,7 @@ public static class Systems
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         go.AddComponent<FrameStats>();
 #endif
+        go.AddComponent<AudioManager>();
         go.AddComponent<ScreenFader>();
         go.AddComponent<SceneLoader>();
         go.AddComponent<DialogueRunner>();

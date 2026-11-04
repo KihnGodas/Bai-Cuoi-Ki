@@ -16,7 +16,7 @@ public class DialogueBox : MonoBehaviour
 
     [SerializeField] private float charactersPerSecond = 30f;
 
-    /// <summary>Raised for every character revealed (hook for the text "blip" SFX later).</summary>
+    /// <summary>Raised when a visible (non-space) character is revealed: the text "blip".</summary>
     public event Action CharacterRevealed;
 
     private GameObject panel;
@@ -74,7 +74,7 @@ public class DialogueBox : MonoBehaviour
             if (next > body.maxVisibleCharacters)
             {
                 body.maxVisibleCharacters = next;
-                CharacterRevealed?.Invoke();
+                if (!char.IsWhiteSpace(body.textInfo.characterInfo[next - 1].character)) CharacterRevealed?.Invoke();
             }
             yield return null;
         }

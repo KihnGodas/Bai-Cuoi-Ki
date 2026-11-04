@@ -42,7 +42,7 @@ public class FloorSwitch : SignalSource
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!IsWeight(other)) return;
-        weights.Add(other.attachedRigidbody);
+        if (weights.Add(other.attachedRigidbody) && weights.Count == 1) AudioManager.Play(Sfx.Click);
         if (mode == Mode.Once) GameState.SetFlag(flagId);
         SetOn(true);
         Refresh();

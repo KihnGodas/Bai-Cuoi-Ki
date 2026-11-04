@@ -54,6 +54,7 @@ public class ItemPickup : MonoBehaviour, IInteractable
             pages.Add($"* Bạn nhặt được {gold} Vàng.");
         }
         if (pages.Count == 0) pages.Add("* Bên trong trống rỗng.");
+        else AudioManager.Play(Sfx.Item);
         GameState.SetFlag(flagId);
 
         if (hideWhenTaken) DialogueRunner.Instance.Play(pages, () => gameObject.SetActive(false));

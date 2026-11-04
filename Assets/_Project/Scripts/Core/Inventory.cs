@@ -63,6 +63,7 @@ public class Inventory
                 int before = stats.hp;
                 if (item.healFull) stats.HealFull();
                 else stats.Heal(item.healAmount);
+                AudioManager.Play(Sfx.Heal);
                 string healed = stats.hp >= stats.MaxHP ? "* HP của bạn đã đầy." : $"* Bạn hồi {stats.hp - before} HP.";
                 return new List<string> { $"* Bạn dùng {item.displayName}.\n{healed}" };
             }

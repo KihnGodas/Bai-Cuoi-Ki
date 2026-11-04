@@ -32,6 +32,7 @@ public class ResetButton : MonoBehaviour
     {
         if (pressed || !IsPlayer(other) || GameInput.IsLocked) return;
         pressed = true;
+        AudioManager.Play(Sfx.Click);
         ShowPressed(true);
         StartCoroutine(ResetRoutine());
     }

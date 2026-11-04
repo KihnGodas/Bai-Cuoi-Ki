@@ -64,6 +64,7 @@ public class BattleManager : MonoBehaviour
         if (cam != null) transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);
 
         Build();
+        AudioManager.PlayMusic(encounter.enemies.Where(e => e != null).Max(e => e.battleMusic));
         StartCoroutine(BattleLoop());
     }
 
@@ -218,11 +219,13 @@ public class BattleManager : MonoBehaviour
             if (nav.x != 0)
             {
                 menuIndex = (menuIndex + nav.x + BattleUI.ButtonLabels.Length) % BattleUI.ButtonLabels.Length;
+                AudioManager.Play(Sfx.MenuMove);
                 ui.SelectButton(menuIndex);
                 soul.SetPosition(ui.ButtonCursorPx(menuIndex));
             }
             if (BattleInput.ConfirmPressed)
             {
+                AudioManager.Play(Sfx.MenuSelect);
                 result(menuIndex);
                 yield return null;
                 yield break;
@@ -247,10 +250,12 @@ public class BattleManager : MonoBehaviour
             if (nav != Vector2Int.zero && next >= 0 && next < labels.Count)
             {
                 index = next;
+                AudioManager.Play(Sfx.MenuMove);
                 soul.SetPosition(ui.OptionCursorPx(index));
             }
             if (BattleInput.ConfirmPressed)
             {
+                AudioManager.Play(Sfx.MenuSelect);
                 ui.HideOptions();
                 result(index);
                 yield return null;
@@ -309,6 +314,7 @@ public class BattleManager : MonoBehaviour
         int damage = Mathf.Max(1, Mathf.RoundToInt(raw * multiplier.Value));
         int oldHp = target.HP;
         bool died = target.TakeDamage(damage);
+        AudioManager.Play(Sfx.EnemyHit);
 
         StartCoroutine(ui.DamagePopup(popupPos, damage.ToString(), Color.red));
         yield return target.HitRoutine(oldHp);
@@ -317,6 +323,7 @@ public class BattleManager : MonoBehaviour
         {
             expGained += target.Data.expOnKill;
             goldGained += target.Data.goldOnKill;
+            AudioManager.Play(Sfx.Dust);
             yield return target.ExitRoutine();
             yield return OnEnemyKilled(target);
         }
@@ -330,6 +337,7 @@ public class BattleManager : MonoBehaviour
             if (other.Data.fleesWhenAllyKilled)
             {
                 other.MarkFled();
+                AudioManager.Play(Sfx.Flee);
                 yield return ui.ShowPages(other.Data.fleeText);
                 yield return other.ExitRoutine();
             }
@@ -383,6 +391,7 @@ public class BattleManager : MonoBehaviour
             yield break;
         }
 
+        AudioManager.Play(Sfx.Spare);
         foreach (var e in spared)
         {
             e.MarkSpared();
@@ -475,6 +484,7 @@ public class BattleManager : MonoBehaviour
         }
 
         Player.TakeDamage(damage);
+        AudioManager.Play(Sfx.Hurt);
         ui.UpdateStatus(Player);
         StartCoroutine(board.Shake());
         if (Player.IsDead) runner.Stop();
@@ -487,6 +497,7 @@ public class BattleManager : MonoBehaviour
     {
         Current = State.Victory;
         soul.Hide();
+        AudioManager.StopMusic();
 
         int levels = Player.AddExp(expGained);
         Player.gold += goldGained;
@@ -496,7 +507,11 @@ public class BattleManager : MonoBehaviour
         GameState.SetOutcome(encounter.id, anyKilled ? EncounterOutcome.Killed : EncounterOutcome.Spared, encounter.countsTowardMemory);
 
         var pages = new List<string> { $"* BẠN THẮNG!\n* Nhận được {expGained} EXP và {goldGained} Vàng." };
-        if (levels > 0) pages.Add("* LV của bạn tăng lên!");
+        if (levels > 0)
+        {
+            pages.Add("* LV của bạn tăng lên!");
+            AudioManager.Play(Sfx.LevelUp);
+        }
         yield return ui.ShowPages(pages);
 
         if (BattleContext.ReturnScene != null) SceneLoader.Instance.ReturnFromBattle();
@@ -506,6 +521,7 @@ public class BattleManager : MonoBehaviour
     private IEnumerator GameOver()
     {
         Current = State.GameOver;
+        AudioManager.StopMusic(0f);
         board.gameObject.SetActive(false);
         foreach (var e in enemies) e.gameObject.SetActive(false);
         ui.SetHudVisible(false);
@@ -514,10 +530,12 @@ public class BattleManager : MonoBehaviour
         // Heart breaks (placeholder: blink then vanish).
         soul.Show(soul.Position);
         yield return new WaitForSeconds(1f);
+        AudioManager.Play(Sfx.HeartBreak);
         soul.Hide();
         yield return new WaitForSeconds(0.5f);
 
         ui.ShowBigText("GAME OVER", Color.white);
+        AudioManager.PlayMusic(Music.GameOver);
         yield return new WaitForSeconds(1f);
         yield return ui.ShowPages("* Đừng bỏ cuộc...\n* Hãy giữ vững quyết tâm!");
 

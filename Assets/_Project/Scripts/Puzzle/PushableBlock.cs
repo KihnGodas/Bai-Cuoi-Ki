@@ -92,6 +92,7 @@ public class PushableBlock : MonoBehaviour
         var target = (Vector2)transform.position + dir;
         if (IsBlocked(target)) return false;
         moving = StartCoroutine(MoveRoutine(target));
+        AudioManager.Play(Sfx.Push);
         return true;
     }
 
@@ -133,7 +134,8 @@ public class PushableBlock : MonoBehaviour
         var pit = Pit.At(target + box.offset);
         if (pit != null)
         {
-            // SFX hook (Phase 6). The block becomes part of the bridge.
+            // The block becomes part of the bridge.
+            AudioManager.Play(Sfx.Thud);
             pit.Fill();
             GameState.SetFlag(flagId);
             gameObject.SetActive(false);

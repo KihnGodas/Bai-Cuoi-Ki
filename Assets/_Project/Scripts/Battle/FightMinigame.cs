@@ -52,6 +52,7 @@ public class FightMinigame : MonoBehaviour
             {
                 float d = Mathf.Abs(x) / halfW;
                 multiplier = d <= PerfectZone ? 2.2f : 2f * (1f - d);
+                AudioManager.Play(Sfx.Slash);
                 break;
             }
             x += barSpeed * Time.deltaTime;

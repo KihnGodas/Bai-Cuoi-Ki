@@ -204,6 +204,7 @@ public static class Phase2Setup
         Enemy("ENM_Knight", e =>
         {
             e.displayName = "Hiệp Sĩ Mù";
+            e.battleMusic = Music.MiniBoss;
             e.placeholderColor = new Color(0.75f, 0.78f, 0.85f);
             e.checkText = "* Đội trưởng đội tuần tra, đã mù từ lâu.\n* Ông ấy chỉ nghe được tiếng động.";
             e.encounterText = "* Hiệp Sĩ Mù chặn giữa cây cầu!";
@@ -261,6 +262,7 @@ public static class Phase2Setup
         Enemy("ENM_Guardian", e =>
         {
             e.displayName = "Kẻ Canh Giữ";
+            e.battleMusic = Music.Boss;
             e.placeholderColor = new Color(0.85f, 0.45f, 0.25f);
             e.checkText = "* Kẻ Canh Giữ Đống Tro Tàn.\n* Ông ấy đã bảo vệ cánh cổng này qua bao thế hệ.";
             e.encounterText = "* Kẻ Canh Giữ Đống Tro Tàn chặn trước cánh cổng!";

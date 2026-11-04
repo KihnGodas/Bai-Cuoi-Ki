@@ -166,7 +166,12 @@ public class BattleUI : MonoBehaviour
         while (mainText.maxVisibleCharacters < total)
         {
             shown += charactersPerSecond * Time.deltaTime;
-            mainText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
+            int next = Mathf.Min(total, Mathf.FloorToInt(shown));
+            if (next > mainText.maxVisibleCharacters && !char.IsWhiteSpace(mainText.textInfo.characterInfo[next - 1].character))
+            {
+                AudioManager.Play(Sfx.Blip);
+            }
+            mainText.maxVisibleCharacters = next;
             yield return null;
         }
         typing = null;

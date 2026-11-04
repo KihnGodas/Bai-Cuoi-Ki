@@ -77,3 +77,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e7edb4a7bea540a4599aab91c3d5ffe0, type: 2}
   - {fileID: 11400000, guid: 68abdc494fdc3ca4a993d143e59f3814, type: 2}
   attackLoopStart: 3
+  battleMusic: 5

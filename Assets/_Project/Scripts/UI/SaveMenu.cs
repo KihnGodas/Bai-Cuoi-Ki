@@ -82,12 +82,14 @@ public class SaveMenu : MonoBehaviour
         if (confirm && index == 0)
         {
             saved = SaveSystem.Save(scene, spawnId, locationName);
-            if (!saved)
+            if (saved) AudioManager.Play(Sfx.Save);
+            else
             {
                 options[0].text = "Lỗi khi lưu!";
                 return;
             }
         }
+        if (index != before) AudioManager.Play(Sfx.MenuMove);
         if (saved || index != before) Render(); // only when something changed
 
     }

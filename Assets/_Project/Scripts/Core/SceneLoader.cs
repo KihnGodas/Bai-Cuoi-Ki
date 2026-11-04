@@ -102,7 +102,9 @@ public class SceneLoader : MonoBehaviour
         IsBusy = true;
         GameInput.Lock(this);
 
-        // Classic encounter blink (SFX hook goes here in Phase 6).
+        // Classic encounter blink: the music cuts out.
+        AudioManager.StopMusic(0f);
+        AudioManager.Play(Sfx.Encounter);
         for (int i = 0; i < 3; i++)
         {
             yield return ScreenFader.Instance.FadeOut(0f);

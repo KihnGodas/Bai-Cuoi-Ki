@@ -48,7 +48,7 @@ Assets/_Project/
 ├── Scenes/          Boot, MainMenu, Ruins_L01 … Ruins_L10, Battle
 ├── Prefabs/
 ├── Art/             Sprites, Tilesets, Animations
-└── Audio/           Music, SFX
+└── Resources/Audio/ Music, SFX (load theo tên file, xem Phase 6)
 ```
 
 ### Hệ thống chính
@@ -237,7 +237,8 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
 - [x] Tileset Ruins + Rule Tile (tạm dùng asset tham khảo, xem [mục 8](#8-dựng-map-bằng-tilemap) và [Credits](#9-credits--license))
 - [ ] Thay tileset tham khảo bằng art tự vẽ nếu muốn phát hành công khai
 - [ ] Sprite nhân vật + animation 4 hướng; sprite 6 kẻ địch (Hình Nộm, Wispy, Golem, Dơi Đá, Hiệp Sĩ Mù, Boss)
-- [ ] Nhạc: Ruins, battle thường, mini-boss, boss; SFX: bước chân, chữ chạy, trúng đạn, chọn menu, level-up, save
+- [x] **6.1 Hệ thống âm thanh** (chờ playtest): `AudioManager` trên `[Systems]` — nhạc lặp, chuyển mượt khi đổi scene, nhạc Ruins chơi tiếp đúng chỗ sau battle; SFX gắn vào chữ chạy, menu, chạm trán, đánh / trúng đạn / tan biến / tha, hồi máu, level-up, lưu, nhặt đồ, đẩy đá, sàn nứt / sập, thắp đèn, cửa, công tắc, phù điêu, vỡ tim. Âm lượng lưu trong `PlayerPrefs` (chỉnh ở Settings – 6.2). Không có tiếng bước chân (cố ý, giống Undertale)
+- [ ] Nhạc / SFX thật thay cho âm thanh tạm (menu 27). Cách thay: đặt file cùng tên vào `Resources/Audio/Music` hoặc `Resources/Audio/SFX` (wav / ogg / mp3), **xoá file `.wav` tạm cùng tên**. Nhạc nên lặp liền mạch. Nhạc battle chọn theo `EnemyData.battleMusic` (Hiệp Sĩ Mù = MiniBoss, Kẻ Canh Giữ = Boss)
 - [ ] Main Menu (New Game / Continue / Quit), Pause, Game Over, Settings (âm lượng, fullscreen)
 - [ ] Hiệu ứng: rung màn hình, flash khi trúng đạn, particle lửa trại, chuyển cảnh
 
@@ -356,6 +357,7 @@ Trong demo Ruins, tổng EXP tối đa ≈ 5 + 10 + 22 + 35 + 80 = **152** → n
 13. **Build Puzzle Prefabs + Relic Items**: tạo prefab giải đố trong `Prefabs/Puzzle` và 3 mảnh phù điêu (`ITM_RelicSun/Moon/Star`), cập nhật `ItemDatabase`
 14. **Build Puzzle Test Scene**: dựng lại toàn bộ `Scenes/Puzzle_Test.unity` (copy camera / Global Light / Player từ `Ruins_L01`) và thêm vào Build Settings. Scene này dựng tự động, không nên sửa tay
 26. **Build Dialogue Font (KVN-97)**: tạo `Resources/Fonts/DialogueFont` (TMP Font Asset, atlas tĩnh gồm ASCII + toàn bộ chữ tiếng Việt, dự phòng LiberationSans) — hộp thoại, battle và menu tự dùng font này. Chạy lại nếu thay file `.ttf`
+27. **Generate Placeholder Audio**: tạo âm thanh 8-bit tạm (`.wav`) cho mọi `Sfx` / `Music` trong `Resources/Audio`. Chỉ tạo file còn thiếu — file đã có (kể cả nhạc thật) không bị ghi đè; xoá file nào để tạo lại file đó
 15 → 24. **Build Ruins_L01 … L10** (Phase 5): dựng lại scene của level đó từ đầu (xem Phase 5). 25. **Build Demo_End Scene**: màn hình "Hết demo". Chạy lại **menu 8** trước để có dữ liệu Golem Nhỏ / Dơi Đá / Hiệp Sĩ Mù / Kẻ Canh Giữ. **Build All Ruins Levels** chạy tất cả theo thứ tự (L01 trước vì là scene mẫu). Từ Phase 5, menu 4 / 7 / 10 / 12 (layout cũ + đồ test trong `Ruins_L01`) **không dùng nữa** — chạy lại chúng sẽ thêm lại đồ test vào L01
 - **Delete Save File**: xoá file save (`%USERPROFILE%/AppData/LocalLow/<company>/<product>/save0.json`) để chơi lại từ đầu
 

@@ -77,6 +77,7 @@ public class CrackedFloor : MonoBehaviour
         {
             case State.Intact:
                 state = State.Cracked;
+                AudioManager.Play(Sfx.Crack);
                 Show();
                 break;
             default:
@@ -89,7 +90,8 @@ public class CrackedFloor : MonoBehaviour
 
     private IEnumerator FallRoutine(PlayerController who)
     {
-        // Freeze for a beat over the hole, then drop (SFX / fall animation: Phase 6).
+        // Freeze for a beat over the hole, then drop.
+        AudioManager.Play(Sfx.Collapse);
         GameInput.Lock(this);
         who.PlaceAt((Vector2)box.bounds.center - new Vector2(0f, 0.2f), who.Facing);
         yield return new WaitForSeconds(0.3f);

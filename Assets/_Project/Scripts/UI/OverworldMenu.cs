@@ -97,7 +97,11 @@ public class OverworldMenu : MonoBehaviour
                 if (back || confirm) mode = Mode.Main;
                 break;
         }
-        if ((mode, mainIndex, itemIndex, actionIndex) != before) Render();
+        var after = (mode, mainIndex, itemIndex, actionIndex);
+        if (after == before) return;
+        // Deeper in the menu = select, anything else (cursor, back) = move.
+        AudioManager.Play(after.mode > before.mode ? Sfx.MenuSelect : Sfx.MenuMove);
+        Render();
     }
 
     private static bool CanOpen() =>
@@ -105,6 +109,7 @@ public class OverworldMenu : MonoBehaviour
 
     private void Open()
     {
+        AudioManager.Play(Sfx.MenuMove);
         GameInput.Lock(this);
         mode = Mode.Main;
         mainIndex = 0;
@@ -128,6 +133,7 @@ public class OverworldMenu : MonoBehaviour
             case 1: pages = Bag.Info(itemIndex); break;
             default: pages = Bag.Drop(itemIndex); break;
         }
+        AudioManager.Play(Sfx.MenuSelect);
         Close();
         DialogueRunner.Instance.Play(pages);
     }

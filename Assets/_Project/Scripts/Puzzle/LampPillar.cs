@@ -42,6 +42,7 @@ public class LampPillar : SignalSource, IInteractable
         if (IsOn)
         {
             PlayerTorch.Relight();
+            AudioManager.Play(Sfx.Ignite);
             DialogueRunner.Instance.Play(new[] { "* (Bạn thắp lại ngọn đuốc từ ngọn lửa của trụ đèn.)" });
             return;
         }
@@ -52,6 +53,7 @@ public class LampPillar : SignalSource, IInteractable
         }
 
         GameState.SetFlag(flagId);
+        AudioManager.Play(Sfx.Ignite);
         SetOn(true);
         Refresh();
         DialogueRunner.Instance.Play(new[] { "* (Bạn thắp sáng trụ đèn.)" });

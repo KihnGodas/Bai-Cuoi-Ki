@@ -77,6 +77,7 @@ public class RelicPedestal : SignalSource
             pages.Add($"* Bạn lấy lại {current.displayName}.");
         }
         if (next != null) pages.Add($"* Bạn đặt {next.displayName} vào hốc đá.");
+        AudioManager.Play(Sfx.Relic);
         Store(index, next);
 
         if (slots.All(s => s.Piece != null))
@@ -85,6 +86,7 @@ public class RelicPedestal : SignalSource
             {
                 GameState.SetFlag(SolvedFlag);
                 SetOn(true);
+                AudioManager.Play(Sfx.Solved);
                 pages.Add("* (Các mảnh phù điêu khớp vào nhau và phát sáng...)");
             }
             else

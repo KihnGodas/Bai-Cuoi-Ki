@@ -48,8 +48,8 @@ public class Door : MonoBehaviour, ISignalReceiver, IInteractable
 
     private void Start()
     {
+        Apply(GameState.HasFlag(flagId) || InputsSatisfied()); // silent: restoring the saved state
         started = true;
-        Apply(GameState.HasFlag(flagId) || InputsSatisfied());
     }
 
     public void Register(SignalSource source) => inputs.Add(source);
@@ -84,6 +84,7 @@ public class Door : MonoBehaviour, ISignalReceiver, IInteractable
 
     private void Apply(bool open)
     {
+        if (open && !IsOpen && started) AudioManager.Play(Sfx.Door);
         IsOpen = open;
         if (open && Latched) GameState.SetFlag(flagId);
 

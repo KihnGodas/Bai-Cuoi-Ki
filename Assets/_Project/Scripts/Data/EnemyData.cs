@@ -37,6 +37,8 @@ public class EnemyData : ScriptableObject
     [TextArea(1, 3)] public List<string> flavorTexts = new List<string>();
     [Tooltip("Status text once the enemy can be spared.")]
     [TextArea(1, 3)] public string spareableText = "* Kẻ địch không còn muốn đánh nữa.";
+    [Tooltip("Battle music. With 2 enemies the bigger one wins (Boss > MiniBoss > Battle).")]
+    public Music battleMusic = Music.Battle;
 
     [Header("Stats")]
     public int maxHP = 20;
