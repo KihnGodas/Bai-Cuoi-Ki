@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -33,6 +34,7 @@ public class SoulController : MonoBehaviour
     public void Show(Vector2 positionPx)
     {
         SetPosition(positionPx);
+        sr.sprite = BattleSprites.Heart;
         sr.enabled = true;
         sr.color = Color.red;
     }
@@ -48,6 +50,46 @@ public class SoulController : MonoBehaviour
     {
         Position = px;
         transform.localPosition = BattleSprites.Px(Mathf.Round(px.x), Mathf.Round(px.y));
+    }
+
+    /// <summary>Game Over, step 1: the heart cracks in place.</summary>
+    public void Crack()
+    {
+        Controllable = false;
+        invincibleUntil = 0f;
+        sr.sprite = BattleSprites.BrokenHeart;
+        sr.color = Color.red;
+    }
+
+    /// <summary>Game Over, step 2: the heart bursts into shards that fall off screen.</summary>
+    public IEnumerator Shatter(float duration = 1.4f)
+    {
+        Hide();
+        const int count = 6;
+        const float gravity = 160f; // px / s²
+        var shards = new Transform[count];
+        var velocity = new Vector2[count];
+        var position = new Vector2[count];
+        for (int i = 0; i < count; i++)
+        {
+            var shard = BattleSprites.CreateRenderer("Shard", transform.parent, BattleSprites.Square, Color.red, 30);
+            shard.transform.localScale = Vector3.one * (3f / BattleSprites.PPU);
+            shards[i] = shard.transform;
+            position[i] = Position + new Vector2((i % 3 - 1) * 3f, (i / 3) * 3f - 1f);
+            velocity[i] = new Vector2(Random.Range(-45f, 45f), Random.Range(30f, 80f));
+        }
+
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                velocity[i].y -= gravity * Time.deltaTime;
+                position[i] += velocity[i] * Time.deltaTime;
+                shards[i].localPosition = BattleSprites.Px(Mathf.Round(position[i].x), Mathf.Round(position[i].y));
+            }
+            yield return null;
+        }
+        foreach (var s in shards) Destroy(s.gameObject);
     }
 
     /// <summary>Starts the invincibility window. Returns false if already invincible.</summary>

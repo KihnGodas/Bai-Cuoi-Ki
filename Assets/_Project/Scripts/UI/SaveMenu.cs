@@ -18,12 +18,10 @@ public class SaveMenu : MonoBehaviour
 
     private RectTransform root;
     private TextMeshProUGUI header, location;
-    private TextMeshProUGUI[] options;
-    private RectTransform heart;
+    private MenuList options;
 
     private string scene, spawnId, locationName;
     private Action onClosed;
-    private int index;
     private bool saved;
     private int openedFrame;
 
@@ -48,7 +46,7 @@ public class SaveMenu : MonoBehaviour
         scene = sceneName;
         spawnId = respawnSpawnId;
         onClosed = closed;
-        index = 0;
+        options.Index = 0;
         saved = false;
         IsOpen = true;
         openedFrame = Time.frameCount;
@@ -70,27 +68,24 @@ public class SaveMenu : MonoBehaviour
             return;
         }
 
-        var nav = GameInput.NavigatePressed;
-        int before = index;
-        if (nav.x != 0) index = Mathf.Clamp(index + nav.x, 0, OptionX.Length - 1);
+        bool moved = options.Navigate();
 
-        if (back || (confirm && index == 1))
+        if (back || (confirm && options.Index == 1))
         {
             Close();
             return;
         }
-        if (confirm && index == 0)
+        if (confirm && options.Index == 0)
         {
             saved = SaveSystem.Save(scene, spawnId, locationName);
             if (saved) AudioManager.Play(Sfx.Save);
             else
             {
-                options[0].text = "Lỗi khi lưu!";
+                options.SetText(0, "Lỗi khi lưu!");
                 return;
             }
         }
-        if (index != before) AudioManager.Play(Sfx.MenuMove);
-        if (saved || index != before) Render(); // only when something changed
+        if (saved || moved) Render(); // only when something changed
 
     }
 
@@ -113,11 +108,10 @@ public class SaveMenu : MonoBehaviour
         location.text = locationName;
         location.color = color;
 
-        options[0].text = saved ? "Đã lưu." : "Lưu";
-        options[0].color = color;
-        options[1].gameObject.SetActive(!saved);
-        heart.gameObject.SetActive(!saved);
-        UIFactory.MoveTo(heart, new Vector2(OptionX[index] - 13f, OptionY + 3f));
+        options.SetText(0, saved ? "Đã lưu." : "Lưu");
+        options.Count = saved ? 1 : OptionX.Length;
+        options.Render(!saved);
+        options.Labels[0].color = color;
     }
 
     private void Build()
@@ -129,12 +123,8 @@ public class SaveMenu : MonoBehaviour
         header = UIFactory.CreateText("Header", box, new Vector2(12f, 8f), new Vector2(210f, 14f), UIFactory.SmallText, Color.white);
         location = UIFactory.CreateText("Location", box, new Vector2(12f, 28f), new Vector2(210f, 14f), UIFactory.SmallText, Color.white);
         UIFactory.FitOneLine(location); // long place names ("Tàn tích - Đại Sảnh Ba Phong Ấn")
-        options = new TextMeshProUGUI[OptionX.Length];
-        for (int i = 0; i < OptionX.Length; i++)
-        {
-            options[i] = UIFactory.CreateText($"Option{i}", box, new Vector2(OptionX[i], OptionY), new Vector2(90f, 14f), UIFactory.SmallText, Color.white);
-        }
-        options[1].text = "Quay lại";
-        heart = UIFactory.CreateHeart(box);
+        var positions = new Vector2[OptionX.Length];
+        for (int i = 0; i < OptionX.Length; i++) positions[i] = new Vector2(OptionX[i], OptionY);
+        options = new MenuList(box, positions, 90f, OptionX.Length, new[] { "Lưu", "Quay lại" });
     }
 }

@@ -15,6 +15,7 @@ public static class GameInput
     private static InputAction interact;
     private static InputAction cancel;
     private static InputAction menu;
+    private static InputAction pause;
 
     private static readonly HashSet<object> locks = new HashSet<object>();
     private static int lastUnlockFrame = -1;
@@ -31,6 +32,8 @@ public static class GameInput
     public static bool InteractPressed => Ensure() && interact.WasPressedThisFrame();
     public static bool CancelPressed => Ensure() && cancel.WasPressedThisFrame();
     public static bool MenuPressed => Ensure() && menu.WasPressedThisFrame();
+    /// <summary>Esc / gamepad Select: opens and closes the pause menu.</summary>
+    public static bool PausePressed => Ensure() && pause != null && pause.WasPressedThisFrame();
 
     /// <summary>Menu navigation: one step per key press (-1, 0, +1 on one axis).</summary>
     public static Vector2Int NavigatePressed
@@ -58,7 +61,7 @@ public static class GameInput
     private static void ResetStatics()
     {
         // Needed when "Enter Play Mode Options" skips the domain reload.
-        move = interact = cancel = menu = null;
+        move = interact = cancel = menu = pause = null;
         locks.Clear();
         lastUnlockFrame = -1;
     }
@@ -78,6 +81,7 @@ public static class GameInput
         interact = map.FindAction("Interact", true);
         cancel = map.FindAction("Cancel", true);
         menu = map.FindAction("Menu", true);
+        pause = map.FindAction("Pause", false);
         map.Enable();
         return true;
     }

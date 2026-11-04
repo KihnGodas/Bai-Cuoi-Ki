@@ -13,8 +13,6 @@ using UnityEngine.UI;
 public class BattleUI : MonoBehaviour
 {
     public static readonly string[] ButtonLabels = { "FIGHT", "ACT", "ITEM", "MERCY" };
-    public static readonly Color Yellow = new Color(1f, 1f, 0.25f);
-    private static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
 
     private const int MaxOptions = 8;
     private const float ButtonY = -102f;
@@ -24,7 +22,6 @@ public class BattleUI : MonoBehaviour
 
     [SerializeField] private float charactersPerSecond = 30f;
 
-    private TMP_FontAsset font;
     private RectTransform canvasRect;
     private RectTransform hud;
     private Rect textArea;
@@ -45,7 +42,6 @@ public class BattleUI : MonoBehaviour
     public void Build(Rect boardTextArea)
     {
         textArea = boardTextArea;
-        font = Resources.Load<TMP_FontAsset>(DialogueBox.FontResourcePath);
 
         var canvasGo = new GameObject("BattleCanvas", typeof(RectTransform), typeof(Canvas));
         canvasGo.transform.SetParent(transform, false);
@@ -59,7 +55,7 @@ public class BattleUI : MonoBehaviour
         canvasRect.localPosition = Vector3.zero;
 
         var pad = new Vector2(10f, 6f);
-        mainText = CreateText("MainText", textArea.center, textArea.size - pad * 2f, 12, Color.white, TextAlignmentOptions.TopLeft);
+        mainText = CreateText("MainText", textArea.center, textArea.size - pad * 2f, UIFactory.BodyText, Color.white, TextAlignmentOptions.TopLeft);
 
         for (int i = 0; i < MaxOptions; i++)
         {
@@ -77,29 +73,30 @@ public class BattleUI : MonoBehaviour
         // Status line: NAME  LV n   HP [bar] hp / max
         statusName = CreateText("StatusName", new Vector2(-95f, StatusY), new Vector2(120f, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
         UIFactory.FitOneLine(statusName);
-        CreateText("HpLabel", new Vector2(-12f, StatusY), new Vector2(20f, 12f), 8, Color.white, TextAlignmentOptions.Left, hud).text = "HP";
+        CreateText("HpLabel", new Vector2(-12f, StatusY), new Vector2(20f, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud).text = "HP";
         hpBack = CreateImage("HpBack", new Vector2(0f, StatusY), new Vector2(24f, 10f), new Color(0.8f, 0f, 0f), hud);
-        hpFill = CreateImage("HpFill", new Vector2(0f, StatusY), new Vector2(24f, 10f), Yellow, hud);
+        hpFill = CreateImage("HpFill", new Vector2(0f, StatusY), new Vector2(24f, 10f), UIFactory.Yellow, hud);
         statusHp = CreateText("StatusHp", new Vector2(60f, StatusY), new Vector2(HpTextWidth, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
         UIFactory.FitOneLine(statusHp);
 
         for (int i = 0; i < ButtonLabels.Length; i++)
         {
             var center = new Vector2(ButtonX(i), ButtonY);
-            var border = CreateImage($"Button{i}", center, new Vector2(66f, 20f), Orange, hud);
+            var border = CreateImage($"Button{i}", center, new Vector2(66f, 20f), UIFactory.Orange, hud);
             CreateImage($"Button{i}Fill", center, new Vector2(62f, 16f), Color.black, hud);
-            var label = CreateText($"Button{i}Label", center + new Vector2(6f, 0f), new Vector2(50f, 16f), 10, Orange, TextAlignmentOptions.Center, hud);
+            // Label right of the heart cursor (ButtonCursorPx), so the heart never covers it.
+            var label = CreateText($"Button{i}Label", center + new Vector2(6f, 0f), new Vector2(46f, 16f), UIFactory.SmallText, UIFactory.Orange, TextAlignmentOptions.Center, hud);
             label.text = ButtonLabels[i];
             buttons.Add((border, label));
         }
 
         bubble = CreateImage("Bubble", Vector2.zero, new Vector2(110f, 40f), Color.white).gameObject;
-        bubbleText = CreateText("BubbleText", Vector2.zero, new Vector2(102f, 34f), 9, Color.black, TextAlignmentOptions.TopLeft);
+        bubbleText = CreateText("BubbleText", Vector2.zero, new Vector2(102f, 34f), UIFactory.SmallText, Color.black, TextAlignmentOptions.TopLeft);
         bubbleText.transform.SetParent(bubble.transform, false);
         ((RectTransform)bubbleText.transform).anchoredPosition = Vector2.zero;
         bubble.SetActive(false);
 
-        bigText = CreateText("BigText", new Vector2(0f, 40f), new Vector2(300f, 60f), 32, Color.white, TextAlignmentOptions.Center);
+        bigText = CreateText("BigText", new Vector2(0f, 40f), new Vector2(300f, 60f), UIFactory.HugeText, Color.white, TextAlignmentOptions.Center);
         bigText.gameObject.SetActive(false);
 
         SelectButton(-1);
@@ -231,7 +228,7 @@ public class BattleUI : MonoBehaviour
     {
         for (int i = 0; i < buttons.Count; i++)
         {
-            var c = i == index ? Yellow : Orange;
+            var c = i == index ? UIFactory.Yellow : UIFactory.Orange;
             buttons[i].border.color = c;
             buttons[i].label.color = c;
         }
@@ -250,7 +247,7 @@ public class BattleUI : MonoBehaviour
 
     public IEnumerator DamagePopup(Vector2 px, string text, Color color)
     {
-        var t = CreateText("Damage", px, new Vector2(80f, 20f), 16, color, TextAlignmentOptions.Center);
+        var t = CreateText("Damage", px, new Vector2(80f, 20f), UIFactory.TitleText, color, TextAlignmentOptions.Center);
         t.text = text;
         var rt = (RectTransform)t.transform;
         for (float time = 0f; time < 0.9f; time += Time.deltaTime)
@@ -278,6 +275,17 @@ public class BattleUI : MonoBehaviour
         bigText.color = color;
     }
 
+    public IEnumerator FadeInBigText(string text, Color color, float duration)
+    {
+        ShowBigText(text, new Color(color.r, color.g, color.b, 0f));
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            bigText.color = new Color(color.r, color.g, color.b, color.a * t / duration);
+            yield return null;
+        }
+        bigText.color = color;
+    }
+
     // ------------------------------------------------------------------ Builders
 
     private TextMeshProUGUI CreateText(string name, Vector2 centerPx, Vector2 sizePx, float size, Color color, TextAlignmentOptions align, RectTransform parent = null)
@@ -287,15 +295,7 @@ public class BattleUI : MonoBehaviour
         var rt = (RectTransform)go.transform;
         rt.sizeDelta = sizePx;
         rt.anchoredPosition = centerPx;
-        var t = go.GetComponent<TextMeshProUGUI>();
-        if (font != null) t.font = font;
-        t.fontSize = size;
-        t.color = color;
-        t.alignment = align;
-        t.textWrappingMode = TextWrappingModes.Normal;
-        t.overflowMode = TextOverflowModes.Overflow;
-        t.raycastTarget = false;
-        return t;
+        return UIFactory.Style(go.GetComponent<TextMeshProUGUI>(), size, color, align);
     }
 
     private Image CreateImage(string name, Vector2 centerPx, Vector2 sizePx, Color color, RectTransform parent = null)

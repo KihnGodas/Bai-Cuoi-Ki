@@ -83,18 +83,10 @@ public class DialogueBox : MonoBehaviour
 
     private void BuildUI()
     {
-        var canvasGo = new GameObject("DialogueCanvas", typeof(Canvas), typeof(CanvasScaler));
-        canvasGo.transform.SetParent(transform, false);
-        var canvas = canvasGo.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 100;
-        var scaler = canvasGo.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(320, 240);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        var canvas = UIFactory.CreateCanvas("DialogueCanvas", transform, 100);
 
-        // White border = outer panel, black fill = inner panel inset by 3 px.
-        panel = CreateImage("Border", canvasGo.transform, Color.white);
+        // White border = outer panel, black fill = inner panel inset by the border width.
+        panel = CreateImage("Border", canvas, Color.white);
         var prt = (RectTransform)panel.transform;
         prt.anchorMin = new Vector2(0f, 0f);
         prt.anchorMax = new Vector2(1f, 0f);
@@ -103,15 +95,14 @@ public class DialogueBox : MonoBehaviour
         prt.offsetMax = new Vector2(-10f, 8f + 72f);
 
         var fill = CreateImage("Fill", panel.transform, Color.black);
-        Stretch((RectTransform)fill.transform, 3f);
+        Stretch((RectTransform)fill.transform, UIFactory.BorderWidth);
 
-        var font = Resources.Load<TMP_FontAsset>(FontResourcePath);
-        if (font == null && Resources.Load<TMP_Settings>("TMP Settings") == null)
+        if (UIFactory.Font == null && Resources.Load<TMP_Settings>("TMP Settings") == null)
         {
             Debug.LogError("[DialogueBox] Chưa có font: chạy Window ▸ TextMeshPro ▸ Import TMP Essential Resources, " +
                            $"hoặc đặt TMP Font Asset tại Resources/{FontResourcePath}.");
         }
-        speakerLabel = CreateText("Speaker", fill.transform, font, new Color(1f, 0.9f, 0.3f));
+        speakerLabel = CreateText("Speaker", fill.transform, new Color(1f, 0.9f, 0.3f));
         var srt = (RectTransform)speakerLabel.transform;
         srt.anchorMin = new Vector2(0f, 1f);
         srt.anchorMax = new Vector2(1f, 1f);
@@ -119,7 +110,7 @@ public class DialogueBox : MonoBehaviour
         srt.offsetMin = new Vector2(8f, -16f);
         srt.offsetMax = new Vector2(-8f, -4f);
 
-        body = CreateText("Body", fill.transform, font, Color.white);
+        body = CreateText("Body", fill.transform, Color.white);
         var brt = (RectTransform)body.transform;
         Stretch(brt, 0f);
         brt.offsetMin = new Vector2(8f, 6f);
@@ -130,22 +121,18 @@ public class DialogueBox : MonoBehaviour
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
-        go.GetComponent<Image>().color = color;
+        var img = go.GetComponent<Image>();
+        img.color = color;
+        img.raycastTarget = false;
         return go;
     }
 
-    private static TextMeshProUGUI CreateText(string name, Transform parent, TMP_FontAsset font, Color color)
+    private static TextMeshProUGUI CreateText(string name, Transform parent, Color color)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
         go.transform.SetParent(parent, false);
-        var t = go.GetComponent<TextMeshProUGUI>();
-        if (font != null) t.font = font;
-        t.fontSize = 12;
-        t.color = color;
-        t.alignment = TextAlignmentOptions.TopLeft;
-        t.textWrappingMode = TextWrappingModes.Normal;
+        var t = UIFactory.Style(go.GetComponent<TextMeshProUGUI>(), UIFactory.BodyText, color);
         t.overflowMode = TextOverflowModes.Truncate;
-        t.raycastTarget = false;
         return t;
     }
 

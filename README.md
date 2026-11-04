@@ -75,6 +75,7 @@ Assets/_Project/
 | Z | Tương tác / xác nhận | Xác nhận / canh nhịp tấn công |
 | X | Huỷ | Huỷ |
 | C | Mở menu (túi đồ, trạng thái) | — |
+| Esc | Tạm dừng (Tiếp tục / Cài đặt / Về menu chính) | Tạm dừng |
 
 ---
 
@@ -239,7 +240,12 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
 - [ ] Sprite nhân vật + animation 4 hướng; sprite 6 kẻ địch (Hình Nộm, Wispy, Golem, Dơi Đá, Hiệp Sĩ Mù, Boss)
 - [x] **6.1 Hệ thống âm thanh** (chờ playtest): `AudioManager` trên `[Systems]` — nhạc lặp, chuyển mượt khi đổi scene, nhạc Ruins chơi tiếp đúng chỗ sau battle; SFX gắn vào chữ chạy, menu, chạm trán, đánh / trúng đạn / tan biến / tha, hồi máu, level-up, lưu, nhặt đồ, đẩy đá, sàn nứt / sập, thắp đèn, cửa, công tắc, phù điêu, vỡ tim. Âm lượng lưu trong `PlayerPrefs` (chỉnh ở Settings – 6.2). Không có tiếng bước chân (cố ý, giống Undertale)
 - [ ] Nhạc / SFX thật thay cho âm thanh tạm (menu 27). Cách thay: đặt file cùng tên vào `Resources/Audio/Music` hoặc `Resources/Audio/SFX` (wav / ogg / mp3), **xoá file `.wav` tạm cùng tên**. Nhạc nên lặp liền mạch. Nhạc battle chọn theo `EnemyData.battleMusic` (Hiệp Sĩ Mù = MiniBoss, Kẻ Canh Giữ = Boss)
-- [ ] Main Menu (New Game / Continue / Quit), Pause, Game Over, Settings (âm lượng, fullscreen)
+- [x] **6.2 UI nền tảng** (chờ playtest): theme chung trong `UIFactory` (màu, cỡ chữ 9 / 12 / 18 / 36, thanh bar, nền mờ); `MenuList` (danh sách + con trỏ trái tim, dùng cho mọi menu) và `ConfirmBox` (hỏi Có / Không). `DialogueBox`, `BattleUI`, menu C, menu lưu dùng chung các helper này
+- [x] **6.3 Màn hình** (chờ playtest):
+  - `Boot` → `MainMenu`: Tiếp tục (hiện tên, LV, giờ chơi, địa điểm của file save; xám nếu chưa có) / Trò chơi mới (có save thì hỏi trước rồi **xoá save**) / Cài đặt / Thoát
+  - **Pause** (Esc): ở overworld khi đang tự do đi lại, và trong battle; dừng thời gian (`timeScale = 0`) và khoá phím battle
+  - **Settings** (từ Main Menu hoặc Pause): âm lượng nhạc / hiệu ứng (bước 10%), toàn màn hình, VSync (lưu `PlayerPrefs`)
+  - **Game Over**: trái tim nứt → vỡ thành mảnh → chữ GAME OVER hiện dần → chọn *Tiếp tục* (về đống lửa gần nhất) hoặc *Về menu chính*
 - [ ] Hiệu ứng: rung màn hình, flash khi trúng đạn, particle lửa trại, chuyển cảnh
 
 **Done khi:** không còn sprite placeholder nào trong 10 level.

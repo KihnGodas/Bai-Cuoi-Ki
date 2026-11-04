@@ -193,7 +193,7 @@ public class BattleManager : MonoBehaviour
                 {
                     Current = State.Mercy;
                     int choice = -1;
-                    var color = Active.Any(e => e.CanSpare) ? BattleUI.Yellow : Color.white;
+                    var color = Active.Any(e => e.CanSpare) ? UIFactory.Yellow : Color.white;
                     yield return Choose(new[] { "Tha" }, new[] { color }, c => choice = c);
                     if (choice < 0) break;
                     yield return DoSpare();
@@ -279,7 +279,7 @@ public class BattleManager : MonoBehaviour
         int choice = -1;
         yield return Choose(
             targets.Select(e => e.Data.displayName).ToList(),
-            targets.Select(e => e.CanSpare ? BattleUI.Yellow : Color.white).ToList(),
+            targets.Select(e => e.CanSpare ? UIFactory.Yellow : Color.white).ToList(),
             c => choice = c);
         result(choice >= 0 ? targets[choice] : null);
     }
@@ -527,20 +527,34 @@ public class BattleManager : MonoBehaviour
         ui.SetHudVisible(false);
         ui.ClearText();
 
-        // Heart breaks (placeholder: blink then vanish).
+        // The heart, alone on screen, cracks, then bursts.
         soul.Show(soul.Position);
+        yield return new WaitForSeconds(0.8f);
+        soul.Crack();
+        AudioManager.Play(Sfx.HeartBreak);
         yield return new WaitForSeconds(1f);
         AudioManager.Play(Sfx.HeartBreak);
-        soul.Hide();
-        yield return new WaitForSeconds(0.5f);
+        yield return soul.Shatter();
+        yield return new WaitForSeconds(0.4f);
 
-        ui.ShowBigText("GAME OVER", Color.white);
         AudioManager.PlayMusic(Music.GameOver);
-        yield return new WaitForSeconds(1f);
+        yield return ui.FadeInBigText("GAME OVER", Color.white, 1.5f);
+        yield return new WaitForSeconds(0.5f);
         yield return ui.ShowPages("* Đừng bỏ cuộc...\n* Hãy giữ vững quyết tâm!");
+
+        // X does not skip the choice: the player has to pick one.
+        int choice = -1;
+        while (choice < 0) yield return Choose(new[] { "Tiếp tục", "Về menu chính" }, null, c => choice = c);
+        soul.Hide();
 
         string returnScene = BattleContext.ReturnScene;
         BattleContext.End();
+
+        if (choice == 1)
+        {
+            SceneLoader.Instance.LoadScene(MainMenuScreen.SceneName);
+            yield break;
+        }
 
         // Back to the last campfire save: everything since then is lost.
         if (SaveSystem.TryLoad(out var save))

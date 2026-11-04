@@ -25,6 +25,14 @@ public static class BattleInput
         }
     }
 
+    /// <summary>Paused: the battle map is disabled so menus / the soul ignore every key.</summary>
+    public static void SetPaused(bool paused)
+    {
+        if (!Ensure()) return;
+        if (paused) move.actionMap.Disable();
+        else move.actionMap.Enable();
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => move = confirm = cancel = null;
 

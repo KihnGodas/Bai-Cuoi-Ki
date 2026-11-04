@@ -9,11 +9,26 @@ using UnityEngine.UI;
 /// </summary>
 public static class UIFactory
 {
+    // ---------------------------------------------------------------- Theme
+
     public static readonly Color Yellow = new Color(1f, 1f, 0.25f);
+    public static readonly Color Orange = new Color(1f, 0.5f, 0.15f);
     public static readonly Color Gray = new Color(0.5f, 0.5f, 0.5f);
     public const float BorderWidth = 3f;
-    /// <summary>Menu / status text: KVN-97 is drawn on a 9 px em, so 9 = one font pixel per screen pixel.</summary>
+
+    // Text sizes. KVN-97 is drawn on a 9 px em; the canvas scale is 3 / 4.5 / 6 at 720p / 1080p / 1440p,
+    // so multiples of 6 keep every font pixel the same width on all three. Use only these sizes.
+    /// <summary>Dense menus / status lines (≈ 8 px per letter). One font pixel per reference pixel.</summary>
     public const float SmallText = 9f;
+    /// <summary>Dialogue and battle board text.</summary>
+    public const float BodyText = 12f;
+    /// <summary>Damage numbers, screen headings.</summary>
+    public const float TitleText = 18f;
+    /// <summary>GAME OVER, game title.</summary>
+    public const float HugeText = 36f;
+
+    /// <summary>Heart cursor offset from the top-left of the label it points at.</summary>
+    public static readonly Vector2 CursorOffset = new Vector2(-13f, 3f);
 
     private static TMP_FontAsset font;
     private static bool fontLoaded;
@@ -88,7 +103,12 @@ public static class UIFactory
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
         Place(go, parent, topLeft, size);
-        var t = go.GetComponent<TextMeshProUGUI>();
+        return Style(go.GetComponent<TextMeshProUGUI>(), fontSize, color, align);
+    }
+
+    /// <summary>Project font + common settings, for texts built outside this factory (battle, dialogue).</summary>
+    public static TextMeshProUGUI Style(TextMeshProUGUI t, float fontSize, Color color, TextAlignmentOptions align = TextAlignmentOptions.TopLeft)
+    {
         if (Font != null) t.font = Font;
         t.fontSize = fontSize;
         t.color = color;
@@ -97,6 +117,30 @@ public static class UIFactory
         t.overflowMode = TextOverflowModes.Overflow;
         t.raycastTarget = false;
         return t;
+    }
+
+    /// <summary>Full-screen black panel that hides whatever is behind a menu.</summary>
+    public static RectTransform CreateBackdrop(RectTransform parent, float alpha = 1f)
+    {
+        var rt = CreateImage("Backdrop", parent, Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, alpha));
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        return rt;
+    }
+
+    /// <summary>Horizontal bar (gray back, colored fill). Set the fill with <see cref="SetBar"/>.</summary>
+    public static RectTransform CreateBar(string name, RectTransform parent, Vector2 topLeft, Vector2 size, Color fill)
+    {
+        var back = CreateImage(name, parent, topLeft, size, Gray);
+        CreateImage("Fill", back, Vector2.zero, size, fill);
+        return back;
+    }
+
+    public static void SetBar(RectTransform bar, float value)
+    {
+        var fill = (RectTransform)bar.GetChild(0);
+        fill.sizeDelta = new Vector2(Mathf.Round(bar.sizeDelta.x * Mathf.Clamp01(value)), bar.sizeDelta.y);
     }
 
     /// <summary>

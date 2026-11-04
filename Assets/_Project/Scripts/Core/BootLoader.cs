@@ -1,25 +1,12 @@
 using UnityEngine;
 
 /// <summary>
-/// Game entry point. Continues from the save file (the campfire it was made at) if there is one,
-/// otherwise starts a new game in <see cref="nextSceneName"/>.
-/// Phase 6 replaces this with the Main Menu (New Game / Continue / Quit).
+/// Game entry point: [Systems] is already up (see <see cref="Systems"/>), so it only opens the
+/// main menu, which handles New Game / Continue.
 /// </summary>
 public class BootLoader : MonoBehaviour
 {
-    [SerializeField] private string nextSceneName = "Ruins_L01";
-    [Tooltip("Editor testing: always start a new game, ignoring the save file.")]
-    [SerializeField] private bool ignoreSave;
+    [SerializeField] private string menuScene = MainMenuScreen.SceneName;
 
-    private void Start()
-    {
-        if (!ignoreSave && SaveSystem.TryLoad(out var save))
-        {
-            SceneLoader.Instance.LoadScene(save.scene, save.spawnId);
-            return;
-        }
-
-        GameState.NewGame();
-        SceneLoader.Instance.LoadScene(nextSceneName);
-    }
+    private void Start() => SceneLoader.Instance.LoadScene(menuScene);
 }

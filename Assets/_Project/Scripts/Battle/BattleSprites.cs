@@ -9,7 +9,7 @@ public static class BattleSprites
     /// <summary>Screen pixels per world unit (matches the Pixel Perfect Camera, PPU 20).</summary>
     public const float PPU = 20f;
 
-    private static Sprite square, heart, circle;
+    private static Sprite square, heart, brokenHeart, circle;
 
     /// <summary>1×1 world unit square, pivot center. Scale it to the wanted size.</summary>
     public static Sprite Square => square != null ? square : square = Make(new[] { "#" }, 1f);
@@ -27,6 +27,19 @@ public static class BattleSprites
         "....#....",
     }, PPU);
 
+    /// <summary>Soul heart with a crack down the middle (Game Over), 9×8 px, pivot center.</summary>
+    public static Sprite BrokenHeart => brokenHeart != null ? brokenHeart : brokenHeart = Make(new[]
+    {
+        ".##...##.",
+        "####.####",
+        "###.#####",
+        "####.####",
+        ".##.####.",
+        "..##.##..",
+        "...#.#...",
+        "....#....",
+    }, PPU);
+
     /// <summary>8×8 px disc, pivot center (scale = diameter_px / 8).</summary>
     public static Sprite Circle => circle != null ? circle : circle = Make(new[]
     {
@@ -41,7 +54,7 @@ public static class BattleSprites
     }, PPU);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => square = heart = circle = null;
+    private static void ResetStatics() => square = heart = brokenHeart = circle = null;
 
     private static Sprite Make(string[] rows, float ppu)
     {

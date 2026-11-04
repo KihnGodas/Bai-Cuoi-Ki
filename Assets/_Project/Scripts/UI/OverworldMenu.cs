@@ -27,16 +27,11 @@ public class OverworldMenu : MonoBehaviour
 
     private RectTransform root;
     private TextMeshProUGUI summary;
-    private readonly List<TextMeshProUGUI> mainOptions = new List<TextMeshProUGUI>();
-    private RectTransform mainHeart;
     private RectTransform rightBox;
-    private RectTransform rightHeart;
-    private readonly List<TextMeshProUGUI> itemRows = new List<TextMeshProUGUI>();
-    private readonly List<TextMeshProUGUI> actionTexts = new List<TextMeshProUGUI>();
+    private MenuList mainList, itemList, actionList;
     private TextMeshProUGUI statsText;
 
     private Mode mode = Mode.Closed;
-    private int mainIndex, itemIndex, actionIndex;
 
     public bool IsOpen => mode != Mode.Closed;
 
@@ -58,7 +53,6 @@ public class OverworldMenu : MonoBehaviour
 
         bool confirm = GameInput.InteractPressed;
         bool back = GameInput.CancelPressed;
-        var nav = GameInput.NavigatePressed;
 
         if (GameInput.MenuPressed)
         {
@@ -67,28 +61,29 @@ public class OverworldMenu : MonoBehaviour
         }
 
         // Re-render only when something changed: rebuilding TMP text every frame is costly.
-        var before = (mode, mainIndex, itemIndex, actionIndex);
+        var before = mode;
+        bool moved = false;
 
         switch (mode)
         {
             case Mode.Main:
-                if (nav.y != 0) mainIndex = Mathf.Clamp(mainIndex - nav.y, 0, MainLabels.Length - 1);
+                moved = mainList.Navigate();
                 if (back) { Close(); return; }
-                if (confirm)
+                if (confirm && mainList.CurrentEnabled)
                 {
-                    if (mainIndex == 0 && Bag.Count > 0) { mode = Mode.Items; itemIndex = 0; }
-                    else if (mainIndex == 1) mode = Mode.Stats;
+                    mode = mainList.Index == 0 ? Mode.Items : Mode.Stats;
+                    itemList.Index = 0;
                 }
                 break;
 
             case Mode.Items:
-                if (nav.y != 0) itemIndex = Mathf.Clamp(itemIndex - nav.y, 0, Bag.Count - 1);
+                moved = itemList.Navigate();
                 if (back) mode = Mode.Main;
-                else if (confirm) { mode = Mode.ItemAction; actionIndex = 0; }
+                else if (confirm) { mode = Mode.ItemAction; actionList.Index = 0; }
                 break;
 
             case Mode.ItemAction:
-                if (nav.x != 0) actionIndex = Mathf.Clamp(actionIndex + nav.x, 0, ActionLabels.Length - 1);
+                moved = actionList.Navigate();
                 if (back) mode = Mode.Items;
                 else if (confirm) { DoItemAction(); return; }
                 break;
@@ -97,10 +92,12 @@ public class OverworldMenu : MonoBehaviour
                 if (back || confirm) mode = Mode.Main;
                 break;
         }
-        var after = (mode, mainIndex, itemIndex, actionIndex);
-        if (after == before) return;
-        // Deeper in the menu = select, anything else (cursor, back) = move.
-        AudioManager.Play(after.mode > before.mode ? Sfx.MenuSelect : Sfx.MenuMove);
+        if (mode != before)
+        {
+            // Deeper in the menu = select, back = move.
+            AudioManager.Play(mode > before ? Sfx.MenuSelect : Sfx.MenuMove);
+        }
+        else if (!moved) return;
         Render();
     }
 
@@ -112,7 +109,7 @@ public class OverworldMenu : MonoBehaviour
         AudioManager.Play(Sfx.MenuMove);
         GameInput.Lock(this);
         mode = Mode.Main;
-        mainIndex = 0;
+        mainList.Index = 0;
         root.gameObject.SetActive(true);
         Render();
     }
@@ -127,11 +124,11 @@ public class OverworldMenu : MonoBehaviour
     private void DoItemAction()
     {
         List<string> pages;
-        switch (actionIndex)
+        switch (actionList.Index)
         {
-            case 0: pages = Bag.Use(itemIndex); break;
-            case 1: pages = Bag.Info(itemIndex); break;
-            default: pages = Bag.Drop(itemIndex); break;
+            case 0: pages = Bag.Use(itemList.Index); break;
+            case 1: pages = Bag.Info(itemList.Index); break;
+            default: pages = Bag.Drop(itemList.Index); break;
         }
         AudioManager.Play(Sfx.MenuSelect);
         Close();
@@ -143,29 +140,25 @@ public class OverworldMenu : MonoBehaviour
     private void Render()
     {
         var p = GameState.Player;
-        summary.text = $"{p.name}\n<size=8>LV {p.level}\nHP {p.hp}/{p.MaxHP}\nG  {p.gold}</size>";
-
-        for (int i = 0; i < mainOptions.Count; i++)
-        {
-            mainOptions[i].color = i == 0 && Bag.Count == 0 ? UIFactory.Gray : Color.white;
-        }
-        mainHeart.gameObject.SetActive(mode == Mode.Main);
-        UIFactory.MoveTo(mainHeart, new Vector2(5f, 8f + mainIndex * 14f));
+        summary.text = $"{p.name}\nLV {p.level}\nHP {p.hp}/{p.MaxHP}\nG  {p.gold}";
+        mainList.Render(mode == Mode.Main);
 
         bool showItems = mode == Mode.Items || mode == Mode.ItemAction;
         rightBox.parent.gameObject.SetActive(showItems || mode == Mode.Stats);
         statsText.gameObject.SetActive(mode == Mode.Stats);
-        for (int i = 0; i < itemRows.Count; i++)
-        {
-            bool used = showItems && i < Bag.Count;
-            itemRows[i].gameObject.SetActive(used);
-            if (used) itemRows[i].text = Bag.Items[i].displayName;
-        }
-        foreach (var t in actionTexts) t.gameObject.SetActive(showItems);
 
-        rightHeart.gameObject.SetActive(showItems);
-        if (mode == Mode.Items) UIFactory.MoveTo(rightHeart, new Vector2(6f, 9f + itemIndex * 18f));
-        if (mode == Mode.ItemAction) UIFactory.MoveTo(rightHeart, new Vector2(ActionX[actionIndex] - 12f, ActionY + 3f));
+        itemList.Count = Bag.Count;
+        for (int i = 0; i < Bag.Count; i++) itemList.SetText(i, Bag.Items[i].displayName);
+        if (showItems)
+        {
+            itemList.Render(mode == Mode.Items);
+            actionList.Render(mode == Mode.ItemAction);
+        }
+        else
+        {
+            itemList.SetVisible(false);
+            actionList.SetVisible(false);
+        }
 
         if (mode == Mode.Stats) statsText.text = StatsText(p);
     }
@@ -196,27 +189,16 @@ public class OverworldMenu : MonoBehaviour
         summary = UIFactory.CreateText("SummaryText", summaryBox, new Vector2(6f, 3f), new Vector2(66f, 48f), UIFactory.SmallText, Color.white);
 
         var mainBox = UIFactory.CreateBox("Main", root, new Vector2(16f, 78f), new Vector2(78f, 40f));
-        for (int i = 0; i < MainLabels.Length; i++)
+        mainList = new MenuList(mainBox, MenuList.Layout(new Vector2(18f, 5f), new Vector2(0f, 14f), MainLabels.Length), 56f, 1, MainLabels)
         {
-            var t = UIFactory.CreateText($"Main{i}", mainBox, new Vector2(18f, 5f + i * 14f), new Vector2(56f, 14f), UIFactory.SmallText, Color.white);
-            t.text = MainLabels[i];
-            mainOptions.Add(t);
-        }
-        mainHeart = UIFactory.CreateHeart(mainBox);
+            IsEnabled = i => i != 0 || Bag.Count > 0,
+        };
 
         rightBox = UIFactory.CreateBox("Right", root, new Vector2(100f, 16f), new Vector2(204f, 208f));
-        for (int i = 0; i < Inventory.Capacity; i++)
-        {
-            var row = UIFactory.CreateText($"Item{i}", rightBox, new Vector2(20f, 6f + i * 18f), new Vector2(176f, 16f), UIFactory.SmallText, Color.white);
-            itemRows.Add(UIFactory.FitOneLine(row));
-        }
-        for (int i = 0; i < ActionLabels.Length; i++)
-        {
-            var t = UIFactory.CreateText($"Action{i}", rightBox, new Vector2(ActionX[i], ActionY), new Vector2(80f, 14f), UIFactory.SmallText, Color.white);
-            t.text = ActionLabels[i];
-            actionTexts.Add(t);
-        }
+        itemList = new MenuList(rightBox, MenuList.Layout(new Vector2(20f, 6f), new Vector2(0f, 18f), Inventory.Capacity), 176f);
+        var actionPositions = new Vector2[ActionLabels.Length];
+        for (int i = 0; i < ActionLabels.Length; i++) actionPositions[i] = new Vector2(ActionX[i], ActionY);
+        actionList = new MenuList(rightBox, actionPositions, 80f, ActionLabels.Length, ActionLabels);
         statsText = UIFactory.CreateText("Stats", rightBox, new Vector2(12f, 8f), new Vector2(180f, 190f), UIFactory.SmallText, Color.white);
-        rightHeart = UIFactory.CreateHeart(rightBox);
     }
 }

@@ -400,7 +400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59a7a508fd5d44f6a9792da2d8949fb9, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  nextSceneName: Ruins_L01
+  menuScene: MainMenu
 --- !u!4 &720100003
 Transform:
   m_ObjectHideFlags: 0
