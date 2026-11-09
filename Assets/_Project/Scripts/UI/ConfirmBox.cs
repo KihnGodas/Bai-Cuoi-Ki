@@ -9,7 +9,7 @@ using UnityEngine;
 /// </summary>
 public class ConfirmBox
 {
-    private readonly RectTransform root;
+    private readonly UIPanelAnim anim;
     private readonly TextMeshProUGUI message;
     private readonly MenuList options;
     private Action<bool> onAnswer;
@@ -19,22 +19,23 @@ public class ConfirmBox
 
     public ConfirmBox(RectTransform canvas)
     {
-        root = UIFactory.CreateCentered("Confirm", canvas, new Vector2(240f, 72f));
+        var root = UIFactory.CreateCentered("Confirm", canvas, new Vector2(240f, 72f));
         var box = UIFactory.CreateBox("Box", root, Vector2.zero, new Vector2(240f, 72f));
         message = UIFactory.CreateText("Message", box, new Vector2(10f, 6f), new Vector2(214f, 36f), UIFactory.SmallText, Color.white);
         options = new MenuList(box, new[] { new Vector2(70f, 46f), new Vector2(140f, 46f) }, 60f, 2, new[] { "Có", "Không" });
-        root.gameObject.SetActive(false);
+        anim = UIPanelAnim.Add(root, UIPanelAnim.Style.Pop, 0.12f);
+        anim.HideInstant();
     }
 
     public void Open(string text, Action<bool> answer)
     {
         message.text = text;
         onAnswer = answer;
-        options.Index = 1;
-        options.Render();
         IsOpen = true;
         openedFrame = Time.frameCount;
-        root.gameObject.SetActive(true);
+        anim.Show();
+        options.Reset(1);
+        options.Render();
     }
 
     public void Tick()
@@ -50,7 +51,7 @@ public class ConfirmBox
     {
         AudioManager.Play(yes ? Sfx.MenuSelect : Sfx.MenuMove);
         IsOpen = false;
-        root.gameObject.SetActive(false);
+        anim.Hide();
         var callback = onAnswer;
         onAnswer = null;
         callback?.Invoke(yes);

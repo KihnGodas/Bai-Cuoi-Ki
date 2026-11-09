@@ -28,6 +28,7 @@ public class SettingsMenu : MonoBehaviour
     private const float VolumeStep = 0.1f;
 
     private RectTransform root;
+    private UIPanelAnim rootAnim, boxAnim; // backdrop fades, box pops
     private MenuList rows;
     private RectTransform musicBar, sfxBar;
     private TextMeshProUGUI musicValue, sfxValue, fullscreenValue, vsyncValue;
@@ -47,19 +48,21 @@ public class SettingsMenu : MonoBehaviour
         }
         Instance = this;
         Build();
-        root.gameObject.SetActive(false);
+        rootAnim.HideInstant();
     }
 
     public void Open(Action closed = null)
     {
         if (IsOpen) return;
         onClosed = closed;
-        rows.Index = 0;
+        rows.Reset();
         fullscreen = Screen.fullScreen;
         IsOpen = true;
         openedFrame = Time.frameCount;
         GameInput.Lock(this);
-        root.gameObject.SetActive(true);
+        rootAnim.Show();
+        boxAnim.HideInstant();
+        boxAnim.Show();
         Render();
     }
 
@@ -126,7 +129,8 @@ public class SettingsMenu : MonoBehaviour
     {
         AudioManager.Play(Sfx.MenuMove);
         IsOpen = false;
-        root.gameObject.SetActive(false);
+        boxAnim.Hide();
+        rootAnim.Hide();
         GameInput.Unlock(this);
         PlayerPrefs.Save();
         var callback = onClosed;
@@ -155,6 +159,8 @@ public class SettingsMenu : MonoBehaviour
         root = UIFactory.CreateCentered("Settings", canvas, new Vector2(320f, 240f));
         UIFactory.CreateBackdrop(root, 0.6f);
         var box = UIFactory.CreateBox("Box", root, new Vector2(30f, 52f), new Vector2(260f, 136f));
+        rootAnim = UIPanelAnim.Add(root, UIPanelAnim.Style.Fade, 0.12f);
+        boxAnim = UIPanelAnim.Add((RectTransform)box.parent, UIPanelAnim.Style.Pop, 0.16f);
 
         UIFactory.CreateText("Title", box, new Vector2(0f, 6f), new Vector2(254f, 14f), UIFactory.SmallText, UIFactory.Yellow, TextAlignmentOptions.Top)
             .text = "CÀI ĐẶT";

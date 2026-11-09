@@ -30,6 +30,8 @@ public class OverworldMenu : MonoBehaviour
     private RectTransform rightBox;
     private MenuList mainList, itemList, actionList;
     private TextMeshProUGUI statsText;
+    // Left column slides in from the left, the item / stats box from the right.
+    private UIPanelAnim summaryAnim, mainAnim, rightAnim;
 
     private Mode mode = Mode.Closed;
 
@@ -40,7 +42,9 @@ public class OverworldMenu : MonoBehaviour
     private void Awake()
     {
         Build();
-        root.gameObject.SetActive(false);
+        summaryAnim.HideInstant();
+        mainAnim.HideInstant();
+        rightAnim.HideInstant();
     }
 
     private void Update()
@@ -72,14 +76,14 @@ public class OverworldMenu : MonoBehaviour
                 if (confirm && mainList.CurrentEnabled)
                 {
                     mode = mainList.Index == 0 ? Mode.Items : Mode.Stats;
-                    itemList.Index = 0;
+                    itemList.Reset();
                 }
                 break;
 
             case Mode.Items:
                 moved = itemList.Navigate();
                 if (back) mode = Mode.Main;
-                else if (confirm) { mode = Mode.ItemAction; actionList.Index = 0; }
+                else if (confirm) { mode = Mode.ItemAction; actionList.Reset(); }
                 break;
 
             case Mode.ItemAction:
@@ -109,15 +113,18 @@ public class OverworldMenu : MonoBehaviour
         AudioManager.Play(Sfx.MenuMove);
         GameInput.Lock(this);
         mode = Mode.Main;
-        mainList.Index = 0;
-        root.gameObject.SetActive(true);
+        mainList.Reset();
+        summaryAnim.Show();
+        mainAnim.Show(0.04f);
         Render();
     }
 
     private void Close()
     {
         mode = Mode.Closed;
-        root.gameObject.SetActive(false);
+        summaryAnim.Hide();
+        mainAnim.Hide();
+        rightAnim.Hide();
         GameInput.Unlock(this);
     }
 
@@ -144,7 +151,13 @@ public class OverworldMenu : MonoBehaviour
         mainList.Render(mode == Mode.Main);
 
         bool showItems = mode == Mode.Items || mode == Mode.ItemAction;
-        rightBox.parent.gameObject.SetActive(showItems || mode == Mode.Stats);
+        if (!showItems && mode != Mode.Stats)
+        {
+            // Slides out with its last content still drawn.
+            rightAnim.Hide();
+            return;
+        }
+        if (!rightAnim.IsShowing) rightAnim.Show();
         statsText.gameObject.SetActive(mode == Mode.Stats);
 
         itemList.Count = Bag.Count;
@@ -200,5 +213,10 @@ public class OverworldMenu : MonoBehaviour
         for (int i = 0; i < ActionLabels.Length; i++) actionPositions[i] = new Vector2(ActionX[i], ActionY);
         actionList = new MenuList(rightBox, actionPositions, 80f, ActionLabels.Length, ActionLabels);
         statsText = UIFactory.CreateText("Stats", rightBox, new Vector2(12f, 8f), new Vector2(180f, 190f), UIFactory.SmallText, Color.white);
+
+        // CreateBox returns the fill; its parent (the white border) is the whole box.
+        summaryAnim = UIPanelAnim.Add((RectTransform)summaryBox.parent, UIPanelAnim.Style.FromLeft, 0.14f, 20f);
+        mainAnim = UIPanelAnim.Add((RectTransform)mainBox.parent, UIPanelAnim.Style.FromLeft, 0.14f, 20f);
+        rightAnim = UIPanelAnim.Add((RectTransform)rightBox.parent, UIPanelAnim.Style.FromRight, 0.16f, 28f);
     }
 }

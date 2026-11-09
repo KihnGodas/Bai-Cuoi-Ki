@@ -32,6 +32,7 @@ public class BattleUI : MonoBehaviour
     private Image hpBack, hpFill;
     private readonly List<(Image border, TextMeshProUGUI label)> buttons = new List<(Image, TextMeshProUGUI)>();
     private GameObject bubble;
+    private UIPanelAnim bubbleAnim;
     private TextMeshProUGUI bubbleText;
     private TextMeshProUGUI bigText;
     private Coroutine typing;
@@ -94,12 +95,16 @@ public class BattleUI : MonoBehaviour
         bubbleText = CreateText("BubbleText", Vector2.zero, new Vector2(102f, 34f), UIFactory.SmallText, Color.black, TextAlignmentOptions.TopLeft);
         bubbleText.transform.SetParent(bubble.transform, false);
         ((RectTransform)bubbleText.transform).anchoredPosition = Vector2.zero;
-        bubble.SetActive(false);
+        bubbleAnim = UIPanelAnim.Add((RectTransform)bubble.transform, UIPanelAnim.Style.Pop, 0.12f);
+        bubbleAnim.HideInstant();
 
         bigText = CreateText("BigText", new Vector2(0f, 40f), new Vector2(300f, 60f), UIFactory.HugeText, Color.white, TextAlignmentOptions.Center);
         bigText.gameObject.SetActive(false);
 
         SelectButton(-1);
+
+        // Status line + buttons rise into place as the battle opens.
+        UIPanelAnim.Add(hud, UIPanelAnim.Style.FromBelow, 0.3f, 36f).Show(0.15f);
     }
 
     // ------------------------------------------------------------------ Board text
@@ -261,12 +266,12 @@ public class BattleUI : MonoBehaviour
 
     public void ShowBubble(Vector2 enemyTopPx, string text)
     {
-        bubble.SetActive(true);
+        bubbleAnim.Show();
         ((RectTransform)bubble.transform).anchoredPosition = enemyTopPx + new Vector2(80f, -20f);
         bubbleText.text = text;
     }
 
-    public void HideBubble() => bubble.SetActive(false);
+    public void HideBubble() => bubbleAnim.Hide();
 
     public void ShowBigText(string text, Color color)
     {

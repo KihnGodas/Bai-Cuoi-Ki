@@ -13,14 +13,17 @@ public class MenuList
     private readonly List<TextMeshProUGUI> labels = new List<TextMeshProUGUI>();
     private readonly List<Vector2> positions = new List<Vector2>();
     private readonly RectTransform heart;
+    private readonly CursorGlide glide;
     private readonly int columns;
     private int count;
+    private bool snapCursor = true;
 
     /// <summary>Entries that can be pointed at but not picked (drawn gray).</summary>
     public Func<int, bool> IsEnabled;
 
     public int Index { get; set; }
     public IReadOnlyList<TextMeshProUGUI> Labels => labels;
+    public RectTransform Cursor => heart;
     public bool CurrentEnabled => IsEnabled == null || IsEnabled(Index);
 
     public int Count
@@ -47,6 +50,14 @@ public class MenuList
         }
         count = labels.Count;
         heart = UIFactory.CreateHeart(parent);
+        glide = heart.gameObject.AddComponent<CursorGlide>();
+    }
+
+    /// <summary>Selects <paramref name="index"/> and makes the next <see cref="Render"/> put the heart there without gliding (menu just opened).</summary>
+    public void Reset(int index = 0)
+    {
+        Index = index;
+        snapCursor = true;
     }
 
     /// <summary>Evenly spaced top-left positions: <paramref name="n"/> entries from <paramref name="start"/>.</summary>
@@ -84,8 +95,13 @@ public class MenuList
             labels[i].gameObject.SetActive(used);
             if (used) labels[i].color = IsEnabled == null || IsEnabled(i) ? Color.white : UIFactory.Gray;
         }
+        // A heart that was not on screen appears at its spot; a visible one glides there.
+        bool wasVisible = heart.gameObject.activeInHierarchy;
         heart.gameObject.SetActive(showCursor && count > 0);
-        if (count > 0) UIFactory.MoveTo(heart, positions[Index] + UIFactory.CursorOffset);
+        if (count == 0) return;
+        var p = positions[Index] + UIFactory.CursorOffset;
+        glide.MoveTo(new Vector2(p.x, -p.y), snapCursor || !wasVisible);
+        snapCursor = false;
     }
 
     public void SetVisible(bool visible)

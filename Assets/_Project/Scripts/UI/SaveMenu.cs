@@ -17,6 +17,7 @@ public class SaveMenu : MonoBehaviour
     private const float OptionY = 56f;
 
     private RectTransform root;
+    private UIPanelAnim rootAnim;
     private TextMeshProUGUI header, location;
     private MenuList options;
 
@@ -36,7 +37,7 @@ public class SaveMenu : MonoBehaviour
         }
         Instance = this;
         Build();
-        root.gameObject.SetActive(false);
+        rootAnim.HideInstant();
     }
 
     public void Open(string currentLocation, string sceneName, string respawnSpawnId, Action closed = null)
@@ -46,12 +47,12 @@ public class SaveMenu : MonoBehaviour
         scene = sceneName;
         spawnId = respawnSpawnId;
         onClosed = closed;
-        options.Index = 0;
+        options.Reset();
         saved = false;
         IsOpen = true;
         openedFrame = Time.frameCount;
         GameInput.Lock(this);
-        root.gameObject.SetActive(true);
+        rootAnim.Show();
         Render();
     }
 
@@ -92,7 +93,7 @@ public class SaveMenu : MonoBehaviour
     private void Close()
     {
         IsOpen = false;
-        root.gameObject.SetActive(false);
+        rootAnim.Hide();
         GameInput.Unlock(this);
         var callback = onClosed;
         onClosed = null;
@@ -118,6 +119,7 @@ public class SaveMenu : MonoBehaviour
     {
         var canvas = UIFactory.CreateCanvas("SaveMenuCanvas", transform, 95);
         root = UIFactory.CreateCentered("SaveMenu", canvas, new Vector2(240f, 84f));
+        rootAnim = UIPanelAnim.Add(root, UIPanelAnim.Style.Pop);
         var box = UIFactory.CreateBox("Box", root, Vector2.zero, new Vector2(240f, 84f));
 
         header = UIFactory.CreateText("Header", box, new Vector2(12f, 8f), new Vector2(210f, 14f), UIFactory.SmallText, Color.white);

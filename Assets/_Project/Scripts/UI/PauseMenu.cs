@@ -20,6 +20,7 @@ public class PauseMenu : MonoBehaviour
     private static readonly string[] OptionLabels = { "Tiếp tục", "Cài đặt", "Về menu chính" };
 
     private RectTransform root;
+    private UIPanelAnim rootAnim, boxAnim; // backdrop fades, box drops from above
     private TextMeshProUGUI info;
     private MenuList options;
     private ConfirmBox confirm;
@@ -33,7 +34,7 @@ public class PauseMenu : MonoBehaviour
     private void Awake()
     {
         Build();
-        root.gameObject.SetActive(false);
+        rootAnim.HideInstant();
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -104,8 +105,10 @@ public class PauseMenu : MonoBehaviour
         if (inBattle) BattleInput.SetPaused(true);
         AudioManager.Play(Sfx.MenuMove);
 
-        options.Index = 0;
-        root.gameObject.SetActive(true);
+        options.Reset();
+        rootAnim.Show();
+        boxAnim.HideInstant();
+        boxAnim.Show();
         Render();
     }
 
@@ -118,7 +121,8 @@ public class PauseMenu : MonoBehaviour
     private void Close()
     {
         IsOpen = false;
-        root.gameObject.SetActive(false);
+        boxAnim.Hide();
+        rootAnim.Hide();
         Time.timeScale = 1f;
         if (inBattle) BattleInput.SetPaused(false);
         GameInput.Unlock(this);
@@ -127,7 +131,7 @@ public class PauseMenu : MonoBehaviour
     private void LeaveToMainMenu()
     {
         leaving = true;
-        root.gameObject.SetActive(false);
+        rootAnim.HideInstant();
         SceneLoader.Instance.LoadScene(MainMenuScreen.SceneName);
         if (SceneLoader.Instance.IsBusy)
         {
@@ -161,6 +165,8 @@ public class PauseMenu : MonoBehaviour
         root = UIFactory.CreateCentered("Pause", canvas, new Vector2(320f, 240f));
         UIFactory.CreateBackdrop(root, 0.6f);
         var box = UIFactory.CreateBox("Box", root, new Vector2(50f, 58f), new Vector2(220f, 124f));
+        rootAnim = UIPanelAnim.Add(root, UIPanelAnim.Style.Fade, 0.15f);
+        boxAnim = UIPanelAnim.Add((RectTransform)box.parent, UIPanelAnim.Style.Drop, 0.25f, 40f);
 
         UIFactory.CreateText("Title", box, new Vector2(0f, 6f), new Vector2(214f, 20f), UIFactory.TitleText, UIFactory.Yellow, TextAlignmentOptions.Top)
             .text = "TẠM DỪNG";

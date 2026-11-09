@@ -246,6 +246,7 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
   - **Pause** (Esc): ở overworld khi đang tự do đi lại, và trong battle; dừng thời gian (`timeScale = 0`) và khoá phím battle
   - **Settings** (từ Main Menu hoặc Pause): âm lượng nhạc / hiệu ứng (bước 10%), toàn màn hình, VSync (lưu `PlayerPrefs`)
   - **Game Over**: trái tim nứt → vỡ thành mảnh → chữ GAME OVER hiện dần → chọn *Tiếp tục* (về đống lửa gần nhất) hoặc *Về menu chính*
+- [x] **6.4 Hiệu ứng UI** (chờ playtest): `UIPanelAnim` (Fade / Pop / GrowY / trượt / Drop, chạy bằng unscaled time, toạ độ làm tròn theo pixel) và `CursorGlide` (trái tim lướt giữa các lựa chọn). Menu C trượt vào từ hai bên; hộp lưu, hộp xác nhận, Cài đặt bật ra kiểu Pop; Pause rơi từ trên xuống; hộp thoại mở dần từ dưới lên và có mũi tên ▼ nhấp nhô khi chờ Z; HUD battle trượt lên, bong bóng lời thoại bật ra; Main Menu có intro (Z / X để bỏ qua), tiêu đề nhấp nhô, dòng gợi ý nhịp sáng-tối; màn Hết demo hiện dần từng phần
 - [ ] Hiệu ứng: rung màn hình, flash khi trúng đạn, particle lửa trại, chuyển cảnh
 
 **Done khi:** không còn sprite placeholder nào trong 10 level.

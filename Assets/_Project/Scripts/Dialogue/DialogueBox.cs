@@ -20,6 +20,8 @@ public class DialogueBox : MonoBehaviour
     public event Action CharacterRevealed;
 
     private GameObject panel;
+    private UIPanelAnim panelAnim;
+    private RectTransform nextArrow;
     private TextMeshProUGUI speakerLabel;
     private TextMeshProUGUI body;
     private Coroutine typing;
@@ -29,12 +31,21 @@ public class DialogueBox : MonoBehaviour
     private void Awake()
     {
         BuildUI();
-        Hide();
+        RevealAll();
+        panelAnim.HideInstant();
+    }
+
+    private void Update()
+    {
+        // Page fully shown: a small arrow hops in the corner (Z = next).
+        bool waiting = panel.activeSelf && typing == null;
+        if (nextArrow.gameObject.activeSelf != waiting) nextArrow.gameObject.SetActive(waiting);
+        if (waiting) nextArrow.anchoredPosition = new Vector2(-6f, 3f + Mathf.FloorToInt(Time.unscaledTime * 3f) % 2);
     }
 
     public void Show(string speaker, string text)
     {
-        panel.SetActive(true);
+        panelAnim.Show(); // opens the box if it was closed; no change between pages
         speakerLabel.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
         speakerLabel.text = speaker;
 
@@ -59,7 +70,7 @@ public class DialogueBox : MonoBehaviour
     public void Hide()
     {
         RevealAll();
-        panel.SetActive(false);
+        panelAnim.Hide();
     }
 
     private IEnumerator TypeRoutine()
@@ -115,6 +126,16 @@ public class DialogueBox : MonoBehaviour
         Stretch(brt, 0f);
         brt.offsetMin = new Vector2(8f, 6f);
         brt.offsetMax = new Vector2(-8f, -16f);
+
+        var arrow = CreateImage("NextArrow", fill.transform, Color.white);
+        arrow.GetComponent<Image>().sprite = BattleSprites.ArrowDown;
+        nextArrow = (RectTransform)arrow.transform;
+        nextArrow.anchorMin = nextArrow.anchorMax = nextArrow.pivot = new Vector2(1f, 0f);
+        nextArrow.sizeDelta = new Vector2(7f, 4f);
+        nextArrow.gameObject.SetActive(false);
+
+        // Opens upward from the bottom edge (the panel's pivot).
+        panelAnim = UIPanelAnim.Add(prt, UIPanelAnim.Style.GrowY, 0.12f);
     }
 
     private static GameObject CreateImage(string name, Transform parent, Color color)
