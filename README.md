@@ -236,10 +236,10 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
 ### Phase 6 – Art, Audio, UI polish
 
 - [x] Tileset Ruins + Rule Tile (tạm dùng asset tham khảo, xem [mục 8](#8-dựng-map-bằng-tilemap) và [Credits](#9-credits--license))
-- [ ] Thay tileset tham khảo bằng art tự vẽ nếu muốn phát hành công khai
-- [ ] Sprite nhân vật + animation 4 hướng; sprite 6 kẻ địch (Hình Nộm, Wispy, Golem, Dơi Đá, Hiệp Sĩ Mù, Boss)
+- [ ] Thay tileset tham khảo bằng art tự vẽ — **quyết định Phase 7: giữ nguyên** cho demo học tập, chỉ thay nếu phát hành công khai
+- [x] Sprite nhân vật + animation 4 hướng (`Player.png`, `PlayerSpriteAnimator`); 6 kẻ địch có idle animation (`Anim_*` + `SpriteLoopAnimator`, sinh bằng `Tools/ArtGen/npc_art.ps1`)
 - [x] **6.1 Hệ thống âm thanh** (chờ playtest): `AudioManager` trên `[Systems]` — nhạc lặp, chuyển mượt khi đổi scene, nhạc Ruins chơi tiếp đúng chỗ sau battle; SFX gắn vào chữ chạy, menu, chạm trán, đánh / trúng đạn / tan biến / tha, hồi máu, level-up, lưu, nhặt đồ, đẩy đá, sàn nứt / sập, thắp đèn, cửa, công tắc, phù điêu, vỡ tim. Âm lượng lưu trong `PlayerPrefs` (chỉnh ở Settings – 6.2). Không có tiếng bước chân (cố ý, giống Undertale)
-- [ ] Nhạc / SFX thật thay cho âm thanh tạm (menu 27). Cách thay: đặt file cùng tên vào `Resources/Audio/Music` hoặc `Resources/Audio/SFX` (wav / ogg / mp3), **xoá file `.wav` tạm cùng tên**. Nhạc nên lặp liền mạch. Nhạc battle chọn theo `EnemyData.battleMusic` (Hiệp Sĩ Mù = MiniBoss, Kẻ Canh Giữ = Boss)
+- [ ] Nhạc / SFX thật thay cho âm thanh tạm — **quyết định Phase 7: giữ nguyên** âm thanh tạm cho demo. Cách thay nếu cần: đặt file cùng tên vào `Resources/Audio/Music` hoặc `Resources/Audio/SFX` (wav / ogg / mp3), **xoá file `.wav` tạm cùng tên**. Nhạc nên lặp liền mạch. Nhạc battle chọn theo `EnemyData.battleMusic` (Hiệp Sĩ Mù = MiniBoss, Kẻ Canh Giữ = Boss)
 - [x] **6.2 UI nền tảng** (chờ playtest): theme chung trong `UIFactory` (màu, cỡ chữ 9 / 12 / 18 / 36, thanh bar, nền mờ); `MenuList` (danh sách + con trỏ trái tim, dùng cho mọi menu) và `ConfirmBox` (hỏi Có / Không). `DialogueBox`, `BattleUI`, menu C, menu lưu dùng chung các helper này
 - [x] **6.3 Màn hình** (chờ playtest):
   - `Boot` → `MainMenu`: Tiếp tục (hiện tên, LV, giờ chơi, địa điểm của file save; xám nếu chưa có) / Trò chơi mới (có save thì hỏi trước rồi **xoá save**) / Cài đặt / Thoát
@@ -249,7 +249,9 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
 - [x] **6.4 Hiệu ứng UI** (chờ playtest): `UIPanelAnim` (Fade / Pop / GrowY / trượt / Drop, chạy bằng unscaled time, toạ độ làm tròn theo pixel) và `CursorGlide` (trái tim lướt giữa các lựa chọn). Menu C trượt vào từ hai bên; hộp lưu, hộp xác nhận, Cài đặt bật ra kiểu Pop; Pause rơi từ trên xuống; hộp thoại mở dần từ dưới lên và có mũi tên ▼ nhấp nhô khi chờ Z; HUD battle trượt lên, bong bóng lời thoại bật ra; Main Menu có intro (Z / X để bỏ qua), tiêu đề nhấp nhô, dòng gợi ý nhịp sáng-tối; màn Hết demo hiện dần từng phần
 - [x] Hiệu ứng (chờ playtest): rung màn hình trong battle (`Shaker`), flash trúng đạn (tim trắng + viền bullet board đỏ), particle lửa pixel cho lửa trại / trụ đèn / đuốc người chơi (`FireParticles`); chuyển cảnh đã có từ Phase 1
 
-**Done khi:** không còn sprite placeholder nào trong 10 level.
+**Done khi:** nhân vật/quái có animation và phần art tạm (tileset, âm thanh, prop placeholder) được chấp nhận cho đồ án.
+
+> Trạng thái: **xong theo phạm vi đã chốt** (25/11/2026). Tileset Ruins, audio tạm và các prop placeholder (campfire, chest, block, cửa, phù điêu…) **giữ nguyên**; NPC/quái đã có idle animation. Phase 7 chỉ còn test, cân bằng và build.
 
 ---
 
@@ -259,11 +261,20 @@ Mỗi level được **dựng bằng code** (`Editor/Phase5Setup.cs`, dùng bộ
 - [ ] Cân bằng damage đạn, HP kẻ địch, số lượng item hồi máu sao cho nhánh Làm bạn vẫn qua được boss L10
 - [ ] Kiểm tra L2 không thể thua; các gợi ý (L7 bản đồ, L8 câu chữ xanh) đủ rõ
 - [ ] Kiểm tra kẹt khối đá, rơi khỏi map, save/load tại mọi đống lửa
-- [ ] Viết vài EditMode test cho công thức `PlayerStats` và bảng EXP (Test Framework)
-- [ ] Build Settings → Windows x64, đặt icon / tên game, build `.exe` và chạy thử trên máy khác
+- [x] EditMode test cho công thức `PlayerStats` và bảng EXP — **71 test pass** (`Assets/Tests/EditMode/PlayerStatsTests.cs`)
+- [x] Build script Windows x64 + tên game / icon / version (`Editor/BuildScript.cs`, `Art/AppIcon.png`) — đã build thử thành công trong bản copy sạch; còn build cuối từ project thật
+- [ ] Chạy thử `.exe` trên máy khác / Windows Sandbox
 - [ ] Quay video demo / chụp ảnh cho báo cáo đồ án
 
 **Done khi:** file build chạy hết demo không lỗi, có video trình bày.
+
+> Trạng thái kỹ thuật (25/11/2026):
+> - Runtime tách assembly `FinalGem.Runtime.asmdef`; test assembly `FinalGem.Tests.EditMode.asmdef`.
+> - Chạy test: Unity Test Runner → EditMode, hoặc CLI `Unity.exe -batchmode -projectPath <project> -runTests -testPlatform EditMode -testResults TestResults.xml`.
+> - Build: menu **Tools ▸ Final Gem ▸ Build Windows x64** (hoặc `-executeMethod BuildScript.BuildFromCommandLine`). Output `Builds/Windows/v1.0.0/Final Gem.exe`, Mono x64, icon `AppIcon.png`; script chặn build nếu Build Settings thiếu/sai thứ tự 15 scene.
+> - **Dev tools (chỉ trong Editor):** F1 overlay · H hồi đầy HP · G bất tử · R chơi lại màn · M đánh dấu encounter đã tha · I thêm item test · B battle debug · phím `1…9/0` nhảy tới Ruins L01…L10.
+>
+> **Baseline cân bằng trước playtest:** sát thương mỗi đạn = `max(1, ATK − DF/5)`. Ở LV1 (DF 1–3) boss L10 gây **5 dmg/lần trúng** (20 HP = 4 lần), 6 lượt phòng thủ. Vật phẩm hồi máu nhánh Làm bạn: Kẹo Đá +10 (L3), Bánh Quy hồi đầy (thưởng tha L8), Trái Tim Pha Lê +20 (L9) + đống lửa L2/L5/L9. Sau playtest chỉ chỉnh **data** (`ENM_Guardian.attack`, `ATK_Boss_*`, thêm item L9) và ghi lại số trước/sau.
 
 ---
 
