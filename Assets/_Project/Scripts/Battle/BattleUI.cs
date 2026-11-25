@@ -23,6 +23,7 @@ public class BattleUI : MonoBehaviour
     [SerializeField] private float charactersPerSecond = 30f;
 
     private RectTransform canvasRect;
+    private RectTransform gameArea;
     private RectTransform hud;
     private Rect textArea;
 
@@ -44,41 +45,42 @@ public class BattleUI : MonoBehaviour
     {
         textArea = boardTextArea;
 
-        var canvasGo = new GameObject("BattleCanvas", typeof(RectTransform), typeof(Canvas));
-        canvasGo.transform.SetParent(transform, false);
-        var canvas = canvasGo.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        canvas.sortingLayerName = "UI";
-        canvas.sortingOrder = 20;
-        canvasRect = (RectTransform)canvasGo.transform;
-        canvasRect.sizeDelta = new Vector2(320f, 240f);
-        canvasRect.localScale = Vector3.one / BattleSprites.PPU;
-        canvasRect.localPosition = Vector3.zero;
+        canvasRect = UIFactory.CreateCanvas("BattleCanvas", transform, 20);
+        gameArea = BattleLetterboxScaler.Setup(canvasRect);
+        var canvas = canvasRect.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
         var pad = new Vector2(10f, 6f);
-        mainText = CreateText("MainText", textArea.center, textArea.size - pad * 2f, UIFactory.BodyText, Color.white, TextAlignmentOptions.TopLeft);
+        mainText = CreateText("MainText", textArea.center, textArea.size - pad * 2f, UIFactory.BodyText, Color.white, TextAlignmentOptions.TopLeft, gameArea);
 
         for (int i = 0; i < MaxOptions; i++)
         {
-            // One line each: long ACT / item names ("* Trái Tim Pha Lê Nhỏ") shrink instead of wrapping.
-            options.Add(UIFactory.FitOneLine(CreateText($"Option{i}", Vector2.zero, new Vector2(OptionWidth, 14f),
-                UIFactory.SmallText, Color.white, TextAlignmentOptions.Left)));
+            var opt = CreateText($"Option{i}", Vector2.zero, new Vector2(OptionWidth, 14f),
+                UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, gameArea);
+            opt.textWrappingMode = TextWrappingModes.NoWrap;
+            opt.overflowMode = TextOverflowModes.Ellipsis;
+            opt.enableAutoSizing = false;
+            options.Add(opt);
         }
         HideOptions();
 
         hud = new GameObject("Hud", typeof(RectTransform)).GetComponent<RectTransform>();
-        hud.SetParent(canvasRect, false);
-        hud.sizeDelta = canvasRect.sizeDelta;
+        hud.SetParent(gameArea, false);
+        hud.sizeDelta = gameArea.sizeDelta;
         hud.anchoredPosition = Vector2.zero;
 
         // Status line: NAME  LV n   HP [bar] hp / max
         statusName = CreateText("StatusName", new Vector2(-95f, StatusY), new Vector2(120f, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
-        UIFactory.FitOneLine(statusName);
+        statusName.textWrappingMode = TextWrappingModes.NoWrap;
+        statusName.overflowMode = TextOverflowModes.Ellipsis;
+        statusName.enableAutoSizing = false;
         CreateText("HpLabel", new Vector2(-12f, StatusY), new Vector2(20f, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud).text = "HP";
         hpBack = CreateImage("HpBack", new Vector2(0f, StatusY), new Vector2(24f, 10f), new Color(0.8f, 0f, 0f), hud);
         hpFill = CreateImage("HpFill", new Vector2(0f, StatusY), new Vector2(24f, 10f), UIFactory.Yellow, hud);
         statusHp = CreateText("StatusHp", new Vector2(60f, StatusY), new Vector2(HpTextWidth, 12f), UIFactory.SmallText, Color.white, TextAlignmentOptions.Left, hud);
-        UIFactory.FitOneLine(statusHp);
+        statusHp.textWrappingMode = TextWrappingModes.NoWrap;
+        statusHp.overflowMode = TextOverflowModes.Ellipsis;
+        statusHp.enableAutoSizing = false;
 
         for (int i = 0; i < ButtonLabels.Length; i++)
         {
@@ -296,7 +298,7 @@ public class BattleUI : MonoBehaviour
     private TextMeshProUGUI CreateText(string name, Vector2 centerPx, Vector2 sizePx, float size, Color color, TextAlignmentOptions align, RectTransform parent = null)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-        go.transform.SetParent(parent != null ? parent : canvasRect, false);
+        go.transform.SetParent(parent != null ? parent : gameArea, false);
         var rt = (RectTransform)go.transform;
         rt.sizeDelta = sizePx;
         rt.anchoredPosition = centerPx;
@@ -306,7 +308,7 @@ public class BattleUI : MonoBehaviour
     private Image CreateImage(string name, Vector2 centerPx, Vector2 sizePx, Color color, RectTransform parent = null)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(parent != null ? parent : canvasRect, false);
+        go.transform.SetParent(parent != null ? parent : gameArea, false);
         var rt = (RectTransform)go.transform;
         rt.sizeDelta = sizePx;
         rt.anchoredPosition = centerPx;
