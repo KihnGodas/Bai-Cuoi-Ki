@@ -29,6 +29,9 @@ public class LampPillar : SignalSource, IInteractable
         lamp.pointLightInnerRadius = 0.3f;
         lamp.pointLightOuterRadius = lightRadius;
         lamp.falloffIntensity = 0.6f;
+
+        if (flame != null && flame.GetComponentInChildren<FireParticles>(true) == null)
+            FireParticles.Create(flame.transform, Vector2.zero, 0.7f, 9f);
     }
 
     private void Start()

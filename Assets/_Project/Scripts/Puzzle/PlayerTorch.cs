@@ -27,6 +27,7 @@ public class PlayerTorch : MonoBehaviour
 
     private Light2D glow;
     private Light2D globalLight;
+    private FireParticles fire;
     private float globalIntensity = 1f;
     private float radius;
 
@@ -72,6 +73,9 @@ public class PlayerTorch : MonoBehaviour
             break;
         }
         if (globalLight == null) Debug.LogWarning("[PlayerTorch] Scene không có Global Light 2D, vùng tối sẽ không tối.");
+
+        fire = FireParticles.Create(transform, new Vector2(0f, 0.9f), 0.6f, 8f, worldSpace: true);
+        fire.SetOn(false, instant: true); // Update turns it on once the player is in a dark room
     }
 
     private void OnDestroy()
@@ -85,6 +89,7 @@ public class PlayerTorch : MonoBehaviour
         if (IsLit && !GameInput.IsLocked) Remaining = Mathf.Max(0f, Remaining - Time.deltaTime);
 
         bool dark = InDarkness;
+        if (fire != null) fire.SetOn(IsLit && dark);
         if (globalLight != null)
         {
             float target = dark ? DarkIntensity : globalIntensity;

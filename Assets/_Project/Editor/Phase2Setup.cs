@@ -19,7 +19,7 @@ public static class Phase2Setup
     private const string AttackDir = "Assets/_Project/Data/Attacks";
     private const string DialogueDir = "Assets/_Project/Data/Dialogue";
     private const string DummyPath = EnemyDir + "/ENM_Dummy.asset";
-    private const string DummySpritePath = "Assets/_Project/Art/Sprites/Placeholder_Dummy.png";
+    private const string DummySpritePath = "Assets/_Project/Art/Sprites/Placeholder_Dummy.png"; // overworld art, 20×30
 
     // ---------------------------------------------------------------- 8. Data
 
@@ -38,6 +38,7 @@ public static class Phase2Setup
         Enemy("ENM_Dummy", e =>
         {
             e.displayName = "Hình Nộm Cổ";
+            e.sprite = BattleSprite("Dummy");
             e.placeholderColor = new Color(0.65f, 0.45f, 0.25f);
             e.checkText = "* Một hình nộm gỗ cũ kỹ dùng để luyện tập.\n* Có vẻ nó không muốn làm hại ai.";
             e.encounterText = "* Hình Nộm Cổ chắn đường!";
@@ -68,6 +69,7 @@ public static class Phase2Setup
         Enemy("ENM_Wispy", e =>
         {
             e.displayName = "Wispy";
+            e.sprite = BattleSprite("Wispy");
             e.placeholderColor = new Color(0.8f, 0.95f, 1f);
             e.checkText = "* Một đốm sáng nhỏ lạc lối.\n* Rất thích được người khác chú ý.";
             e.encounterText = "* Wispy lững lờ bay tới!";
@@ -121,6 +123,7 @@ public static class Phase2Setup
         Enemy("ENM_Golem", e =>
         {
             e.displayName = "Golem Nhỏ";
+            e.sprite = BattleSprite("Golem");
             e.placeholderColor = new Color(0.55f, 0.5f, 0.45f);
             e.checkText = "* Một khối đá biết đi, chậm chạp nhưng tận tuỵ.\n* Nó chỉ làm theo người bạn Dơi Đá.";
             e.encounterText = "* Golem Nhỏ và Dơi Đá chặn lối xuống cầu thang!";
@@ -157,6 +160,7 @@ public static class Phase2Setup
         Enemy("ENM_Bat", e =>
         {
             e.displayName = "Dơi Đá";
+            e.sprite = BattleSprite("Bat");
             e.placeholderColor = new Color(0.45f, 0.4f, 0.6f);
             e.checkText = "* Một con dơi nhỏ hiếu động.\n* Nó rất thích nghe chuyện vui.";
             e.encounterText = "* Golem Nhỏ và Dơi Đá chặn lối xuống cầu thang!";
@@ -204,6 +208,7 @@ public static class Phase2Setup
         Enemy("ENM_Knight", e =>
         {
             e.displayName = "Hiệp Sĩ Mù";
+            e.sprite = BattleSprite("Knight");
             e.battleMusic = Music.MiniBoss;
             e.placeholderColor = new Color(0.75f, 0.78f, 0.85f);
             e.checkText = "* Đội trưởng đội tuần tra, đã mù từ lâu.\n* Ông ấy chỉ nghe được tiếng động.";
@@ -262,6 +267,7 @@ public static class Phase2Setup
         Enemy("ENM_Guardian", e =>
         {
             e.displayName = "Kẻ Canh Giữ";
+            e.sprite = BattleSprite("Guardian");
             e.battleMusic = Music.Boss;
             e.placeholderColor = new Color(0.85f, 0.45f, 0.25f);
             e.checkText = "* Kẻ Canh Giữ Đống Tro Tàn.\n* Ông ấy đã bảo vệ cánh cổng này qua bao thế hệ.";
@@ -337,6 +343,7 @@ public static class Phase2Setup
             e.attacks = debugPatterns;
         });
 
+        NpcAnimationSetup.ApplyBattleData(); // idle frames (Anim_*_Battle.png), saves the assets
         AssetDatabase.SaveAssets();
         Debug.Log("[Phase2Setup] Đã tạo dữ liệu battle trong Data/Enemies và Data/Attacks.");
     }
@@ -430,6 +437,7 @@ public static class Phase2Setup
         SetEncounter(so.FindProperty("encounter"), "L01_TestDummy", true, dummy);
         so.FindProperty("preBattleDialogue").objectReferenceValue = LoadOrCreateDummyDialogue();
         so.ApplyModifiedProperties();
+        NpcAnimationSetup.Attach(go, "Dummy");
 
         EditorSceneManager.MarkSceneDirty(scene);
         Debug.Log("[Phase2Setup] Đã đặt Hình Nộm test trong Room 2. Nhớ Save scene (Ctrl+S).");
@@ -463,6 +471,10 @@ public static class Phase2Setup
         fill(e);
         EditorUtility.SetDirty(e);
     }
+
+    /// <summary>Battle art for an enemy: Art/Sprites/{name}_Battle.png (the overworld art at 2×).</summary>
+    private static Sprite BattleSprite(string name) =>
+        AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/_Project/Art/Sprites/{name}_Battle.png");
 
     /// <summary>Overwrites in place so references from scenes keep working.</summary>
     private static T LoadOrCreate<T>(string path) where T : ScriptableObject

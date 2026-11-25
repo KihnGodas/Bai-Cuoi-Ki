@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: ENM_Guardian
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: "K\u1EBB Canh Gi\u1EEF"
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 23ca2a3637e0400f932fc37d4b4dff21, type: 3}
   placeholderColor: {r: 0.85, g: 0.45, b: 0.25, a: 1}
+  idleFrames:
+  - {fileID: -8070146938088189531, guid: 81f46ed734b24364c82e75f645c5eae8, type: 3}
+  - {fileID: 256812559847073246, guid: 81f46ed734b24364c82e75f645c5eae8, type: 3}
+  - {fileID: -4811919968106056643, guid: 81f46ed734b24364c82e75f645c5eae8, type: 3}
+  - {fileID: -5612385882216913822, guid: 81f46ed734b24364c82e75f645c5eae8, type: 3}
+  idleFps: 6
+  idleBobPx: 1
+  idleBobPeriod: 2.4
   checkText: "* K\u1EBB Canh Gi\u1EEF \u0110\u1ED1ng Tro T\xE0n.\n* \xD4ng \u1EA5y
     \u0111\xE3 b\u1EA3o v\u1EC7 c\xE1nh c\u1ED5ng n\xE0y qua bao th\u1EBF h\u1EC7."
   encounterText: "* K\u1EBB Canh Gi\u1EEF \u0110\u1ED1ng Tro T\xE0n ch\u1EB7n tr\u01B0\u1EDBc
@@ -25,6 +33,7 @@ MonoBehaviour:
   - "* Tro t\xE0n l\u1EB7ng l\u1EBD r\u01A1i xu\u1ED1ng nh\u01B0 tuy\u1EBFt."
   spareableText: "* K\u1EBB Canh Gi\u1EEF t\u1EEB t\u1EEB h\u1EA1 v\u0169 kh\xED
     xu\u1ED1ng."
+  battleMusic: 5
   maxHP: 100
   attack: 5
   defense: 2
@@ -77,4 +86,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e7edb4a7bea540a4599aab91c3d5ffe0, type: 2}
   - {fileID: 11400000, guid: 68abdc494fdc3ca4a993d143e59f3814, type: 2}
   attackLoopStart: 3
-  battleMusic: 5

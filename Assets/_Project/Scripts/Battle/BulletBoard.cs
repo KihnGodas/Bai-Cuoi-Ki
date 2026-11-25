@@ -14,6 +14,7 @@ public class BulletBoard : MonoBehaviour
     private SpriteRenderer fill;
     private SpriteMask mask;
     private Vector2 center;
+    private Coroutine flashRoutine;
 
     /// <summary>Inner size in pixels (inside the border).</summary>
     public Vector2 Size { get; private set; }
@@ -68,5 +69,23 @@ public class BulletBoard : MonoBehaviour
             yield return null;
         }
         transform.localPosition = basePos;
+    }
+
+    /// <summary>Flashes the white border (hit feedback). Uses unscaled time so it also finishes while paused.</summary>
+    public void Flash(Color color, float duration = 0.18f)
+    {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FlashRoutine(color, duration));
+    }
+
+    private IEnumerator FlashRoutine(Color color, float duration)
+    {
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+        {
+            border.color = Color.Lerp(color, Color.white, t / duration);
+            yield return null;
+        }
+        border.color = Color.white;
+        flashRoutine = null;
     }
 }

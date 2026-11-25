@@ -467,8 +467,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.47918534
-    height: 0.7954922
+    width: 0.6066351
+    height: 0.60682684
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -942,6 +942,7 @@ GameObject:
   - component: {fileID: 1440502483}
   - component: {fileID: 1440502482}
   - component: {fileID: 1440502481}
+  - component: {fileID: 1440502484}
   m_Layer: 0
   m_Name: Encounter_GolemBat
   m_TagString: Untagged
@@ -1091,6 +1092,40 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1440502484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440502479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492ad3f259944224eabe0e57a5b93099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoopAnimator
+  target: {fileID: 1440502483}
+  frames:
+  - {fileID: -5025072672332591470, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -7589770503082473985, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 9153034850520763628, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -7043553766704953481, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 7811525615946478573, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -6159969451010297407, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 5441383196855626515, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -19579423036316546, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 8342573177737678127, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -4012513676462234496, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 6924958230421765128, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 4634008665774666293, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -4800618153570733192, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -326126086241663816, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: 7167670821269104237, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  - {fileID: -2718423681517207322, guid: e8c849c8435a6aa44b0db842055fb1db, type: 3}
+  framesPerSecond: 8
+  bobPx: 0
+  bobPeriod: 1.6
+  randomStart: 1
 --- !u!1001 &1493283608
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -21,6 +21,12 @@ public class SavePoint : MonoBehaviour, IInteractable
         "* (Ánh lửa trại bập bùng sưởi ấm bạn.)\n* (Bạn tràn đầy quyết tâm.)",
     };
 
+    private void Awake()
+    {
+        if (GetComponentInChildren<FireParticles>(true) == null)
+            FireParticles.Create(transform, new Vector2(0f, 0.35f), 1f, 14f);
+    }
+
     public void Interact(PlayerController player)
     {
         GameState.Player.HealFull();

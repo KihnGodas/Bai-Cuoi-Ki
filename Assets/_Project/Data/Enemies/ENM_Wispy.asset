@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: ENM_Wispy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: Wispy
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: 722d34a75cb94b979838f59503f2acc2, type: 3}
   placeholderColor: {r: 0.8, g: 0.95, b: 1, a: 1}
+  idleFrames:
+  - {fileID: 1987131695729411727, guid: 69244adc0edf54c4caa651d0599b8856, type: 3}
+  - {fileID: -1231347952603761104, guid: 69244adc0edf54c4caa651d0599b8856, type: 3}
+  - {fileID: -1216607175767909840, guid: 69244adc0edf54c4caa651d0599b8856, type: 3}
+  - {fileID: -8858519363830447419, guid: 69244adc0edf54c4caa651d0599b8856, type: 3}
+  idleFps: 6
+  idleBobPx: 2
+  idleBobPeriod: 1.6
   checkText: "* M\u1ED9t \u0111\u1ED1m s\xE1ng nh\u1ECF l\u1EA1c l\u1ED1i.\n* R\u1EA5t
     th\xEDch \u0111\u01B0\u1EE3c ng\u01B0\u1EDDi kh\xE1c ch\xFA \xFD."
   encounterText: "* Wispy l\u1EEFng l\u1EDD bay t\u1EDBi!"
@@ -22,6 +30,7 @@ MonoBehaviour:
   - "* Wispy l\u01A1 l\u1EEDng, to\u1EA3 \xE1nh s\xE1ng y\u1EBFu \u1EDBt."
   - "* Wispy li\u1EBFc nh\xECn b\u1EA1n \u0111\u1EA7y t\xF2 m\xF2."
   spareableText: "* Wispy \u0111ang vui v\u1EBB nh\u1EA3y m\xFAa."
+  battleMusic: 3
   maxHP: 18
   attack: 4
   defense: 0

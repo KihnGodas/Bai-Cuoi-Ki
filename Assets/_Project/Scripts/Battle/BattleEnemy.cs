@@ -16,6 +16,7 @@ public class BattleEnemy : MonoBehaviour
     private const float HpBarWidth = 60f;
 
     private SpriteRenderer body;
+    private SpriteLoopAnimator idle;
     private SpriteRenderer hpBack;
     private SpriteRenderer hpFill;
     private Vector2 basePx;
@@ -51,6 +52,13 @@ public class BattleEnemy : MonoBehaviour
             var size = data.sprite.bounds.size * BattleSprites.PPU;
             body.transform.localPosition = new Vector3(0f, -data.sprite.bounds.min.y, 0f); // bottom at basePx
             TopPx = basePx + new Vector2(0f, size.y);
+
+            // Idle loop on the Body child: its bob never fights the hit shake, which moves this root.
+            if (data.idleFrames != null && data.idleFrames.Length > 0)
+            {
+                idle = body.gameObject.AddComponent<SpriteLoopAnimator>();
+                idle.Configure(body, data.idleFrames, data.idleFps, data.idleBobPx, data.idleBobPeriod);
+            }
         }
         else
         {
@@ -104,6 +112,8 @@ public class BattleEnemy : MonoBehaviour
     /// <summary>Killed: fades to dust. Spared: turns translucent. Fled: slides away.</summary>
     public IEnumerator ExitRoutine()
     {
+        // Back to the still pose and rest position before fading / sliding away.
+        if (idle != null) idle.enabled = false;
         var c = body.color;
         switch (State)
         {

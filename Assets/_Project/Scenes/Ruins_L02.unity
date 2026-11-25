@@ -497,8 +497,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.47918534
-    height: 0.7954922
+    width: 0.6066351
+    height: 0.60682684
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -6132,6 +6132,7 @@ GameObject:
   - component: {fileID: 1410839557}
   - component: {fileID: 1410839556}
   - component: {fileID: 1410839555}
+  - component: {fileID: 1410839558}
   m_Layer: 0
   m_Name: Encounter_Dummy
   m_TagString: Untagged
@@ -6280,6 +6281,26 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1410839558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1410839553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492ad3f259944224eabe0e57a5b93099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoopAnimator
+  target: {fileID: 1410839557}
+  frames:
+  - {fileID: -6269932487084361628, guid: 6579c3e11109a2243b16465943c26e4d, type: 3}
+  - {fileID: -1399122286, guid: 6579c3e11109a2243b16465943c26e4d, type: 3}
+  framesPerSecond: 2
+  bobPx: 0
+  bobPeriod: 1.6
+  randomStart: 1
 --- !u!1 &1857649486
 GameObject:
   m_ObjectHideFlags: 0

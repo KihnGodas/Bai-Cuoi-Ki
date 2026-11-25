@@ -13,8 +13,14 @@ MonoBehaviour:
   m_Name: ENM_Dummy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: "H\xECnh N\u1ED9m C\u1ED5"
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: fc7fef8940eb42f3a030779c04b32929, type: 3}
   placeholderColor: {r: 0.65, g: 0.45, b: 0.25, a: 1}
+  idleFrames:
+  - {fileID: -398013672053720881, guid: 2ad51ca4360792c44934f6520deda2e6, type: 3}
+  - {fileID: -1797370842, guid: 2ad51ca4360792c44934f6520deda2e6, type: 3}
+  idleFps: 2
+  idleBobPx: 0
+  idleBobPeriod: 1.6
   checkText: "* M\u1ED9t h\xECnh n\u1ED9m g\u1ED7 c\u0169 k\u1EF9 d\xF9ng \u0111\u1EC3
     luy\u1EC7n t\u1EADp.\n* C\xF3 v\u1EBB n\xF3 kh\xF4ng mu\u1ED1n l\xE0m h\u1EA1i
     ai."
@@ -24,6 +30,7 @@ MonoBehaviour:
   - "* Gi\xF3 l\xF9a qua nh\u1EEFng khe g\u1ED7 n\u1EE9t."
   spareableText: "* H\xECnh N\u1ED9m C\u1ED5 c\xF3 v\u1EBB h\xE0i l\xF2ng.\n* (Ch\u1ECDn
     MERCY \u2192 Tha)"
+  battleMusic: 3
   maxHP: 15
   attack: 1
   defense: 0

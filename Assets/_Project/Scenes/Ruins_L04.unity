@@ -10638,8 +10638,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.47918534
-    height: 0.7954922
+    width: 0.6066351
+    height: 0.60682684
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34
@@ -11254,6 +11254,7 @@ GameObject:
   - component: {fileID: 1851122352}
   - component: {fileID: 1851122351}
   - component: {fileID: 1851122350}
+  - component: {fileID: 1851122353}
   m_Layer: 0
   m_Name: Encounter_Wispy
   m_TagString: Untagged
@@ -11403,6 +11404,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1851122353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851122348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492ad3f259944224eabe0e57a5b93099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoopAnimator
+  target: {fileID: 1851122352}
+  frames:
+  - {fileID: -3950026477557074959, guid: 4874acf18160a8d44a6356364a74ac80, type: 3}
+  - {fileID: -4435363018366560490, guid: 4874acf18160a8d44a6356364a74ac80, type: 3}
+  - {fileID: -3844579277361670806, guid: 4874acf18160a8d44a6356364a74ac80, type: 3}
+  - {fileID: -171493123862649203, guid: 4874acf18160a8d44a6356364a74ac80, type: 3}
+  framesPerSecond: 6
+  bobPx: 0
+  bobPeriod: 1.6
+  randomStart: 1
 --- !u!1001 &1920282937
 PrefabInstance:
   m_ObjectHideFlags: 0

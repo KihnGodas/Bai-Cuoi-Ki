@@ -130,8 +130,8 @@ public static class Phase5Setup
         var pre = LevelBuilder.Dialogue("DLG_L02_Dummy",
             "* (Một hình nộm gỗ cũ kỹ chắn ngay trước cầu thang...)",
             "* (Nó bỗng khẽ cử động!)");
-        b.Encounter("Encounter_Dummy", new Vector2(6f, 8f), LevelBuilder.SpriteAt("Placeholder_Dummy.png"),
-            new Vector2(2f, 0.5f), "L02_Dummy", true, pre, "ENM_Dummy");
+        NpcAnimationSetup.Attach(b.Encounter("Encounter_Dummy", new Vector2(6f, 8f), LevelBuilder.SpriteAt("Placeholder_Dummy.png"),
+            new Vector2(2f, 0.5f), "L02_Dummy", true, pre, "ENM_Dummy"), "Dummy");
 
         b.Finish(new Vector2(6f, 0f));
     }
@@ -232,6 +232,7 @@ public static class Phase5Setup
         var wispy = b.Encounter("Encounter_Wispy", new Vector2(12.5f, 2f), WispySprite(),
             new Vector2(1f, 2f), "L04_Wispy", false, pre, "ENM_Wispy");
         wispy.GetComponent<BoxCollider2D>().offset = new Vector2(0f, 1f);
+        NpcAnimationSetup.Attach(wispy, "Wispy");
         LevelBuilder.Glow(wispy, new Vector2(0f, 0.6f), new Color(0.7f, 0.9f, 1f), 2f, 0.8f);
 
         b.Finish(new Vector2(0.5f, 2.5f));
@@ -337,8 +338,8 @@ public static class Phase5Setup
         var pre = LevelBuilder.Dialogue("DLG_L06_Guards",
             "* (Hai sinh vật đang canh giữ cầu thang dẫn xuống tầng ngầm...)",
             "* Dơi Đá: Kíttt! Có người tới kìa!\n* Golem Nhỏ: ...Ừm.");
-        b.Encounter("Encounter_GolemBat", new Vector2(6f, 10f), GolemBatSprite(),
-            new Vector2(2f, 0.5f), "L06_GolemBat", false, pre, "ENM_Golem", "ENM_Bat");
+        NpcAnimationSetup.Attach(b.Encounter("Encounter_GolemBat", new Vector2(6f, 10f), GolemBatSprite(),
+            new Vector2(2f, 0.5f), "L06_GolemBat", false, pre, "ENM_Golem", "ENM_Bat"), "GolemBat");
 
         b.Finish(new Vector2(6f, 0f));
     }
@@ -448,17 +449,18 @@ public static class Phase5Setup
         b.Exit("South", new Vector2(5f, -2.6f), new Vector2(2f, 0.8f), "Ruins_L07", "north");
         b.Exit("North", new Vector2(5f, 19.6f), new Vector2(2f, 0.8f), "Ruins_L09", "start");
 
-        b.Npc("Npc_Hint", new Vector2(1.5f, 3f), HintNpcSprite(), new Vector2(0.7f, 0.4f), "DLG_L08_Hint",
+        var hint = b.Npc("Npc_Hint", new Vector2(1.5f, 3f), HintNpcSprite(), new Vector2(0.7f, 0.4f), "DLG_L08_Hint",
             "* Ngươi định qua cầu à?\n* Hiệp Sĩ Mù gác ở đó đã nhiều năm rồi.",
             "* Ông ấy không nhìn thấy gì...\n* chỉ nghe tiếng động mà thôi.",
             "* <color=#7fc8ff>Hãy đứng yên như tượng đá\n* khi cơn gió xanh thổi qua.</color>",
             "* Và nếu không muốn đánh nhau...\n* hãy bước thật khẽ. Nhiều lần.");
+        NpcAnimationSetup.Attach(hint, "HintNpc");
 
         var pre = LevelBuilder.Dialogue("DLG_L08_Knight",
             "* (Tiếng áo giáp vang lên giữa cây cầu...)",
             "* Hiệp Sĩ Mù: Ai đó?\n* Ta nghe thấy tiếng bước chân của ngươi.");
-        b.Encounter("Encounter_Knight", new Vector2(5f, 10f), KnightSprite(), new Vector2(2f, 0.5f),
-            "L08_Knight", false, pre, "ENM_Knight");
+        NpcAnimationSetup.Attach(b.Encounter("Encounter_Knight", new Vector2(5f, 10f), KnightSprite(), new Vector2(2f, 0.5f),
+            "L08_Knight", false, pre, "ENM_Knight"), "Knight");
         b.Aftermath("L08_Knight",
             new[]
             {
@@ -652,6 +654,7 @@ public static class Phase5Setup
             "* (Một đống lửa cổ xưa cháy rực giữa căn hầm.)\n* (Tro tàn bay lên như những bông tuyết đen.)");
         fire.transform.localScale = new Vector3(2f, 2f, 1f);
         LevelBuilder.Glow(fire, new Vector2(0f, 0.5f), new Color(1f, 0.6f, 0.3f), 3f, 1f);
+        FireParticles.Create(fire.transform, new Vector2(0f, 0.35f), 1f, 18f); // parent is already 2x
         foreach (var p in new[] { new Vector2(1.5f, 9f), new Vector2(14.5f, 9f), new Vector2(1.5f, 1f), new Vector2(14.5f, 1f) })
         {
             b.Prop("Pillar", p);
@@ -666,8 +669,8 @@ public static class Phase5Setup
             "* (Một bóng người cao lớn đứng trước cánh cổng phủ đầy tuyết trắng...)",
             "* Kẻ Canh Giữ: Dừng lại, đứa trẻ.\n* Bên ngoài cánh cổng này là một thế giới tàn nhẫn.",
             "* Kẻ Canh Giữ: Nếu muốn đi qua...\n* hãy cho ta thấy quyết tâm của ngươi.");
-        b.Encounter("Encounter_Guardian", new Vector2(8f, 12f), GuardianSprite(), new Vector2(2f, 0.5f),
-            "L10_Guardian", false, pre, "ENM_Guardian");
+        NpcAnimationSetup.Attach(b.Encounter("Encounter_Guardian", new Vector2(8f, 12f), GuardianSprite(), new Vector2(2f, 0.5f),
+            "L10_Guardian", false, pre, "ENM_Guardian"), "Guardian");
         b.Aftermath("L10_Guardian",
             new[]
             {

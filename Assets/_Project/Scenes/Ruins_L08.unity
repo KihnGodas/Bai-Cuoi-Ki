@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 139120279}
   - component: {fileID: 139120278}
   - component: {fileID: 139120277}
+  - component: {fileID: 139120280}
   m_Layer: 0
   m_Name: Npc_Hint
   m_TagString: Untagged
@@ -271,6 +272,26 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &139120280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139120275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492ad3f259944224eabe0e57a5b93099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoopAnimator
+  target: {fileID: 139120279}
+  frames:
+  - {fileID: 230988552433982703, guid: 8ca84119bba4a5b49b5e0f75986e07fd, type: 3}
+  - {fileID: -1537082665, guid: 8ca84119bba4a5b49b5e0f75986e07fd, type: 3}
+  framesPerSecond: 3
+  bobPx: 0
+  bobPeriod: 1.6
+  randomStart: 1
 --- !u!1 &494084208
 GameObject:
   m_ObjectHideFlags: 0
@@ -283,6 +304,7 @@ GameObject:
   - component: {fileID: 494084212}
   - component: {fileID: 494084211}
   - component: {fileID: 494084210}
+  - component: {fileID: 494084213}
   m_Layer: 0
   m_Name: Encounter_Knight
   m_TagString: Untagged
@@ -364,7 +386,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 1.2, y: 1.7}
+    oldSize: {x: 1.2, y: 1.6}
     newSize: {x: 1.2, y: 1.7}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -431,6 +453,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &494084213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494084208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492ad3f259944224eabe0e57a5b93099, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteLoopAnimator
+  target: {fileID: 494084212}
+  frames:
+  - {fileID: -764749768115647848, guid: 4c53939c2dab7464ab14c31d66edd5ff, type: 3}
+  - {fileID: -6161101631514172937, guid: 4c53939c2dab7464ab14c31d66edd5ff, type: 3}
+  - {fileID: 909651872402520781, guid: 4c53939c2dab7464ab14c31d66edd5ff, type: 3}
+  - {fileID: 1207970017423135667, guid: 4c53939c2dab7464ab14c31d66edd5ff, type: 3}
+  framesPerSecond: 4
+  bobPx: 0
+  bobPeriod: 1.6
+  randomStart: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -533,8 +577,8 @@ Camera:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.47918534
-    height: 0.7954922
+    width: 0.6066351
+    height: 0.60682684
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 34

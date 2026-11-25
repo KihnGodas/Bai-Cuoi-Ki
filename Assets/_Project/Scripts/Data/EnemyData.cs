@@ -30,6 +30,12 @@ public class EnemyData : ScriptableObject
     [Tooltip("Placeholder box is drawn when empty.")]
     public Sprite sprite;
     public Color placeholderColor = Color.white;
+    [Tooltip("Optional idle loop drawn over Sprite in battle (same size, frame 0 = Sprite).")]
+    public Sprite[] idleFrames = new Sprite[0];
+    public float idleFps = 6f;
+    [Tooltip("Battle bob height in screen pixels (0 = stays on the ground).")]
+    public float idleBobPx;
+    public float idleBobPeriod = 1.6f;
     [TextArea(2, 4)] public string checkText = "* Một kẻ địch bí ẩn.";
     [Tooltip("Text when the battle starts.")]
     [TextArea(1, 3)] public string encounterText = "* Một kẻ địch xuất hiện!";

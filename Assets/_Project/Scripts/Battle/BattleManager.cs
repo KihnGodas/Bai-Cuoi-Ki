@@ -41,6 +41,7 @@ public class BattleManager : MonoBehaviour
     private AttackRunner runner;
     private FightMinigame fight;
     private BattleUI ui;
+    private Shaker shaker;
     private readonly List<BattleEnemy> enemies = new List<BattleEnemy>();
     private Encounter encounter;
     private int menuIndex;
@@ -62,6 +63,7 @@ public class BattleManager : MonoBehaviour
 
         var cam = Camera.main;
         if (cam != null) transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);
+        shaker = gameObject.AddComponent<Shaker>();
 
         Build();
         AudioManager.PlayMusic(encounter.enemies.Where(e => e != null).Max(e => e.battleMusic));
@@ -324,6 +326,7 @@ public class BattleManager : MonoBehaviour
             expGained += target.Data.expOnKill;
             goldGained += target.Data.goldOnKill;
             AudioManager.Play(Sfx.Dust);
+            shaker.Shake(3f, 0.25f);
             yield return target.ExitRoutine();
             yield return OnEnemyKilled(target);
         }
@@ -486,7 +489,9 @@ public class BattleManager : MonoBehaviour
         Player.TakeDamage(damage);
         AudioManager.Play(Sfx.Hurt);
         ui.UpdateStatus(Player);
-        StartCoroutine(board.Shake());
+        shaker.Shake(2f, 0.18f);
+        soul.Flash(0.12f);
+        board.Flash(new Color(1f, 0.25f, 0.25f), 0.18f);
         if (Player.IsDead) runner.Stop();
         return true;
     }

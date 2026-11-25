@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: ENM_Knight
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   displayName: "Hi\u1EC7p S\u0129 M\xF9"
-  sprite: {fileID: 0}
+  sprite: {fileID: 21300000, guid: e21bbcb6e02e46bdbe6a8bd4adf95cfc, type: 3}
   placeholderColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
+  idleFrames:
+  - {fileID: -3383473685063868155, guid: 031314603b310d84f99236bd9e2c8fc8, type: 3}
+  - {fileID: -8796811355896896862, guid: 031314603b310d84f99236bd9e2c8fc8, type: 3}
+  - {fileID: -3206150462717729619, guid: 031314603b310d84f99236bd9e2c8fc8, type: 3}
+  - {fileID: -7482001430842700258, guid: 031314603b310d84f99236bd9e2c8fc8, type: 3}
+  idleFps: 4
+  idleBobPx: 0
+  idleBobPeriod: 1.6
   checkText: "* \u0110\u1ED9i tr\u01B0\u1EDFng \u0111\u1ED9i tu\u1EA7n tra, \u0111\xE3
     m\xF9 t\u1EEB l\xE2u.\n* \xD4ng \u1EA5y ch\u1EC9 nghe \u0111\u01B0\u1EE3c ti\u1EBFng
     \u0111\u1ED9ng."
@@ -23,6 +31,7 @@ MonoBehaviour:
   - "* Hi\u1EC7p S\u0129 M\xF9 nghi\xEAng \u0111\u1EA7u l\u1EAFng nghe."
   - "* Thanh ki\u1EBFm c\u1EE7a Hi\u1EC7p S\u0129 kh\u1EBD rung l\xEAn."
   spareableText: "* Hi\u1EC7p S\u0129 M\xF9 h\u1EA1 ki\u1EBFm xu\u1ED1ng."
+  battleMusic: 4
   maxHP: 45
   attack: 5
   defense: 1
@@ -59,4 +68,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 10edd275db1c8c84e96d69e3a72c5b1c, type: 2}
   - {fileID: 11400000, guid: dbe577dd3770aa044afe22a514cc4b6f, type: 2}
   attackLoopStart: 0
-  battleMusic: 4

@@ -17,6 +17,7 @@ public class SoulController : MonoBehaviour
     private SpriteRenderer sr;
     private BulletBoard board;
     private float invincibleUntil;
+    private float flashUntil;
 
     /// <summary>Position in local pixels (relative to the battle root).</summary>
     public Vector2 Position { get; private set; }
@@ -100,12 +101,25 @@ public class SoulController : MonoBehaviour
         return true;
     }
 
+    /// <summary>Flashes the heart white on a hit (unscaled time, so it also runs while paused).</summary>
+    public void Flash(float duration = 0.12f)
+    {
+        flashUntil = Time.unscaledTime + duration;
+    }
+
     private void Update()
     {
         if (sr == null || !sr.enabled) return;
 
-        // Blink while invincible.
-        sr.color = IsInvincible && Mathf.FloorToInt(Time.time * 12f) % 2 == 0 ? new Color(1f, 0f, 0f, 0.3f) : Color.red;
+        if (Time.unscaledTime < flashUntil)
+        {
+            sr.color = Color.white;
+        }
+        else
+        {
+            // Blink while invincible.
+            sr.color = IsInvincible && Mathf.FloorToInt(Time.time * 12f) % 2 == 0 ? new Color(1f, 0f, 0f, 0.3f) : Color.red;
+        }
 
         if (!Controllable)
         {
