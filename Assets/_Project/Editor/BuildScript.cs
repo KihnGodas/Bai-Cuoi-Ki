@@ -120,7 +120,11 @@ public static class BuildScript
             return;
         }
 
-        PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Standalone, new[] { icon });
-        Debug.Log($"[Build] App icon: {IconPath}");
+        // Standalone expects one texture per icon size; reuse the same 1024px art for every slot.
+        var sizes = PlayerSettings.GetIconSizes(NamedBuildTarget.Standalone, IconKind.Application);
+        var icons = new Texture2D[sizes.Length];
+        for (int i = 0; i < icons.Length; i++) icons[i] = icon;
+        PlayerSettings.SetIcons(NamedBuildTarget.Standalone, icons, IconKind.Application);
+        Debug.Log($"[Build] App icon: {IconPath} ({icons.Length} size(s))");
     }
 }
