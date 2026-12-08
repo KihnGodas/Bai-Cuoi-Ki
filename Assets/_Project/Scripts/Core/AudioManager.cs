@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 
 /// <summary>Sound effects. Each one is the clip Resources/Audio/SFX/&lt;name&gt; (any audio format).</summary>
@@ -57,10 +58,14 @@ public class AudioManager : MonoBehaviour
 {
     public const string SfxFolder = "Audio/SFX/";
     public const string MusicFolder = "Audio/Music/";
+    private const string MixerPath = "Audio/GameMixer";
+    private const string MusicParam = "MusicVolume";
+    private const string SfxParam = "SfxVolume";
     private const string MusicVolumeKey = "audio.music";
     private const string SfxVolumeKey = "audio.sfx";
     private const float FadeTime = 0.5f;
     private const float MinRepeat = 0.03f; // the same SFX twice within this is played once
+    private const float MinDecibels = -80f;
 
     public static AudioManager Instance { get; private set; }
 
@@ -68,6 +73,8 @@ public class AudioManager : MonoBehaviour
     private static float sfxVolume = 0.8f;
 
     private AudioSource musicSource, sfxSource, blipSource;
+    private AudioMixer mixer;
+    private AudioMixerGroup musicGroup, sfxGroup;
     private readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private readonly Dictionary<Music, float> resumeTime = new Dictionary<Music, float>();
     private readonly Dictionary<Sfx, float> lastPlayed = new Dictionary<Sfx, float>();
@@ -124,9 +131,10 @@ public class AudioManager : MonoBehaviour
 
         musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, musicVolume);
         sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, sfxVolume);
-        musicSource = CreateSource(true);
-        sfxSource = CreateSource(false);
-        blipSource = CreateSource(false);
+        LoadMixer();
+        musicSource = CreateSource(true, musicGroup);
+        sfxSource = CreateSource(false, sfxGroup);
+        blipSource = CreateSource(false, sfxGroup);
         ApplyVolumes();
 
         // Load every SFX now so the first play of each one does not hitch.
@@ -142,21 +150,53 @@ public class AudioManager : MonoBehaviour
         Instance = null;
     }
 
-    private AudioSource CreateSource(bool loop)
+    private void LoadMixer()
+    {
+        mixer = Resources.Load<AudioMixer>(MixerPath);
+        if (mixer == null) return;
+        musicGroup = Group("Music");
+        sfxGroup = Group("SFX");
+        if (musicGroup == null || sfxGroup == null)
+        {
+            Debug.LogWarning("[AudioManager] GameMixer thiếu group Music/SFX; dùng âm lượng trực tiếp.");
+            mixer = null;
+        }
+    }
+
+    private AudioMixerGroup Group(string name)
+    {
+        var groups = mixer.FindMatchingGroups(name);
+        return groups.Length > 0 ? groups[0] : null;
+    }
+
+    private bool HasMixer => mixer != null && musicGroup != null && sfxGroup != null;
+
+    private AudioSource CreateSource(bool loop, AudioMixerGroup group)
     {
         var s = gameObject.AddComponent<AudioSource>();
         s.playOnAwake = false;
         s.loop = loop;
         s.spatialBlend = 0f;
+        s.outputAudioMixerGroup = group;
         return s;
     }
 
     private void ApplyVolumes()
     {
+        if (HasMixer
+            && mixer.SetFloat(MusicParam, ToDecibels(musicVolume))
+            && mixer.SetFloat(SfxParam, ToDecibels(sfxVolume)))
+        {
+            musicSource.volume = fadeLevel; // the fade stays on the source; the base level is the mixer's
+            return;
+        }
         musicSource.volume = musicVolume * fadeLevel;
         sfxSource.volume = sfxVolume;
         blipSource.volume = sfxVolume;
     }
+
+    /// <summary>0..1 slider value to mixer decibels, so half the slider sounds like half.</summary>
+    private static float ToDecibels(float volume) => volume <= 0.0001f ? MinDecibels : Mathf.Log10(volume) * 20f;
 
     // ---------------------------------------------------------------- Music
 

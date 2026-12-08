@@ -5,10 +5,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Battle HUD built in code on a world-space canvas where 1 canvas unit = 1 screen pixel, so it
-/// lines up exactly with the sprite-based board / soul / bullets (all positions in local px,
-/// origin = screen center). Holds: the board text (typewriter), option lists, the player status
-/// line, the FIGHT / ACT / ITEM / MERCY buttons, damage numbers and the enemy speech bubble.
+/// Battle HUD built in code on a ScreenSpaceOverlay canvas, in a 320x240 integer-scaled area placed
+/// over the pixel-perfect battle render (see <see cref="BattleLetterboxScaler"/>). All positions are
+/// local px with origin = area center, so they line up with the sprite-based board / soul / bullets.
+/// Holds: the board text (typewriter), option lists, the player status line, the FIGHT / ACT / ITEM /
+/// MERCY buttons, damage numbers and the enemy speech bubble.
 /// </summary>
 public class BattleUI : MonoBehaviour
 {
